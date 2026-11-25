@@ -15,7 +15,8 @@ Gemini — planlama / analiz ajanı (ROADMAP, mimari not, doğrulama).
   - `kota görünmüyor`.
 - **Dalga 8 Tamamlandı (25 Kas 2026):** `KarakterModel` iskelet adım açıklığı kalibrasyonu (`_yuruyus_hizini_kalibre_et`, `SAH-03 chr_006` kayması `0.1907 m` → `0.0383 m`), `CanliSesKoprusu` güvenli `Variant` bağlama ve `koy_ekrani.gd` cenaze örtüsü non-blocking oynatma düzeltmeleri yapıldı (`ayak_zemini_kontrol.tscn` RC=0). kota görünmüyor.
 - **Dalga 9 Tamamlandı (25 Kas 2026):** Kapı kuyruğu hava/meşale tepkisi (`KapiKuyrukCanliligi` + `kapi_sahnesi.gd`) ve köy meydanı meslek/vakit canlılık etiketleri (`KoyGunlukCanlilik` + `koy_halk_hareketi.gd`, `SOY-31`/`HAN-49` uyumlu) eklendi (`kapi_kuyruk_canliligi_test.tscn` RC=0). kota görünmüyor.
-- **Dalga 10+ (5 Bölge Çok Aşamalı Zincir, 2D Armalar & Gece Baskını Savaşı):** Başlıyor. kota görünmüyor.
+- **Dalga 10 Tamamlandı (25 Kas 2026):** 5 yeni uç mekanı için `Pillow` ile `160x160` RGBA Selçuklu bordürlü bölge armaları (`tools/bolge_arma_uret.py`), 3'er aşamalı kalıcı hikâye zincirleri (`mekan_derinlikleri.json`, `HaritaMekanDerinligi`) ve Kızılkaya Vadisi taktik savaş bağlantısı (`MekanDerinlikPaneli` → `UcSavasEkrani`) tamamlandı (`bolge_zinciri_ve_baskin_test.tscn` RC=0). kota görünmüyor.
+- **Dalga 11+ (15 Günlük Tam Akış Stres Testi & Gece Baskını Alarmı):** Başlıyor. kota görünmüyor.
 
 ## Sonraki plan
 Ahmet'in yeni görev veya inceleme talimatı bekleniyor.

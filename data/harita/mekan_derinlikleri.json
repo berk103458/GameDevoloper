@@ -99,6 +99,11 @@
       "derinlik_ozeti": "Selçuklu taş taçkapılı Alayhan Kervansarayı. Uzak diyarlardan gelen tüccarların konak yeridir.",
       "eylemler": [
         {"id": "kervansaray_ticaret", "ad": "Kervansarayda Pazar Kur (+12 Odun/Taş)", "maliyet_akce": 10, "maliyet_erzak": 0, "odul_guven": 1, "odul_moral": 3, "odul_odun": 6, "odul_tas": 4, "ulak_gun": 1, "rapor": "Alayhan'dan yola çıkan mal kafilesi hisar ambarına ulaştı.", "kapi_elcisi": "tuc_gezgin"}
+      ],
+      "zincir": [
+        {"baslik": "1. Kayıp İpek Kervanı", "metin": "Hancı Rüstem'in beklediği Şam kervanı üç gün gecikti. İzci gönderildi.", "maliyet_akce": 6, "odul_akce": 12, "odul_moral": 2, "rapor": "Kayıp kervan sarp boğazdan kurtarıldı, ham ipek payı hisara bırakıldı (+12 Akçe)."},
+        {"baslik": "2. Sahte Mühürbaz Şebekesi", "metin": "Handa sahte sancak mührü basan iki çığırtkan yakalandı. Sorgu için akçe gerek.", "maliyet_akce": 8, "odul_guven": 6, "odul_tas": 4, "rapor": "Mühürbaz defteri ele geçirildi; kapı denetimi güçlendi (+6 Adalet, +4 Taş)."},
+        {"baslik": "3. Büyük Kervan Antlaşması", "metin": "Alayhan kethüdası hisarla kalıcı kışlık erzak ve bac antlaşması öneriyor.", "maliyet_akce": 12, "odul_akce": 24, "odul_moral": 5, "rapor": "Alayhan Antlaşması mühürlendi; kervanlar artık hisar yolundan geçiyor (+24 Akçe, +5 Moral)."}
       ]
     },
     "dergah": {
@@ -109,6 +114,11 @@
       "derinlik_ozeti": "Kızılca Abdal Zaviyesi. Köydeki batıl inanç gerilimini yatıştırır ve şifalı ot sağlar.",
       "eylemler": [
         {"id": "dergah_dua", "ad": "Zaviyeden Şifalı Ot & Teskin İsteme", "maliyet_akce": 6, "maliyet_erzak": 2, "odul_guven": 2, "odul_moral": 8, "ulak_gun": 1, "rapor": "Dergahtan gelen derviş köy meydanında halkı teskin etti."}
+      ],
+      "zincir": [
+        {"baslik": "1. Yaralı Dervişin Sırrı", "metin": "Zaviye eşiğine sığınan yaralı derviş, dağda zehirli su kaynağına işaret ediyor.", "maliyet_akce": 4, "odul_guven": 4, "odul_moral": 3, "rapor": "Kuyu yolu temizlendi ve dervişler hisara şükran duası gönderdi."},
+        {"baslik": "2. Şifalı Ot Bahçesi Kurulumu", "metin": "Bacı Sultan hisar şifahanesi için yaban nanesi ve kekik fidesi göndermek istiyor.", "maliyet_akce": 6, "odul_moral": 6, "odul_odun": 4, "rapor": "Şifalı fideler köy bostanına dikildi (+6 Moral, +4 Odun)."},
+        {"baslik": "3. Uç Erenleri Nefes Desteği", "metin": "Baba İshak tüm uç köyleri için kış öncesi birlik ve sabır meclisi topluyor.", "maliyet_akce": 8, "odul_guven": 6, "odul_moral": 8, "rapor": "Zaviye erenleri köydeki huzursuzluğu yatıştırdı (+6 Adalet, +8 Moral)."}
       ]
     },
     "tuzla": {
@@ -119,6 +129,11 @@
       "derinlik_ozeti": "Akçagöl Tuzlası ve Demir Ocağı. Sur onarımı ve silah dövümü için taş ile cevher kaynağıdır.",
       "eylemler": [
         {"id": "tuzla_ikmal", "ad": "Tuz ve Demir Cevheri Kervanı Çıkar", "maliyet_akce": 12, "maliyet_erzak": 0, "odul_guven": 2, "odul_moral": 1, "odul_tas": 8, "odul_odun": 4, "ulak_gun": 1, "rapor": "Akçagöl'den gelen cevher ve tuz arabaları hisara indirildi."}
+      ],
+      "zincir": [
+        {"baslik": "1. Tuz Kaçakçıları İzinde", "metin": "Tuz Emini Sadettin gece yüklenen kaçak katırların izini sürmek için destek bekliyor.", "maliyet_akce": 6, "odul_akce": 10, "odul_guven": 4, "rapor": "Kaçak tuz çuvallarına el konuldu (+10 Akçe, +4 Adalet)."},
+        {"baslik": "2. Çöken Kuyu Kurtarması", "metin": "Akçagöl ocağında bir dehliz çöktü; kalas ve halat gönderilirse madenciler kurtulur.", "maliyet_akce": 8, "odul_tas": 10, "odul_moral": 5, "rapor": "Madenciler sağ çıkarıldı; ocak taşı hisara bağışlandı (+10 Taş, +5 Moral)."},
+        {"baslik": "3. Kalıcı Tuz Öşrü Geliri", "metin": "Tuzla nazırı hisar muhafızlarına düzenli tuz ve cevher payı bağlamak istiyor.", "maliyet_akce": 10, "odul_akce": 20, "odul_tas": 8, "rapor": "Tuzla öşrü hisar hazinesine yazıldı (+20 Akçe, +8 Taş)."}
       ]
     },
     "gecit": {
@@ -129,6 +144,11 @@
       "derinlik_ozeti": "Kırıkhan Tahkimli Taş Köprüsü. Nehir geçişini ve Tekfur sınırındaki gümrük akışını tutar.",
       "eylemler": [
         {"id": "gecit_tahkim", "ad": "Köprü Başını Tahkim Et", "maliyet_akce": 9, "maliyet_erzak": 0, "odul_guven": 6, "odul_moral": 1, "ulak_gun": 1, "rapor": "Kırıkhan Köprüsü'ndeki nöbet kulesi güçlendirildi."}
+      ],
+      "zincir": [
+        {"baslik": "1. Kırık Kemer Keşfi", "metin": "Köprücü Bali Subaşı nehir taşkını sonrası kemer ayağındaki çatlağı inceletiyor.", "maliyet_akce": 6, "odul_guven": 3, "odul_tas": 4, "rapor": "Köprü temeli için sağlam kesme taş yatağı belirlendi."},
+        {"baslik": "2. Taş Ustası Takviyesi", "metin": "Harç ve taş ustaları köprü kemerini bağlarsa ağır arabalar yeniden geçebilir.", "maliyet_akce": 10, "odul_akce": 14, "odul_guven": 5, "rapor": "Kırık kemer onarıldı; ilk gümrük bacı toplandı (+14 Akçe, +5 Adalet)."},
+        {"baslik": "3. Köprü Karakolu Hakimiyeti", "metin": "Gümrükçü Mihail köprü başına kalıcı hisar sancağı çekilmesini öneriyor.", "maliyet_akce": 12, "odul_akce": 18, "odul_guven": 7, "rapor": "Kırıkhan Köprüsü tamamen hisar denetimine geçti (+18 Akçe, +7 Adalet)."}
       ]
     },
     "kizil_vadi": {
@@ -139,6 +159,11 @@
       "derinlik_ozeti": "Kızılkaya Vadisi. Kaçakların ve gizli ulakların saklandığı kızıl kayalık boğaz.",
       "eylemler": [
         {"id": "kizil_vadi_tara", "ad": "Kızılkaya Mağaralarını Tara", "maliyet_akce": 8, "maliyet_erzak": 0, "odul_guven": 5, "odul_moral": 2, "ulak_gun": 1, "rapor": "Vadi mağaralarında terk edilmiş bir eşkıya sandığı bulundu (+10 Akçe).", "odul_akce": 10}
+      ],
+      "zincir": [
+        {"baslik": "1. Gözcü İzi Sürme", "metin": "İzci Bozkurt kızıl kayalıkların dibinde taze nal ve ateş izleri buldu.", "maliyet_akce": 6, "odul_guven": 4, "odul_moral": 2, "rapor": "Harami ikmal mağarasının girişi saptandı."},
+        {"baslik": "2. Karaboran İkmal Mağarası Baskını", "metin": "Eşkıya kolu dar boğazda kıstırıldı! Müfreze gönderip doğrudan çatışmaya gir.", "maliyet_akce": 8, "savas_senaryo": "kervan_kurtarma_pususu", "odul_akce": 22, "odul_guven": 8, "rapor": "Mağara baskını başarıldı; kervan malları kurtarıldı (+22 Akçe, +8 Adalet)."},
+        {"baslik": "3. Vadi Emniyeti", "metin": "Kızılkaya geçidine taş nöbet nişanı dikilip keşiş Teodor ile barış sağlanır.", "maliyet_akce": 6, "odul_guven": 6, "odul_moral": 6, "rapor": "Kızılkaya Vadisi artık emniyet altında (+6 Adalet, +6 Moral)."}
       ]
     }
   }

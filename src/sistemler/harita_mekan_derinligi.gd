@@ -4,7 +4,9 @@ class_name HaritaMekanDerinligi
 extends RefCounted
 
 const VERI_YOLU := "res://data/harita/mekan_derinlikleri.json"
+const ARMA_DIZINI := "res://assets/ui/harita/arma_%s.png"
 static var _onbellek: Dictionary = {}
+static var _arma_onbellek: Dictionary = {}
 
 
 static func veri() -> Dictionary:
@@ -128,3 +130,121 @@ static func bekleyen_elcileri_ekle(o: Oturum, kuyruk: Array[Gelen]) -> Array[Gel
 		g.heybe = o.heybe_uret(g.sinif)
 		kuyruk.append(g)
 	return kuyruk
+
+
+static func bolge_armasi(bolge_id: String) -> Texture2D:
+	if _arma_onbellek.has(bolge_id):
+		return _arma_onbellek[bolge_id] as Texture2D
+	var yol := ARMA_DIZINI % bolge_id
+	var doku: Texture2D = null
+	if ResourceLoader.exists(yol):
+		doku = load(yol) as Texture2D
+	elif FileAccess.file_exists(yol):
+		var img := Image.load_from_file(ProjectSettings.globalize_path(yol))
+		if img != null and not img.is_empty():
+			doku = ImageTexture.create_from_image(img)
+	if doku != null:
+		_arma_onbellek[bolge_id] = doku
+	return doku
+
+
+static func zincir_asama(o: Oturum, bolge_id: String) -> int:
+	if o == null:
+		return 0
+	var say := 0
+	for i in 3:
+		if o.bayraklar.has(StringName("harita_zincir_%s_%d" % [bolge_id, i])):
+			say += 1
+	return say
+
+
+static func zincir_adimi_bilgisi(o: Oturum, bolge_id: String) -> Dictionary:
+	var d := bilgi(bolge_id)
+	var zincir: Array = d.get("zincir", [])
+	var idx := zincir_asama(o, bolge_id)
+	if idx < 0 or idx >= zincir.size():
+		return {}
+	var adim: Variant = zincir[idx]
+	return adim.duplicate(true) if adim is Dictionary else {}
+
+
+static func _zincir_odul_uygula(o: Oturum, bolge_id: String, idx: int, adim: Dictionary) -> void:
+	o.bayraklar[StringName("harita_zincir_%s_%d" % [bolge_id, idx])] = true
+	var akce_d := int(adim.get("odul_akce", 0))
+	var guven_d := int(adim.get("odul_guven", 0))
+	var moral_d := int(adim.get("odul_moral", 0))
+	var odun_d := int(adim.get("odul_odun", 0))
+	var tas_d := int(adim.get("odul_tas", 0))
+	if akce_d != 0:
+		o.akce += akce_d
+	if guven_d != 0:
+		o.yonetim.adalet = clampi(o.yonetim.adalet + guven_d, 0, 100)
+	if moral_d != 0:
+		for koylu in o.yonetim.koylular:
+			koylu.moral = clampi(koylu.moral + moral_d, 0, 100)
+	if odun_d > 0:
+		o.yonetim.kaynaklar.ekle(&"odun", odun_d)
+	if tas_d > 0:
+		o.yonetim.kaynaklar.ekle(&"tas", tas_d)
+
+
+static func zincir_ilerlet(o: Oturum, bolge_id: String) -> Dictionary:
+	if o == null or o.yonetim == null:
+		return {"olur": false, "sebep": "oturum_yok"}
+	if not CevreHaritasi.kesfedildi_mi(o, bolge_id):
+		return {"olur": false, "sebep": "kesfedilmedi"}
+	var gun_bayrak := StringName("harita_zincir_gun_%s_g%d" % [bolge_id, o.gun])
+	if o.bayraklar.has(gun_bayrak):
+		return {"olur": false, "sebep": "bugun_yapildi"}
+	var idx := zincir_asama(o, bolge_id)
+	var adim := zincir_adimi_bilgisi(o, bolge_id)
+	if adim.is_empty():
+		return {"olur": false, "sebep": "zincir_tamamlandi"}
+	var m_akce := int(adim.get("maliyet_akce", 0))
+	if o.akce < m_akce:
+		return {"olur": false, "sebep": "yetersiz_akce"}
+	o.akce -= m_akce
+	o.bayraklar[gun_bayrak] = true
+	var senaryo := String(adim.get("savas_senaryo", ""))
+	if not senaryo.is_empty():
+		return {
+			"olur": true,
+			"savas_gerekli": true,
+			"savas_senaryo": senaryo,
+			"bekleyen_bolge": bolge_id,
+			"bekleyen_asama": idx,
+		}
+	_zincir_odul_uygula(o, bolge_id, idx, adim)
+	return {
+		"olur": true,
+		"savas_gerekli": false,
+		"asama": idx + 1,
+		"rapor": String(adim.get("rapor", "Bölge seferi tamamlandı.")),
+	}
+
+
+static func gece_baskini_gerekli_mi(o: Oturum) -> bool:
+	if o == null or o.yonetim == null:
+		return false
+	return o.yonetim.asayis_riski >= 35 and not o.bayraklar.has(StringName("baskin_savunuldu_g%d" % o.gun))
+
+
+static func savas_sonucu_uygula(o: Oturum, senaryo_id: String, ozet: Dictionary, bolge_id: String = "") -> Dictionary:
+	if o == null or o.yonetim == null:
+		return {"olur": false}
+	var zafer := String(ozet.get("sonuc", "")) == "zafer"
+	o.bayraklar[StringName("baskin_savunuldu_g%d" % o.gun)] = true
+	if zafer:
+		o.yonetim.asayis_riski = maxi(0, o.yonetim.asayis_riski - 20)
+		o.akce += 18
+		if not bolge_id.is_empty():
+			var idx := zincir_asama(o, bolge_id)
+			var adim := zincir_adimi_bilgisi(o, bolge_id)
+			if not adim.is_empty():
+				_zincir_odul_uygula(o, bolge_id, idx, adim)
+		return {"olur": true, "zafer": true, "rapor": "%s zaferle sonuçlandı (+18 Akçe, Asayiş -20)." % senaryo_id}
+	if o.yonetim.kaynaklar.miktar(&"gida") > 0:
+		o.yonetim.kaynaklar.azalt(&"gida", 3)
+	for koylu in o.yonetim.koylular:
+		koylu.moral = clampi(koylu.moral - 4, 0, 100)
+	return {"olur": true, "zafer": false, "rapor": "%s bozgunla bitti (-3 Erzak, -4 Moral)." % senaryo_id}
