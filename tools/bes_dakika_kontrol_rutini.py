@@ -43,6 +43,7 @@ ISTEGE_BAGLI_TESTLER: List[Dict[str, str]] = [
     {"ad": "canli_geri_bildirim", "tip": "tscn", "yol": "tests/unit/arayuz/canli_geri_bildirim_test.tscn"},
     {"ad": "kapi_kuyruk_canliligi", "tip": "tscn", "yol": "tests/unit/dunya/kapi_kuyruk_canliligi_test.tscn"},
     {"ad": "bolge_zinciri_ve_baskin", "tip": "tscn", "yol": "tests/unit/harita/bolge_zinciri_ve_baskin_test.tscn"},
+    {"ad": "on_bes_gun_tam_akis", "tip": "tscn", "yol": "tests/oto/on_bes_gun_tam_akis_kontrol.tscn"},
 ]
 
 

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/oto/on_bes_gun_tam_akis_kontrol.gd" id="1_test"]
+
+[node name="OnBesGunTamAkisKontrol" type="Node"]
+script = ExtResource("1_test")
