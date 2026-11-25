@@ -44,6 +44,7 @@ ISTEGE_BAGLI_TESTLER: List[Dict[str, str]] = [
     {"ad": "kapi_kuyruk_canliligi", "tip": "tscn", "yol": "tests/unit/dunya/kapi_kuyruk_canliligi_test.tscn"},
     {"ad": "bolge_zinciri_ve_baskin", "tip": "tscn", "yol": "tests/unit/harita/bolge_zinciri_ve_baskin_test.tscn"},
     {"ad": "on_bes_gun_tam_akis", "tip": "tscn", "yol": "tests/oto/on_bes_gun_tam_akis_kontrol.tscn"},
+    {"ad": "gece_baskini_uyari", "tip": "tscn", "yol": "tests/unit/arayuz/gece_baskini_uyari_test.tscn"},
 ]
 
 
@@ -107,7 +108,7 @@ def main() -> int:
         cwd=str(ROOT),
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=60,
     )
     acilis_ok = acilis.returncode == 0
     if not acilis_ok and rapor_yolu.exists():

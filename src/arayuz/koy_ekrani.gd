@@ -106,6 +106,7 @@ func _ready() -> void:
 	preload("res://src/arayuz/koy_hud/koy_rehberi_paneli.gd").kur(self)
 	preload("res://src/arayuz/koy_hud/koy_anlik_olay_paneli.gd").kur(self)
 	preload("res://src/arayuz/koy_hud/ilk_hafta_meclis_paneli.gd").kur(self)
+	preload("res://src/arayuz/koy_hud/gece_baskini_uyari_seridi.gd").kur(self)
 	var kopru := preload("res://src/sistemler/canli_ses_koprusu.gd").kur(self)
 	if kopru != null:
 		kopru.call_deferred("koy_ekrani_bagla", self)
