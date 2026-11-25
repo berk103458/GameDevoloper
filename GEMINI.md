@@ -13,7 +13,8 @@ Gemini — planlama / analiz ajanı (ROADMAP, mimari not, doğrulama).
   - İlk Hafta (4–7. gün) + Çınar Altı Hesaplaşma Meclisi (`ilk_hafta_akisi.gd`, `ilk_hafta_meclis_paneli.gd`),
   - ROADMAP 3 Sıra Tabanlı Uç Savaşı (`uc_savas_motoru.gd`, `uc_savas_ekrani.gd`) ve görsel geri bildirim (`canli_geri_bildirim.gd`, `koylu_durum_belirteci.gd`).
   - `kota görünmüyor`.
-- **Dalga 8+ (Otonom Hata Avı ve Derinleştirme):** Başlıyor. kota görünmüyor.
+- **Dalga 8 Tamamlandı (25 Kas 2026):** `KarakterModel` iskelet adım açıklığı kalibrasyonu (`_yuruyus_hizini_kalibre_et`, `SAH-03 chr_006` kayması `0.1907 m` → `0.0383 m`), `CanliSesKoprusu` güvenli `Variant` bağlama ve `koy_ekrani.gd` cenaze örtüsü non-blocking oynatma düzeltmeleri yapıldı (`ayak_zemini_kontrol.tscn` RC=0). kota görünmüyor.
+- **Dalga 9+ (Kuyruk Hava Tepkisi & Köy Canlılığı):** Başlıyor. kota görünmüyor.
 
 ## Sonraki plan
 Ahmet'in yeni görev veya inceleme talimatı bekleniyor.

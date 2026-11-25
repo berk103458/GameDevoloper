@@ -36,6 +36,7 @@ var _rota_ilerlemesi := 0.0
 var _parcalar: Array[GeometryInstance3D] = []
 var _gorunurluk := 1.0
 var _gorunurluk_tween: Tween
+var _taban_yuru_hizi := 1.35
 
 ## Klip dosyalarından çıkarılan animasyonlar (yol → Animation); aynı karakterin kopyaları paylaşır.
 static var _klip_onbellek: Dictionary = {}
@@ -76,6 +77,7 @@ func kur(model: Node3D, ad: String = "") -> void:
 		_duzeltici.influence = 1.0
 		iskelet.add_child(_duzeltici)
 		AyakZemini.kur(self, model, iskelet)
+		_taban_yuru_hizi = _yuruyus_hizini_kalibre_et(yuru_anim, iskelet)
 	if ad != "":
 		_klipleri_yukle(ad)
 	dur()
@@ -110,7 +112,8 @@ func yuru(hedef: Vector3, hiz: float = YURUME_HIZI, durum: StringName = &"") -> 
 			var taban_hiz := HareketGecisi.kosu_taban_hizi() if _hareket_bandi == "kos" else _yuruyus_taban_hizi()
 			# Klip temposu karışım süresini değiştirmesin.
 			_oynatici.speed_scale = 1.0
-			_oynatici.play(gercek_klip, HareketGecisi.yuruyus_gecisi_suresi(), hiz / taban_hiz)
+			var gecis_sn := minf(HareketGecisi.yuruyus_gecisi_suresi(), 0.04) if (_hareket_bandi == "yuru" and hiz >= 1.7) else HareketGecisi.yuruyus_gecisi_suresi()
+			_oynatici.play(gercek_klip, gecis_sn, hiz / taban_hiz)
 		else:
 			guvenli.dur(_oynatici, _anim, 0.0)
 	_bekleme_hedef = 0.0
@@ -156,7 +159,42 @@ func _rota_ilerlet(ilerleme: float, hedef: Vector3) -> void:
 
 
 func _yuruyus_taban_hizi() -> float:
-	return 1.35
+	return _taban_yuru_hizi
+
+
+func _yuruyus_hizini_kalibre_et(yuru_anim: Animation, iskelet: Skeleton3D) -> float:
+	if yuru_anim == null or iskelet == null or _oynatici == null:
+		return 1.35
+	if yuru_anim.has_meta(&"taban_yuru_hizi"):
+		return float(yuru_anim.get_meta(&"taban_yuru_hizi"))
+	var ayak_idx := -1
+	for i in iskelet.get_bone_count():
+		var b_ad := iskelet.get_bone_name(i).to_lower()
+		if b_ad.ends_with("leftfoot") or b_ad.ends_with("rightfoot"):
+			ayak_idx = i
+			break
+	if ayak_idx < 0 or yuru_anim.length <= 0.1:
+		return 1.35
+	_oynatici.play(_anim, 0.0, 1.0)
+	var yerel_tr := Transform3D.IDENTITY
+	var cur: Node = iskelet
+	while cur != null and cur != self:
+		if cur is Node3D:
+			yerel_tr = (cur as Node3D).transform * yerel_tr
+		cur = cur.get_parent()
+	var min_z := 1e9
+	var max_z := -1e9
+	var ornek := 24
+	for s in ornek:
+		_oynatici.seek(yuru_anim.length * float(s) / float(ornek), true)
+		iskelet.force_update_all_bone_transforms()
+		var p := yerel_tr * iskelet.get_bone_global_pose(ayak_idx).origin
+		min_z = minf(min_z, p.z)
+		max_z = maxf(max_z, p.z)
+	var aciklik := maxf(0.15, max_z - min_z)
+	var hiz_sonuc := clampf((aciklik * 2.05) / yuru_anim.length, 0.85, 1.85)
+	yuru_anim.set_meta(&"taban_yuru_hizi", hiz_sonuc)
+	return hiz_sonuc
 
 
 ## Yeni rota veya iptal için konum tween'ini durdurur ve bekleme pozuna geçer.

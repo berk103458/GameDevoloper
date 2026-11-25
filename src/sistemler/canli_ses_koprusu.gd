@@ -59,18 +59,19 @@ func diyalog_adaptoru() -> DiyalogSesAdaptoru:
 	return _dsa
 
 
-func kapi_ekrani_bagla(ekran: Control) -> void:
-	if ekran == null or _dsa == null:
+func kapi_ekrani_bagla(ekran: Variant) -> void:
+	if not is_instance_valid(ekran) or not (ekran is Control) or _dsa == null:
 		return
-	if ekran.has_meta(&"canli_ses_bagli"):
+	var e := ekran as Control
+	if e.has_meta(&"canli_ses_bagli"):
 		return
-	ekran.set_meta(&"canli_ses_bagli", true)
-	var ot: Variant = ekran.get("oturum")
+	e.set_meta(&"canli_ses_bagli", true)
+	var ot: Variant = e.get("oturum")
 	if _sy != null:
 		_sy.perde_ayarla(ot.perde if ot != null else 1)
 		_sy.ortam_dongusu_gecis("SES-ORTAM-MESALE")
 		_sy.mesale_ambiyansi_ayarla(true)
-	_dsa.butonlari_otomatik_bagla(ekran)
+	_dsa.butonlari_otomatik_bagla(e)
 
 
 func kapi_ziyaretci_sesi(g: Gelen, tansiyon: int = 2) -> void:
@@ -98,13 +99,16 @@ func es_aksam_sesi(oturum: Oturum) -> void:
 	_dsa.es_aksam_sohbeti_baslat(ilk_aksam, rusvet, kritik, kusatma)
 
 
-func koy_ekrani_bagla(ekran: Control) -> void:
-	var sahne: Node3D = ekran.get("sahne3b") as Node3D if ekran != null else null
-	if ekran == null or sahne == null:
+func koy_ekrani_bagla(ekran: Variant) -> void:
+	if not is_instance_valid(ekran) or not (ekran is Control):
 		return
-	if ekran.has_meta(&"canli_ses_bagli"):
+	var e := ekran as Control
+	var sahne: Node3D = e.get("sahne3b") as Node3D
+	if sahne == null:
 		return
-	ekran.set_meta(&"canli_ses_bagli", true)
+	if e.has_meta(&"canli_ses_bagli"):
+		return
+	e.set_meta(&"canli_ses_bagli", true)
 	var alan := sahne.get_node_or_null("KoySesAlani") as KoySesAlani
 	if alan == null:
 		alan = KoySesAlani.new()
@@ -112,7 +116,7 @@ func koy_ekrani_bagla(ekran: Control) -> void:
 		alan.ses_yoneticisi_yolu = _sy.get_path() if _sy != null else NodePath("/root/SesYoneticisi")
 		sahne.add_child(alan)
 	_koy_ses = alan
-	var ot: Variant = ekran.get("oturum")
+	var ot: Variant = e.get("oturum")
 	if _sy != null and ot != null:
 		_sy.perde_ayarla(ot.perde)
 
