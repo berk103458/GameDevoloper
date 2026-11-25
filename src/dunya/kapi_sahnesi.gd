@@ -104,6 +104,7 @@ func _process(delta: float) -> void:
 		var taban: float = l.get_meta("taban")
 		# Meşale titremesi: sert adımlar, yumuşak değil (ışık alanı canlı kalır).
 		l.light_energy = taban * (0.88 + 0.12 * sin(_zaman * 9.0 + i * 2.1) * sin(_zaman * 3.3 + i))
+	preload("res://src/dunya/kapi_kuyruk_canliligi.gd").uygula(_kuyruktakiler, _zaman, gece)
 
 
 ## Sıradaki kişi kuyruğun başından çıkıp kapıya yürür; arkadakiler birer yer ilerler. `model_adi`: gelenin modeli

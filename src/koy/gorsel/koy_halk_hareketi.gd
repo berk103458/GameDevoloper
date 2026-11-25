@@ -95,6 +95,7 @@ func yenile() -> void:
 			KarakterBeklemeCesitliligi.uygula(f, k.id)
 			preload("res://src/koy/gorsel/acilis_hane_gorunumu.gd").kur(f, k)
 			preload("res://src/koy/gorsel/koylu_durum_belirteci.gd").guncelle(f, k, faz_adi == &"gece")
+			preload("res://src/koy/gorsel/koy_gunluk_canlilik.gd").uygula(f, k, sahne.yonetim, faz_adi, sahne.alan_merkezi(m.position, m.size))
 			_durum[k.id] = {"yol": [], "adim": 0, "bekle": 0.0, "dinlen": false, "is": false, "bak": f.position, "devriye_i": k.id, "devriye": false}
 		HazirKarakterler.gorunumu_yenile(self, k)
 		var aktor: KarakterModel = modeller[k.id]
