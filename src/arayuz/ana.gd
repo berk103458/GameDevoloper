@@ -59,6 +59,7 @@ func _ready() -> void:
 	ana_menu()
 	await VarlikYuklemePaneli.bitir(self, giris_kaynaklari)
 	Ses.dongu_baslat()
+	preload("res://src/sistemler/canli_ses_koprusu.gd").kur(self)
 	if OyuncuSurumu.kopru_istendi():
 		preload("res://src/debug/oyun_koprusu.gd").bagla(self)
 

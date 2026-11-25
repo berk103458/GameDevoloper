@@ -1,0 +1,26 @@
+{
+  "surum": 1,
+  "baslik": "3. Gece Şafağı — Ufuktaki Kervan ve Yeni Sorumluluklar",
+  "profiller": {
+    "adil_kurucu": "İlk üç günde köyün hem ocağını hem adaletini ayakta tuttun. Uç yolunda dürüstlüğün duyulmaya başladı.",
+    "sert_muhafiz": "İlk üç gecede kapıyı demir gibi tuttun. Geçitteki herkes kurallarından çekiniyor.",
+    "gizli_kese": "İlk üç gecede el altından akan akçeler keseni doldurdu; ama bu fısıltılar yakında sancaktan duyulabilir."
+  },
+  "mujdeler": [
+    "• Muhafız Odası ve Kişisel Kararların kapısı açılıyor.",
+    "• Şifahane / Sargı hazırlıkları ve Çınar Altı Meclisi devreye giriyor.",
+    "• Kervan yolunda hareketlilik var: yarın kapıda büyük tüccarlar ve yeni yüzler görünebilir."
+  ],
+  "secenekler": [
+    {
+      "etiket": "Gözcüyü sura çıkar, yol ağzını tut",
+      "sonuc": "Şafakla birlikte surdaki gözcü yerini aldı (-8 Asayiş Riski, +1 Tecrübe).",
+      "etkiler": {"asayis_riski": -8, "tecrube": 1, "bayrak": "ilk3_safak_gozcu"}
+    },
+    {
+      "etiket": "Ambarı ve tezgâhı kervana hazırla",
+      "sonuc": "Tezgâhlar kuruldu, erzak dengelendi (+3 Akçe, +1 Gıda).",
+      "etkiler": {"akce": 3, "gida": 1, "bayrak": "ilk3_safak_pazar"}
+    }
+  ]
+}

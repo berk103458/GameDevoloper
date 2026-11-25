@@ -1,0 +1,41 @@
+{
+  "aciklama": "Ilk hafta (Gun 4..7 -> gun == 3, 4, 5, 6) olay, sorgu, karantina ve Cinar Alti Meclisi akisi",
+  "gunler": {
+    "3": {
+      "baslik": "4. Gün — Kervanbaşı Sungur'un Pazarlık Kervanı",
+      "aciklama": "Sabah sur dibine iki yüklü deve ve üç katırla Kervancı Sungur yanaştı. Ucuz odun-taş takası teklif ediyor ama sandıklarından birinde mühürsüz kaçak demir var.",
+      "secenekler": [
+        {"id": "resmi_takas", "etiket": "Resmî Takas Yap (-12 Akçe, +8 Odun, +6 Taş)", "bayrak": "ilkhafta_gun4_resmi", "akce": -12, "odun": 8, "tas": 6, "moral": 2, "guven": 2, "rusvet": 0},
+        {"id": "karaborsa_demir", "etiket": "Kaçak Demiri Göz Yumup Al (-8 Akçe, +10 Taş, +6 Odun, -3 Güven)", "bayrak": "ilkhafta_gun4_karaborsa", "akce": -8, "odun": 6, "tas": 10, "moral": 0, "guven": -3, "rusvet": 1},
+        {"id": "vergi_kes", "etiket": "Geçiş Bacı Kes (+10 Akçe, -2 Moral)", "bayrak": "ilkhafta_gun4_bac", "akce": 10, "odun": 0, "tas": 0, "moral": -2, "guven": 1, "rusvet": 0}
+      ]
+    },
+    "4": {
+      "baslik": "5. Gün — Muhafız Odası Nezaret Sorgusu",
+      "aciklama": "Kışlada tutulan şüpheli ulak konuşmak istiyor. Kese dolusu akçe karşılığında serbest bırakılmasını ya da Karaboran çetesinin erzak deposunu söylemeyi teklif ediyor.",
+      "secenekler": [
+        {"id": "istihbarat_al", "etiket": "Rüşveti Reddet, Çete Bilgisini Al (+5 Güven, +3 Moral)", "bayrak": "ilkhafta_gun5_istihbarat", "akce": 0, "odun": 0, "tas": 0, "moral": 3, "guven": 5, "rusvet": 0},
+        {"id": "gizli_sal", "etiket": "Keseyi Alıp Gece Arka Kapıdan Sal (+18 Akçe, -5 Güven)", "bayrak": "ilkhafta_gun5_rusvet", "akce": 18, "odun": 0, "tas": 0, "moral": -2, "guven": -5, "rusvet": 1},
+        {"id": "sancak_teslim", "etiket": "Sancak Subaşısına Teslim Et (+8 Akçe Ödül, +4 Güven)", "bayrak": "ilkhafta_gun5_sancak", "akce": 8, "odun": 0, "tas": 0, "moral": 1, "guven": 4, "rusvet": 0}
+      ]
+    },
+    "5": {
+      "baslik": "6. Gün — Şifahane Kara Humma Şüphesi",
+      "aciklama": "Aşağı köyden gelen iki yolcuda yüksek ateş ve boğuk öksürük görüldü. Ebe Dudu derhâl üç günlük karantina ve şifalı ot kaynatılmasını istiyor.",
+      "secenekler": [
+        {"id": "karantina_kur", "etiket": "Sıkı Karantina & İlaç Ayır (-4 Erzak, +6 Moral, +4 Güven)", "bayrak": "ilkhafta_gun6_karantina", "akce": 0, "erzak": -4, "moral": 6, "guven": 4, "rusvet": 0},
+        {"id": "ot_al", "etiket": "Zaviyeden Merhem Getirt (-10 Akçe, +4 Moral, +3 Güven)", "bayrak": "ilkhafta_gun6_zaviye", "akce": -10, "erzak": 0, "moral": 4, "guven": 3, "rusvet": 0},
+        {"id": "yola_cikar", "etiket": "Risk Alma, Yolcuları Geri Çevir (-6 Moral, +2 Güven)", "bayrak": "ilkhafta_gun6_ret", "akce": 0, "erzak": 0, "moral": -6, "guven": 2, "rusvet": 0}
+      ]
+    },
+    "6": {
+      "baslik": "7. Gün — İlk Hafta Çınar Altı Hesaplaşma Meclisi",
+      "aciklama": "İlk haftanın sonunda köyün ileri gelenleri Çınar altında toplandı. Kapıda tuttuğun nöbeti, adaletini ve ambarın durumunu oylayıp 2. hafta fermanını belirleyecekler.",
+      "secenekler": [
+        {"id": "meclis_adalet", "etiket": "Adalet ve Nöbet Yemini Ver (+6 Güven, +5 Moral)", "bayrak": "ilkhafta_gun7_ferman_adalet", "akce": 0, "odun": 4, "tas": 4, "moral": 5, "guven": 6, "rusvet": 0},
+        {"id": "meclis_imece", "etiket": "İmece ve Ambar Seferberliği Başlat (+6 Erzak, +6 Odun, +4 Moral)", "bayrak": "ilkhafta_gun7_ferman_imece", "akce": 0, "erzak": 6, "odun": 6, "moral": 4, "guven": 2, "rusvet": 0},
+        {"id": "meclis_vergi", "etiket": "Sancak Vergisi & Sıkı Yönetim İlan Et (+16 Akçe, +5 Güven, -4 Moral)", "bayrak": "ilkhafta_gun7_ferman_vergi", "akce": 16, "odun": 0, "tas": 0, "moral": -4, "guven": 5, "rusvet": 0}
+      ]
+    }
+  }
+}

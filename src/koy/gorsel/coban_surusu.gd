@@ -2,6 +2,13 @@
 class_name CobanSurusu
 extends Node3D
 static var AYAR: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/coban_surusu.json"))
+static func _ayar() -> Dictionary:
+ if AYAR.is_empty():
+  var metin := FileAccess.get_file_as_string("res://data/coban_surusu.json")
+  if metin != "":
+   var v: Variant = JSON.parse_string(metin)
+   if v is Dictionary: AYAR = v
+ return AYAR
 var halk: KoyHalkHareketi
 var bina_id := -1
 var coban_id := -1
@@ -13,7 +20,7 @@ var kapali := true
 var _zaman := 0.0
 ## CHR ağıl kimliği korunur; kurulum bedeline dört koyunluk başlangıç sürüsü dahildir.
 static func ekle(turler: Dictionary) -> void:
- turler["agil"] = AYAR.agil.duplicate(true)
+ turler["agil"] = _ayar().agil.duplicate(true)
 ## CSV kilidinde mevcut yapı adı/açıklaması adaptörü için okunur metin.
 static func ad(anahtar: String) -> String:
  return TranslationServer.translate(anahtar)

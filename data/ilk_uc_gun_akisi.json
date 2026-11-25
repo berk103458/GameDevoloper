@@ -1,0 +1,129 @@
+{
+  "surum": 1,
+  "hedef_ziyaretci": {
+    "gun_1": 3,
+    "gun_2": 3
+  },
+  "sablonlar_gun_1": [
+    {
+      "id": "ilk3_gezgin_oduncu",
+      "ad": "Yorgun Oduncu Bekir",
+      "sinif": "ciftci",
+      "portre": "farmer_03",
+      "stat": 5,
+      "giris": "Soğuk rüzgârda baltasını omzuna vurmuş, nefesi buharlaşıyor.",
+      "acilis": "Selamünaleyküm muhafız! Orman yolunda tipiye yakalandım, bir gece sığınacak yer ararım.",
+      "sorular": [
+        ["Nereden gelir, nereye gidersin?", "Kuzey sırtlarından inerim. Sancak yoluna inecektim ama fırtına geçidi kapadı."],
+        ["Baltan neden taze çentikli?", "Devrik bir meşeyi parçaladım da... Yoksa başka bir şey mi sandın?"],
+        ["(Sorgu) Dün gece sur dibinde görülen ateş senin miydi?", "Benim değildi beyim, vallahi soğuktan titriyordum, ateş yakacak çıram bile yoktu."]
+      ],
+      "soru_ust": [-1, -1, 1],
+      "secenekler": ["kabul", "ret"],
+      "esikler": [0, 0],
+      "etki_kabul": [4, 2, 0, 0],
+      "etki_ret": [-2, 0, 0, 2],
+      "gizli_akce": 0
+    },
+    {
+      "id": "ilk3_sorgulu_haberci",
+      "ad": "Topal Çoban Musa",
+      "sinif": "ciftci",
+      "portre": "farmer_04",
+      "stat": 4,
+      "giris": "Ayağını sürüyerek kapıya yanaşır, gözleri sürekli gerideki karanlığı tarar.",
+      "acilis": "Aman beyim, kurtlar sürüyü dağıttı! Bu gece şu kapıdan içeri koymazsan sabaha çıkmam.",
+      "sorular": [
+        ["Sürün neredeydi, kaç baş koyunun vardı?", "Dere yatağında beş keçiyle üç koyun... Hepsi ürküp vadiye kaçtı."],
+        ["Ellerin neden kömür karası?", "Koyun güderken çalı tutuşturmuştum, rüzgâr dağıtınca elim yüzüm is oldu."],
+        ["(Sıkıştır) Kömür isinde demirci yağı kokusu var; doğru söyle!", "Eh... Bir süre eski bir nalbantın yanında çıraklık etmiştim, yalan yok."]
+      ],
+      "soru_ust": [-1, -1, 1],
+      "secenekler": ["kabul", "ret"],
+      "esikler": [0, 1],
+      "etki_kabul": [5, 1, 0, -2],
+      "etki_ret": [-1, 2, 0, 1],
+      "gizli_akce": 0
+    },
+    {
+      "id": "ilk3_ikilemli_usta",
+      "ad": "Marangoz Çırağı İdris",
+      "sinif": "esnaf",
+      "portre": "merchant_01",
+      "stat": 6,
+      "giris": "Elinde bez bir çıkın ve rende ile kapı eşiğinde saygıyla bekler.",
+      "acilis": "Ustamı geçen hafta kaybettim muhafız. Çatınız akıyorsa, kazığınız gevşekse elimden iş gelir.",
+      "sorular": [
+        ["Hangi işte mahirsin?", "Ahşap çatı, sundurma ve sürgü tamiri... İş verirsen ekmeğimi çıkarırım."],
+        ["Yanında ne getirdin?", "İki kuruşluk rende, biraz çivi ve bir tas kuru bulgur."]
+      ],
+      "soru_ust": [-1, -1],
+      "secenekler": ["kabul", "ret"],
+      "esikler": [0, 0],
+      "etki_kabul": [3, 2, 1, 2],
+      "etki_ret": [-3, 0, 0, 0],
+      "gizli_akce": 0
+    }
+  ],
+  "sablonlar_gun_2": [
+    {
+      "id": "ilk3_kurnaz_cerci",
+      "ad": "Çerçi Hacı Süleyman",
+      "sinif": "esnaf",
+      "portre": "merchant_02",
+      "stat": 5,
+      "giris": "Sırtında şişkin, dikişleri gergin bir meşin heybe taşır; gülümsemesi fazla hızlıdır.",
+      "acilis": "Hayırlı nöbetler yiğidim! İğne, iplik, tuz getiririm; geçersen gönlünü de hoş tutarım.",
+      "sorular": [
+        ["Bu saatte hangi kervandan koptun?", "Tekfur pazarı dağılınca kestirmeden aşayım dedim, yol biraz uzadı."],
+        ["Heybenin altı neden bu kadar ağır?", "Tuz torbası evladım, taş gibi oturuyor dibe. Başka ne olacak?"],
+        ["(Yüzleş) Tuz bu kadar şıngırdamaz; astarında ne saklarsın?", "Canım, iki bakır tas ile birkaç eski sikke... Yolda düşmesin diye diktim."]
+      ],
+      "soru_ust": [-1, -1, 1],
+      "secenekler": ["kabul", "rusvet", "ret"],
+      "esikler": [0, 0, 0],
+      "etki_kabul": [1, -1, 2, -2],
+      "etki_ret": [0, 3, 0, 2],
+      "gizli_akce": 9,
+      "gizli_esya": "gumus_yuzuk"
+    },
+    {
+      "id": "ilk3_kaygili_hekim",
+      "ad": "Otacı Bacı Saliha",
+      "sinif": "ciftci",
+      "portre": "farmer_02",
+      "stat": 6,
+      "giris": "Belinde kurutulmuş ot demetleri, yüzünde yorgun ama kararlı bir ifade var.",
+      "acilis": "Kış kapıda muhafız. Yaralıya sargı, öksürene ıhlamur kaynatırım; köyünüzde elime ihtiyaç olur.",
+      "sorular": [
+        ["Hangi otları tanırsın?", "Kantaron, kekik, söğüt kabuğu... Soğuk algınlığına da yaraya da yetişirim."],
+        ["Önceki obadan neden ayrıldın?", "Beyleri haracı ödeyemeyince oba dağıldı, sağlam kalanlar yola düştü."]
+      ],
+      "soru_ust": [-1, -1],
+      "secenekler": ["kabul", "ret"],
+      "esikler": [0, 0],
+      "etki_kabul": [5, 3, 0, 1],
+      "etki_ret": [-4, -1, 0, 0],
+      "gizli_akce": 0
+    },
+    {
+      "id": "ilk3_sinir_izcisi",
+      "ad": "Yolcu Kaya",
+      "sinif": "asker",
+      "portre": "soldier_01",
+      "stat": 6,
+      "giris": "Pelerini çamurlu, çizmesinin topuğunda kırık bir mahmuz izi var.",
+      "acilis": "Sancak yolundan gelirim. Geçitte kurt izleri çoğaldı, bir tas sıcak çorba için bile nöbet tutarım.",
+      "sorular": [
+        ["Yolda başka kimseye rastladın mı?", "İki saat geride meşalesiz üç atlı gölgesi gördüm; köyünüze doğru bakıyorlardı."],
+        ["Sancak mührün veya tanığın var mı?", "Eski bölükten dağıldım; tek tanığım elimdeki kılıç nasırıdır."]
+      ],
+      "soru_ust": [-1, -1],
+      "secenekler": ["kabul", "kisla", "ret"],
+      "esikler": [0, 0, 0],
+      "etki_kabul": [2, 2, 0, 4],
+      "etki_ret": [-1, 1, 0, -2],
+      "gizli_akce": 0
+    }
+  ]
+}

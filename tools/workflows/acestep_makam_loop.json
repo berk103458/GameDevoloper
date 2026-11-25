@@ -1,0 +1,47 @@
+{
+  "_meta_bilgi": {
+    "proje": "Kapi Muhafizi (GameDevoloper)",
+    "aciklama": "ComfyUI ACE-Step 1.0 (Apache-2.0) ve Stable Audio Open 1.0 yerel makam muzigi ve stinger uretim is akisi sablonu",
+    "referans_url": "https://docs.comfy.org/tutorials/audio/ace-step/ace-step-v1",
+    "ahmet_kurali_uyumu": "Tamamen yerel uretim, sifir telif riski, Bati orkestrasi ve modern synth negatif filtreli"
+  },
+  "1": {
+    "class_type": "ACEStepModelLoader",
+    "inputs": {
+      "model_name": "ace_step_v1_3.5b.safetensors",
+      "precision": "fp16",
+      "cpu_offload": true
+    },
+    "_meta": {
+      "title": "ACE-Step 1.0 Model Yukleyici (RTX 3050 4GB VRAM Uyumlu)"
+    }
+  },
+  "2": {
+    "class_type": "ACEStepTextToMusic",
+    "inputs": {
+      "model": ["1", 0],
+      "tags": "solo ney reed flute, sparse kopuz lute, 14th century Anatolian frontier night, Hicaz Ussak makam, microtonal, slow 55 bpm, somber, lonely, acoustic room",
+      "negative_tags": "western symphony orchestra, Hollywood trailer brass, strings, cello, piano, modern synth pads, percussion, drums, lyrics, choir, 8-bit chiptune, snake charmer cliches",
+      "lyrics": "[instrumental]",
+      "duration_seconds": 75.0,
+      "guidance_scale": 4.5,
+      "infer_steps": 50,
+      "seed": 124301,
+      "omega_scale": 10.0
+    },
+    "_meta": {
+      "title": "ACE-Step Makam Muzigi Sentezleyici"
+    }
+  },
+  "3": {
+    "class_type": "SaveAudioWAV",
+    "inputs": {
+      "audio": ["2", 0],
+      "filename_prefix": "kapi_muhafizi/muzik_gece_dongu",
+      "sample_rate": 44100
+    },
+    "_meta": {
+      "title": "WAV Kaydedici (44.1 kHz)"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "surum": 1,
+  "tepkiler": [
+    {
+      "id": "ilk_aile_soguk_esik",
+      "gun": 0,
+      "tetik": "ziyaret_acilis",
+      "sure_sn": 8.0,
+      "ses": "sfx_ruzgar",
+      "uyari": "Soğuk rüzgâr meşaleyi savurdu; Zeynep eşikte titriyor!",
+      "secenekler": [
+        {
+          "etiket": "Ateşe yaklaştır ve sıcak su ver",
+          "anlati": "[i][color=#C4843A]Eşikteki çorbadan bir tas uzattın; Zeynep'in titremesi dindi (+4 Moral).[/color][/i]",
+          "bayrak": "ilk3_ali_sicak_karsilama",
+          "moral_ek": 4,
+          "adalet_ek": 0,
+          "tecrube_ek": 0,
+          "ipucu_ac": false
+        },
+        {
+          "etiket": "Mesafeyi koru, kimlik sor",
+          "anlati": "[i][color=#82C4C4]Nöbet mesafesini korudun; tavrın net ve disiplinli (+2 Adalet).[/color][/i]",
+          "bayrak": "ilk3_ali_mesafeli",
+          "moral_ek": 0,
+          "adalet_ek": 2,
+          "tecrube_ek": 0,
+          "ipucu_ac": false
+        }
+      ],
+      "zaman_asimi_anlati": "[i]Soğuk rüzgâr dinene kadar bekledin; sorgu kaldığı yerden sürdü.[/i]"
+    },
+    {
+      "id": "supheli_kusak_eli",
+      "gun": 1,
+      "tetik": "ilk_soru_sonrasi",
+      "sure_sn": 6.5,
+      "ses": "sfx_chr_kabza",
+      "uyari": "Yolcunun eli kuşağının altındaki sert cisme kaydı!",
+      "secenekler": [
+        {
+          "etiket": "\"Çek elini kuşağından!\" (Anında Uyar)",
+          "anlati": "[i][color=#C4843A]Refleksinle yolcuyu yakaladın; gözünü kaçırdı (+1 Tecrübe, gizli ipucu açıldı).[/color][/i]",
+          "bayrak": "ilk3_gun1_refleks_yakalandi",
+          "moral_ek": 0,
+          "adalet_ek": 1,
+          "tecrube_ek": 1,
+          "ipucu_ac": true
+        },
+        {
+          "etiket": "Bozuntuya verme, gözlemle",
+          "anlati": "[i][color=#82C4C4]Sessizce izledin; yolcu elini geri çekip gülümsedi.[/color][/i]",
+          "bayrak": "ilk3_gun1_sakin_gozlem",
+          "moral_ek": 0,
+          "adalet_ek": 0,
+          "tecrube_ek": 0,
+          "ipucu_ac": false
+        }
+      ],
+      "zaman_asimi_anlati": "[i]Yolcu elini hızlıca belinden çekip toparlandı.[/i]"
+    },
+    {
+      "id": "heybe_metal_tikirti",
+      "gun": 2,
+      "tetik": "ziyaret_acilis_gizli_astar",
+      "sure_sn": 6.5,
+      "ses": "sfx_chr_metal",
+      "uyari": "Heybe yere konurken astardan boğuk bir metal şangırtısı geldi!",
+      "secenekler": [
+        {
+          "etiket": "Heybeyi silkele ve dikişi işaretle",
+          "anlati": "[i][color=#C4843A]Sert dikiş yerini gözünle işaretledin; heybeyi açtığında işin kolaylaşacak (+1 Tecrübe).[/color][/i]",
+          "bayrak": "ilk3_gun2_tikirti_yakalandi",
+          "moral_ek": 0,
+          "adalet_ek": 0,
+          "tecrube_ek": 1,
+          "ipucu_ac": false
+        },
+        {
+          "etiket": "Duymamış gibi yap",
+          "anlati": "[i]Sesin üstünde durmadın; yolcu rahatlayıp heybesini arkaya çekti.[/i]",
+          "bayrak": "ilk3_gun2_tikirti_bekledi",
+          "moral_ek": 0,
+          "adalet_ek": 0,
+          "tecrube_ek": 0,
+          "ipucu_ac": false
+        }
+      ],
+      "zaman_asimi_anlati": "[i]Yolcu heybesini ayağının arkasına çekip gülümsedi.[/i]"
+    }
+  ]
+}

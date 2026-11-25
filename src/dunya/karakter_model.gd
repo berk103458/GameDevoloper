@@ -35,6 +35,7 @@ var _rota_ilerlemesi := 0.0
 ## Görünürlük önbelleği (`gorunurluk`): boyanan parçalar ve fener ışıklarının taban güçleri.
 var _parcalar: Array[GeometryInstance3D] = []
 var _gorunurluk := 1.0
+var _gorunurluk_tween: Tween
 
 ## Klip dosyalarından çıkarılan animasyonlar (yol → Animation); aynı karakterin kopyaları paylaşır.
 static var _klip_onbellek: Dictionary = {}
@@ -437,6 +438,23 @@ func don(nokta: Vector3) -> void:
 func _hedef_aci(yon: Vector3) -> float:
 	var aci := atan2(yon.x, yon.z)
 	return rotation.y + wrapf(aci - rotation.y, -PI, PI)
+
+
+func mevcut_gorunurluk() -> float:
+	return _gorunurluk
+
+
+func gorunurluk_gecis(hedef: float, sure: float = 1.6) -> void:
+	hedef = clampf(hedef, 0.0, 1.0)
+	if _gorunurluk_tween != null and _gorunurluk_tween.is_valid():
+		_gorunurluk_tween.kill()
+	if not is_inside_tree() or sure <= 0.01:
+		gorunurluk(hedef)
+		return
+	var baslangic := _gorunurluk
+	_gorunurluk_tween = create_tween()
+	_gorunurluk_tween.tween_method(gorunurluk, baslangic, hedef, sure)
+	await _gorunurluk_tween.finished
 
 
 ## Görünürlük 0..1: uzakta sise karışan ya da sisten çıkan kişi ani belirmez, yavaşça görünür olur.

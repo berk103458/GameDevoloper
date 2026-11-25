@@ -1,0 +1,149 @@
+{
+  "surum": 1,
+  "olaylar": [
+    {
+      "id": "ocak_ruzgari",
+      "gun": 0,
+      "konum_tipi": "ocak",
+      "gecikme_sn": 6.5,
+      "sure_sn": 28.0,
+      "baslik": "Ocak Ateşi Sönüyor",
+      "aciklama": "Sert bozkır rüzgârı meydan ocağının közünü savuruyor. Ateş sönerse ilk gece morali düşecek.",
+      "ses": "sfx_olay",
+      "secenekler": [
+        {
+          "etiket": "1 Odun atıp ateşi harla",
+          "sonuc_metni": "Kuru meşe odunu alev aldı; meydan yeniden ısındı (+3 Moral).",
+          "gereksinim": {"odun": 1},
+          "etkiler": {"odun": -1, "moral": 3, "bayrak": "ilk3_ocak_harlandi"}
+        },
+        {
+          "etiket": "Eşinle taş siper ör",
+          "sonuc_metni": "Rüzgârın önünü taşla kestiniz; odun harcamadan közü korudunuz (+1 Moral).",
+          "gereksinim": {},
+          "etkiler": {"moral": 1, "bayrak": "ilk3_ocak_siper"}
+        }
+      ]
+    },
+    {
+      "id": "tas_yatagi_halka",
+      "gun": 0,
+      "konum_tipi": "tas_yatagi",
+      "gecikme_sn": 14.0,
+      "sure_sn": 28.0,
+      "baslik": "Kazıda Eski Demir Halka",
+      "aciklama": "Taş yatağının kenarında toprağa gömülü paslı bir sandık halkası göründü.",
+      "ses": "sfx_chr_metal",
+      "secenekler": [
+        {
+          "etiket": "Dikkatle sök ve incele",
+          "sonuc_metni": "Halkanın altından birkaç eski bakır akçe çıktı (+2 Akçe).",
+          "gereksinim": {},
+          "etkiler": {"akce": 2, "bayrak": "ilk3_halka_incelendi"}
+        },
+        {
+          "etiket": "Zaman kaybetme, taş kır",
+          "sonuc_metni": "İşçiler hız kesmeden taş çıkardı; istife taş eklendi (+2 Taş).",
+          "gereksinim": {},
+          "etkiler": {"tas": 2, "bayrak": "ilk3_tas_hizlandi"}
+        }
+      ]
+    },
+    {
+      "id": "kuyu_cikrigi",
+      "gun": 1,
+      "konum_tipi": "kuyu",
+      "gecikme_sn": 6.5,
+      "sure_sn": 28.0,
+      "baslik": "Kuyu Çıkrığı Sıkıştı",
+      "aciklama": "Meydan kuyusunun halatı makaraya dolandı; kova yarı yolda asılı kaldı.",
+      "ses": "sfx_bar_catlak",
+      "secenekler": [
+        {
+          "etiket": "Bizzat omuz verip aç",
+          "sonuc_metni": "Çıkrığı söktün, su yeniden çekiliyor (+2 Su, +2 Moral).",
+          "gereksinim": {},
+          "etkiler": {"su": 2, "moral": 2, "bayrak": "ilk3_kuyu_acildi"}
+        },
+        {
+          "etiket": "1 Akçeye demir çivi çaktır",
+          "sonuc_metni": "Çıkrık sağlamca onarıldı; uzun süre aksamayacak (+3 Su, +1 Adalet).",
+          "gereksinim": {"akce": 1},
+          "etkiler": {"akce": -1, "su": 3, "adalet": 1, "bayrak": "ilk3_kuyu_onarildi"}
+        }
+      ]
+    },
+    {
+      "id": "sacak_paylasim",
+      "gun": 1,
+      "konum_tipi": "meydan",
+      "gecikme_sn": 15.0,
+      "sure_sn": 28.0,
+      "baslik": "Ocak Başında Pay Tartışması",
+      "aciklama": "Köylüler akşam tayını yüzünden hafifçe mırıldanmaya başladı.",
+      "ses": "sfx_kalabalik",
+      "secenekler": [
+        {
+          "etiket": "Ambardan 1 gıda paylaştır",
+          "sonuc_metni": "Sofraya bir tas daha kondu; sesler yatıştı (+4 Moral).",
+          "gereksinim": {"gida": 1},
+          "etkiler": {"gida": -1, "moral": 4, "bayrak": "ilk3_pay_paylasildi"}
+        },
+        {
+          "etiket": "Nöbet düzenini hatırlat",
+          "sonuc_metni": "Sözün dinlendi; düzen korundu ama yüzler asıldı (+1 Adalet, -3 Asayiş Riski, -1 Moral).",
+          "gereksinim": {},
+          "etkiler": {"adalet": 1, "asayis_riski": -3, "moral": -1, "bayrak": "ilk3_pay_disiplin"}
+        }
+      ]
+    },
+    {
+      "id": "ambar_karga",
+      "gun": 2,
+      "konum_tipi": "ocak",
+      "gecikme_sn": 6.5,
+      "sure_sn": 28.0,
+      "baslik": "Erzak Çuvallarına Karga Dadandı",
+      "aciklama": "Kuzeyden inen karga sürüsü açıkta kalan tahıl çuvallarını gagalıyor.",
+      "ses": "sfx_olay",
+      "secenekler": [
+        {
+          "etiket": "Çuvalları içeri taşıt ve ört",
+          "sonuc_metni": "Erzak kurtarıldı, kimse aç kalmayacak (+1 Gıda, +1 Moral).",
+          "gereksinim": {},
+          "etkiler": {"gida": 1, "moral": 1, "bayrak": "ilk3_ambar_korundu"}
+        },
+        {
+          "etiket": "1 Odunla duman yakıp korkut",
+          "sonuc_metni": "Sürü dağıldı; gözcüler de uyanık kaldı (-1 Odun, -4 Asayiş Riski).",
+          "gereksinim": {"odun": 1},
+          "etkiler": {"odun": -1, "asayis_riski": -4, "bayrak": "ilk3_ambar_duman"}
+        }
+      ]
+    },
+    {
+      "id": "sur_disi_iz",
+      "gun": 2,
+      "konum_tipi": "kapi",
+      "gecikme_sn": 15.0,
+      "sure_sn": 28.0,
+      "baslik": "Sur Dibinde Taze Ayak İzi",
+      "aciklama": "Kapı eşiğinin biraz açığında, çamurda ağır yüklü bir yolcuya ait taze izler var.",
+      "ses": "sfx_adim",
+      "secenekler": [
+        {
+          "etiket": "İzleri incele ve not al",
+          "sonuc_metni": "Ağır heybeli birinin geceye sarktığını anladın. Bu akşamki kapıda işine yarayacak!",
+          "gereksinim": {},
+          "etkiler": {"bayrak": "ilk3_kesif_ipucu_gun2"}
+        },
+        {
+          "etiket": "Kazıkları sağlamlaştır",
+          "sonuc_metni": "Eşik güvene alındı; gece nöbeti daha sağlam (-5 Asayiş Riski).",
+          "gereksinim": {},
+          "etkiler": {"asayis_riski": -5, "bayrak": "ilk3_sur_saglamlasti"}
+        }
+      ]
+    }
+  ]
+}

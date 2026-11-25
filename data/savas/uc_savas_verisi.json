@@ -1,0 +1,88 @@
+{
+  "aciklama": "ROADMAP 3 (K1-K15) uyumlu 13. yy Selcuklu uc savasi veri tablosu",
+  "silahlar": {
+    "kilic": {"ad": "Kılıç", "hasar": 4, "menzil": 1, "sur_bonusu": 0},
+    "mizrak": {"ad": "Mızrak", "hasar": 4, "menzil": 2, "sur_bonusu": 0},
+    "turk_yayi": {"ad": "Türk Yayı", "hasar": 3, "menzil": 5, "sur_bonusu": 2},
+    "balta": {"ad": "Balta", "hasar": 4, "menzil": 1, "sur_bonusu": 0},
+    "sapan": {"ad": "Sapan", "hasar": 2, "menzil": 4, "sur_bonusu": 1},
+    "mogol_yayi": {"ad": "Bozkır Yayı", "hasar": 4, "menzil": 5, "sur_bonusu": 0}
+  },
+  "birimler": {
+    "muhafiz": {"ad": "Kapı Muhafızı", "taraf": "dost", "can": 18, "savunma": 6, "zirh": 2, "silah": "kilic", "hiz": 4, "muhafiz_mi": true},
+    "kapi_mizrakli": {"ad": "Kapı Mızraklısı", "taraf": "dost", "can": 14, "savunma": 6, "zirh": 2, "silah": "mizrak", "hiz": 3},
+    "sur_okcusu": {"ad": "Sur Okçusu", "taraf": "dost", "can": 11, "savunma": 5, "zirh": 1, "silah": "turk_yayi", "hiz": 4},
+    "turkmen_alp": {"ad": "Türkmen Alp", "taraf": "dost", "can": 15, "savunma": 6, "zirh": 2, "silah": "kilic", "hiz": 5},
+    "koylu_milis": {"ad": "Köylü Milis", "taraf": "dost", "can": 10, "savunma": 4, "zirh": 0, "silah": "balta", "hiz": 3},
+    "harami": {"ad": "Kızıl Karga Harami", "taraf": "dusman", "can": 11, "savunma": 5, "zirh": 1, "silah": "balta", "hiz": 4},
+    "harami_okcu": {"ad": "Eşkıya Okçusu", "taraf": "dusman", "can": 9, "savunma": 4, "zirh": 0, "silah": "sapan", "hiz": 4},
+    "tekfur_askeri": {"ad": "Tekfur Sınır Eri", "taraf": "dusman", "can": 15, "savunma": 6, "zirh": 2, "silah": "mizrak", "hiz": 3},
+    "mogol_oncu": {"ad": "Moğol Keşif Atlısı", "taraf": "dusman", "can": 14, "savunma": 6, "zirh": 1, "silah": "mogol_yayi", "hiz": 5}
+  },
+  "senaryolar": {
+    "kapi_duellosu": {
+      "ad": "Kapı Önü Düellosu",
+      "izgara": [8, 6],
+      "gece": true,
+      "dostlar": [{"sablon": "muhafiz", "x": 1, "y": 2, "sur": false}],
+      "dusmanlar": [{"sablon": "harami", "x": 5, "y": 2, "sur": false}]
+    },
+    "kapi_arbedesi": {
+      "ad": "Kapı Arbedesi",
+      "izgara": [8, 6],
+      "gece": true,
+      "dostlar": [
+        {"sablon": "muhafiz", "x": 1, "y": 2, "sur": false},
+        {"sablon": "kapi_mizrakli", "x": 1, "y": 3, "sur": false}
+      ],
+      "dusmanlar": [
+        {"sablon": "harami", "x": 5, "y": 2, "sur": false},
+        {"sablon": "harami_okcu", "x": 6, "y": 3, "sur": false}
+      ]
+    },
+    "gece_harami_baskini": {
+      "ad": "Gece Sur Savunması (Harami Baskını)",
+      "izgara": [10, 7],
+      "gece": true,
+      "dostlar": [
+        {"sablon": "muhafiz", "x": 2, "y": 3, "sur": false},
+        {"sablon": "kapi_mizrakli", "x": 2, "y": 4, "sur": false},
+        {"sablon": "sur_okcusu", "x": 1, "y": 1, "sur": true}
+      ],
+      "dusmanlar": [
+        {"sablon": "harami", "x": 7, "y": 2, "sur": false},
+        {"sablon": "harami", "x": 7, "y": 4, "sur": false},
+        {"sablon": "harami_okcu", "x": 8, "y": 3, "sur": false}
+      ]
+    },
+    "tekfur_oncu_kusatmasi": {
+      "ad": "Tekfur Öncü Kuşatması",
+      "izgara": [10, 7],
+      "gece": false,
+      "dostlar": [
+        {"sablon": "muhafiz", "x": 2, "y": 3, "sur": false},
+        {"sablon": "kapi_mizrakli", "x": 2, "y": 2, "sur": false},
+        {"sablon": "sur_okcusu", "x": 1, "y": 5, "sur": true}
+      ],
+      "dusmanlar": [
+        {"sablon": "tekfur_askeri", "x": 7, "y": 2, "sur": false},
+        {"sablon": "tekfur_askeri", "x": 7, "y": 4, "sur": false},
+        {"sablon": "harami_okcu", "x": 8, "y": 3, "sur": false}
+      ]
+    },
+    "mogol_kesif_kolu": {
+      "ad": "Küçük Moğol Keşif Kolu",
+      "izgara": [10, 7],
+      "gece": false,
+      "dostlar": [
+        {"sablon": "muhafiz", "x": 2, "y": 3, "sur": false},
+        {"sablon": "turkmen_alp", "x": 2, "y": 4, "sur": false},
+        {"sablon": "sur_okcusu", "x": 1, "y": 2, "sur": true}
+      ],
+      "dusmanlar": [
+        {"sablon": "mogol_oncu", "x": 7, "y": 2, "sur": false},
+        {"sablon": "mogol_oncu", "x": 8, "y": 4, "sur": false}
+      ]
+    }
+  }
+}

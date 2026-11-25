@@ -83,13 +83,18 @@ func yenile() -> void:
 			if h.x < 0:
 				continue
 			var temel_ad := Dunya3B.karakter_adi(k.adli_id, k.portre, k.sinif)
-			var f := Dunya3B.karakter(HazirKarakterler.koy_adi(k, temel_ad), temel_ad)
+			var cesit := preload("res://src/dunya/karakter_gorunum_cesitliligi.gd")
+			var f := Dunya3B.karakter(cesit.koy_modeli(k, temel_ad), temel_ad)
 			f.position = _konum(h)
+			f.scale = Vector3.ONE * cesit.boy_carpani(k.id)
 			sahne._halk.add_child(f)
+			f.gorunurluk(0.0)
+			f.gorunurluk_gecis(1.0, 0.35)
 			f.set_meta("koylu_id", k.id)
 			modeller[k.id] = f
 			KarakterBeklemeCesitliligi.uygula(f, k.id)
 			preload("res://src/koy/gorsel/acilis_hane_gorunumu.gd").kur(f, k)
+			preload("res://src/koy/gorsel/koylu_durum_belirteci.gd").guncelle(f, k, faz_adi == &"gece")
 			_durum[k.id] = {"yol": [], "adim": 0, "bekle": 0.0, "dinlen": false, "is": false, "bak": f.position, "devriye_i": k.id, "devriye": false}
 		HazirKarakterler.gorunumu_yenile(self, k)
 		var aktor: KarakterModel = modeller[k.id]
@@ -97,9 +102,10 @@ func yenile() -> void:
 		_iste(k.id)
 	for id in modeller.keys():
 		if not kalan.has(id):
-			modeller[id].queue_free()
+			var silinecek: KarakterModel = modeller[id]
 			modeller.erase(id)
 			_durum.erase(id)
+			_yumusak_kaldir(silinecek)
 	MuhafizDonanimi.yenile(self)
 	KonuslanmaDonanimi.yenile(self)
 	CobanSurusu.yenile(self)
@@ -249,7 +255,8 @@ func _planla(id: int) -> void:
 		bas = KoyRotaAraligi.bos_hucre(self, ham, f)
 		if bas.x < 0:
 			return
-		f.position = _konum(bas)
+		if f.position.distance_to(_konum(bas)) > 5.0:
+			f.position = _konum(bas)
 	var m := sahne.yonetim.a.meydan
 	var bekleme := rotaci.yakin(m.position + Vector2i(id % m.size.x, (id / m.size.x) % m.size.y))
 	var son := bekleme
@@ -416,3 +423,15 @@ func _adim(id: int) -> void:
 
 func _konum(h: Vector2i) -> Vector3:
 	return sahne.alan_merkezi(h, Vector2i.ONE)
+
+
+func _yumusak_kaldir(f: KarakterModel) -> void:
+	if not is_instance_valid(f):
+		return
+	f.yurumeyi_durdur()
+	if not f.is_inside_tree():
+		f.queue_free()
+		return
+	await f.gorunurluk_gecis(0.0, 0.35)
+	if is_instance_valid(f):
+		f.queue_free()

@@ -1,0 +1,49 @@
+{
+  "aciklama": "Sancak Subasisi Arananlar & Kacak Eskal Pusulasi (Her gun veya 2 gunde bir guncellenir)",
+  "ilanlar": [
+    {
+      "id": "eskal_dag_kacak",
+      "baslik": "Dağ Geçidi Kaçağı",
+      "iz_ipucu": "Çizmesinde kızıl dağ çamuru ve kuşağında gizli hançer şişkinliği taşır.",
+      "hedef_sinif": "ciftci",
+      "hedef_bolge": "Karaboran",
+      "fiziksel_iz_kodu": "camurlu_cizme",
+      "odul_akce": 14,
+      "odul_itibar_asker": 2,
+      "gecerli_gunler": [0, 1]
+    },
+    {
+      "id": "eskal_sahte_ulak",
+      "baslik": "Sahte Mühürlü Ulak",
+      "iz_ipucu": "Elinde mürekkep lekesi, koltuğunda balmumu kırığı ve sahte sancak tezkeresi vardır.",
+      "hedef_sinif": "esnaf",
+      "hedef_bolge": "Tekfur Hisarı",
+      "fiziksel_iz_kodu": "sahte_muhur_izi",
+      "odul_akce": 18,
+      "odul_itibar_asker": 3,
+      "gecerli_gunler": [2, 3]
+    },
+    {
+      "id": "eskal_kundakci",
+      "baslik": "Katran Fitilli Kundakçı",
+      "iz_ipucu": "Kol yeninde yanık is kokusu ve sargı altında katranlı bez taşır.",
+      "hedef_sinif": "ciftci",
+      "hedef_bolge": "Taşlık Hisar",
+      "fiziksel_iz_kodu": "katran_isi",
+      "odul_akce": 20,
+      "odul_itibar_asker": 3,
+      "gecerli_gunler": [4, 5]
+    },
+    {
+      "id": "eskal_harami_oncu",
+      "baslik": "Karaboran Öncü Fedaisi",
+      "iz_ipucu": "Omuz sargısı altında kama izi, yüzünde donmuş yara izi bulunur.",
+      "hedef_sinif": "asker",
+      "hedef_bolge": "Karaboran",
+      "fiziksel_iz_kodu": "sargi_alti_kama",
+      "odul_akce": 22,
+      "odul_itibar_asker": 4,
+      "gecerli_gunler": [6, 7, 8, 9]
+    }
+  ]
+}

@@ -12,10 +12,17 @@ var son_gece := -1
 var son_sabah := -1
 var rng := RandomNumberGenerator.new()
 
+static func _ayar() -> Dictionary:
+	if AYAR.is_empty():
+		var okunan: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/koy/tas_yatagi.json"))
+		if okunan is Dictionary:
+			AYAR = okunan
+	return AYAR
+
 static func yeni(y: KoyYonetimi, tohum: int) -> TasYatagi:
 	var t := TasYatagi.new()
 	t.rng.seed = tohum
-	t.yerlestir(y, int(AYAR.baslangic_tas), true)
+	t.yerlestir(y, int(_ayar().get("baslangic_tas", 12)), true)
 	return t
 
 ## Yatak yol/meydan/arazi/yapı üstüne düşmez. Başlangıç yalnız köy kenarındadır.

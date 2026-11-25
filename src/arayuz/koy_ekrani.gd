@@ -104,6 +104,11 @@ func _ready() -> void:
 	CinarMeclisPaneli.yukleme(self)
 	preload("res://src/arayuz/koy_hud/sabah_paneli.gd").kur(self)
 	preload("res://src/arayuz/koy_hud/koy_rehberi_paneli.gd").kur(self)
+	preload("res://src/arayuz/koy_hud/koy_anlik_olay_paneli.gd").kur(self)
+	preload("res://src/arayuz/koy_hud/ilk_hafta_meclis_paneli.gd").kur(self)
+	var kopru := preload("res://src/sistemler/canli_ses_koprusu.gd").kur(self)
+	if kopru != null:
+		kopru.call_deferred("koy_ekrani_bagla", self)
 	_hiz_sec(preload("res://src/sistemler/koy_hizi_ayari.gd").acilis(ayarlar))
 
 ## Ana ekran ses adaptörü; ışığın ilk gunduz fazıyla aynı başlar.
@@ -806,6 +811,8 @@ func _geceye_gec_rapor() -> void:
 		if olay != null:
 			await _olay_goster(olay, sonuc)
 		else:
+			if UcuncuGunKancasi.kart_goster(self, func() -> void: devam_istendi.emit(sonuc)):
+				return
 			devam_istendi.emit(sonuc)
 	)
 	if once.get("gida", 0) > 0 and _y.kaynaklar.miktar("gida") == 0:
@@ -895,6 +902,8 @@ func _olay_sec(olay: OlayVerisi, i: int, gece: Dictionary) -> void:
 	tamam.pressed.connect(func() -> void:
 		Ses.muzik_cal(&"")
 		_kart_kapat()
+		if UcuncuGunKancasi.kart_goster(self, func() -> void: devam_istendi.emit(gece)):
+			return
 		devam_istendi.emit(gece)
 	)
 

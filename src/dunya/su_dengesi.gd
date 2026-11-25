@@ -2,16 +2,24 @@ class_name SuDengesi
 extends RefCounted
 const META := &"su_doldurma"
 static var AYAR: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/yaz_su_yangin.json"))
+static func _ayar() -> Dictionary:
+ if AYAR.is_empty():
+  var metin := FileAccess.get_file_as_string("res://data/yaz_su_yangin.json")
+  if metin != "":
+   var v: Variant = JSON.parse_string(metin)
+   if v is Dictionary: AYAR = v
+ return AYAR
 ## Su arzı mevcut meydan kuyusu; ambar yalnız oyuncunun ayırdığı rezervi tutar.
 static func gerek(y: KoyYonetimi) -> int:
- return y.nufus() * int(AYAR.kisi_su) * (int(AYAR.yaz_carpani) if y.mevsim() == 1 or IklimDeneyi.hava(y) == "kuraklik" else 1)
+ return y.nufus() * int(_ayar().kisi_su) * (int(_ayar().yaz_carpani) if y.mevsim() == 1 or IklimDeneyi.hava(y) == "kuraklik" else 1)
 ## Günlük doldurma makbuzu güvenli optional kayıt.
 static func oku(v: Variant) -> Dictionary:
  var r := {"gun":-1,"adet":0,"son_gece":-1,"yangin_gun":-1,"rapor":{}}
  if not v is Dictionary: return r
+ var a := _ayar()
  for alan in ["gun", "adet", "son_gece", "yangin_gun"]:
   var n: Variant = v.get(alan)
-  if (n is int or n is float) and is_finite(float(n)) and float(n)==floor(float(n)) and float(n)>=(-1 if alan!="adet" else 0) and float(n)<=(1000000000 if alan!="adet" else int(AYAR.kuyu_gunluk)): r[alan]=int(n)
+  if (n is int or n is float) and is_finite(float(n)) and float(n)==floor(float(n)) and float(n)>=(-1 if alan!="adet" else 0) and float(n)<=(1000000000 if alan!="adet" else int(a.get("kuyu_gunluk", 999))): r[alan]=int(n)
  if v.get("rapor") is Dictionary:
   var rapor := {}
   for alan in ["ihtiyac","taze","depo","eksik"]:

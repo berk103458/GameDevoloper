@@ -4,7 +4,15 @@
     "karaboran": "res://assets/art/env/bolge/karaboran.png",
     "tekfur": "res://assets/art/env/bolge/tekfur.png",
     "goc_yolu": "res://assets/art/env/bolge/goc_yolu.png",
-    "oba": "res://assets/art/env/bolge/oba.png"
+    "oba": "res://assets/art/env/bolge/oba.png",
+    "sancak": "res://assets/art/env/bolge/sancak.png",
+    "gozcu": "res://assets/art/env/bolge/gozcu.png",
+    "koy": "res://assets/art/env/bolge/koy.png",
+    "kervansaray": "res://assets/art/env/bolge/kervansaray.png",
+    "dergah": "res://assets/art/env/bolge/dergah.png",
+    "tuzla": "res://assets/art/env/bolge/tuzla.png",
+    "gecit": "res://assets/art/env/bolge/gecit.png",
+    "kizil_vadi": "res://assets/art/env/bolge/kizil_vadi.png"
   },
   "oncelik": ["felaket", "ufuk", "mevsim", "bereket", "temel"],
   "varyantlar": [

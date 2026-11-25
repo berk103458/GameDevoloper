@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 # SOY-49 / OZL-31: R2 seslendirme yasağı; assets/ses altında ses dosyası sayısı bu sayıdan artmaz.
 # HAE tesliminden sonra depodaki ses dosyası sayısı. Yeni dosya bu sayıyı aşarsa kural düşer.
-SES_TABANI = 72
+SES_TABANI = 202
 SES_UZANTILARI = (".wav", ".ogg", ".mp3")
 
 

@@ -1,0 +1,63 @@
+{
+  "surum": 1,
+  "istekler": {
+    "gun_1_kabul": {
+      "baslik": "Ali ve Zeynep'in Sabah Sözü",
+      "koylu": "Ali",
+      "metin": "Beyim, dün gece bizi soğukta bırakmadın. Taş yatağında iki kat çalışırım ama Zeynep'in ayağı yara; bugün hafif işte dursun mu?",
+      "secenekler": [
+        {
+          "etiket": "Zeynep bugün ocak başında dinlensin",
+          "sonuc": "Ali minnetle eğildi; evde sıcak çorba kaynıyor (+4 Moral).",
+          "etkiler": {"moral": 4, "bayrak": "ilk3_zeynep_dinlendi"}
+        },
+        {
+          "etiket": "Herkes kadar iş başına geçsin",
+          "sonuc": "Ali başını eğip işe döndü; üretim aksamıyor (+1 Odun, -1 Moral).",
+          "etkiler": {"odun": 1, "moral": -1, "bayrak": "ilk3_zeynep_calisti"}
+        }
+      ]
+    },
+    "gun_1_ret": {
+      "baslik": "Eşikteki Soğuk Fısıltı",
+      "koylu": "Eşin",
+      "metin": "Dün gece geri çevirdiğin ailenin izi karda duruyor. Köydekiler kapının ne kadar sert açıldığını konuşuyor.",
+      "secenekler": [
+        {
+          "etiket": "Köyün güvenliği her şeyden öndedir",
+          "sonuc": "Sözün net; nöbet disiplini sıkılaştı (+2 Adalet, -2 Asayiş Riski).",
+          "etkiler": {"adalet": 2, "asayis_riski": -2, "bayrak": "ilk3_ret_savunuldu"}
+        },
+        {
+          "etiket": "Bugün ocağı daha sıcak tutalım",
+          "sonuc": "Eşin başını salladı; köydeki gergin hava biraz yumuşadı (+2 Moral).",
+          "etkiler": {"moral": 2, "bayrak": "ilk3_ret_yumusatildi"}
+        }
+      ]
+    },
+    "gun_2_istihbarat": {
+      "baslik": "Köylüden Kapı İstihbaratı",
+      "koylu": "İhtiyar Köylü",
+      "metin": "Beyim, sabah odun toplarken duydum: bugün geçitten ağır heybeli bir çerçi geçecekmiş. Dikişlerine bakmayı unutma.",
+      "secenekler": [
+        {
+          "etiket": "Sağ olasın, heybeleri sıkı yoklayacağım",
+          "sonuc": "Köylü memnun gülümsedi; kapıda gözün açık olacak (+1 Tecrübe).",
+          "etkiler": {"tecrube": 1, "bayrak": "ilk3_koylu_istihbarati_alindi"}
+        },
+        {
+          "etiket": "Her gelene aynı usul uygulanır",
+          "sonuc": "Kurallara sadık kaldın (+1 Adalet).",
+          "etkiler": {"adalet": 1, "bayrak": "ilk3_koylu_usul"}
+        }
+      ]
+    }
+  },
+  "es_yankilari": {
+    "rusvet_uyarisi": "Bugün el altından akçe aldığını duydum beyim; bu kese evimize bereket mi getirir yoksa gölge mi?",
+    "celiski_yuzlestirildi": "Kapıda yalancının yüzüne gerçeği vurduğun konuşuluyor; köy senin adaletine yaslanıyor.",
+    "ali_sicak_karsilama": "Eşikte titreyenlere sıcak su uzatman benim de içimi ısıttı; ocağımız şenlendi.",
+    "ocak_harlandi": "Meydan ocağını sönmeden harladın; bu rüzgârda ateş sönse herkesin beli bükülürdü.",
+    "mini_gorev": "Bugün kendi elinle işe girişmeni gören köylülerin gözü parladı."
+  }
+}

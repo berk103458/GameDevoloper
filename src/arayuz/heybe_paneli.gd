@@ -68,6 +68,7 @@ func _ready() -> void:
 		_astar_dugme.disabled = true
 		_astar_dugme.text = tr("heybe.astar_yoklandi")
 		_cizim.yirtik = 1.0 if heybe.yalan_var() else 0.0
+	preload("res://src/arayuz/kapi/heybe_astar_yoklama.gd").bagla(self, bool(get_meta(&"tikirti_ipucu", false)))
 	_ac()
 
 

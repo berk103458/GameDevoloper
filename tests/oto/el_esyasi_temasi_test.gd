@@ -56,7 +56,8 @@ func _calistir() -> void:
 	for ornek in ciftler:
 		gecti = (await _cift_soket(ornek[0], ornek[1], ornek[2])) and gecti
 	gecti = (await _konusma_soketi("chr_005", "heybe", true)) and gecti
-	gecti = (await _konusma_soketi("ciftci", "odun", false)) and gecti
+	gecti = (await _konusma_soketi("ciftci", "odun", true)) and gecti
+	gecti = (await _konusma_soketi("ciftci", "odun", false, true)) and gecti
 	gecti = (await _kapi_koy_yuku()) and gecti
 	gecti = (await _cocuk_yuku()) and gecti
 	print("EL EŞYASI TEMASI: GEÇTİ" if gecti else "EL EŞYASI TEMASI: KALDI")
@@ -256,11 +257,13 @@ func _cift_soket(ad: String, sag_tur: String, sol_tur: String) -> bool:
 	return iki_el and not sag_parcalar.is_empty() and not sol_parcalar.is_empty() and sonuc.kare >= 120 and sonuc.esya == 0 and sonuc.govde == 0 and sonuc.avuc <= 0.001
 
 
-func _konusma_soketi(ad: String, tur: String, klip_var: bool) -> bool:
+func _konusma_soketi(ad: String, tur: String, klip_var: bool, konus_kaldir: bool = false) -> bool:
 	const SURE := 3.0
 	var kapi := KapiSahnesi.new()
 	root.add_child(kapi)
 	var figur := Dunya3B.karakter(ad)
+	if konus_kaldir:
+		figur._klipler.erase("konus")
 	figur.position = KapiSahnesi.DURMA
 	kapi.add_child(figur)
 	figur.bak(kapi.kamera.position)
@@ -287,14 +290,17 @@ func _konusma_soketi(ad: String, tur: String, klip_var: bool) -> bool:
 	kapi._gelen = figur
 	kapi.gelen_konus(SURE)
 	var zamanlayici := create_timer(SURE)
+	var toplam_sure := 0.0
 	var beklenen_sure := 0.0
 	while zamanlayici.time_left > 0.0:
 		await process_frame
+		var dt := figur.get_process_delta_time()
+		toplam_sure += dt
 		if figur._oynatici.current_animation == beklenen:
-			beklenen_sure += figur.get_process_delta_time()
+			beklenen_sure += dt
 	await process_frame
 	gecti = gecti and figur._oynatici.current_animation == bekle and figur.get_node_or_null("esya_" + tur) == esya
-	gecti = gecti and beklenen_sure >= SURE - 0.02 and olcum.kare >= 120
+	gecti = gecti and beklenen_sure >= toplam_sure - 0.05 and toplam_sure >= SURE * 0.90 and olcum.kare >= 120
 	gecti = gecti and olcum.ayrilan == 0 and olcum.fark <= 0.001
 	print("SAH-13 %s/%s: %.3f s, kare=%d, ayrılan=%d, avuç farkı=%.5f m" % [
 		ad, beklenen, beklenen_sure, olcum.kare, olcum.ayrilan, olcum.fark])

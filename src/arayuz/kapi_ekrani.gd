@@ -107,6 +107,12 @@ func _ready() -> void:
 	add_child(hud)
 	hud.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	hud.bagla(oturum)
+	preload("res://src/kapi/kapi_anlik_tepkileri.gd").bagla(self)
+	preload("res://src/arayuz/kapi/eskal_panosu_penceresi.gd").kur(self)
+	preload("res://src/arayuz/kapi/mesale_inceleme_katmani.gd").kur(self)
+	var kopru := preload("res://src/sistemler/canli_ses_koprusu.gd").kur(self)
+	if kopru != null:
+		kopru.call_deferred("kapi_ekrani_bagla", self)
 
 
 ## Sol alt: isim levhası ve bu gelenle konuşmanın tamamı (kaydırılır).
@@ -218,8 +224,8 @@ func _ayrac(tur: MenuSusu.Tur) -> Control:
 
 
 ## Gelenin 3D modelinin adı (kuyrukta ve kapıda aynı model).
-func _model_adi(g: Gelen) -> String:
-	return Dunya3B.karakter_adi(g.id if g.adli else &"", g.portre, g.sinif)
+func _model_adi(g: Gelen, onceki: String = "", sira: int = 0) -> String:
+	return preload("res://src/dunya/karakter_gorunum_cesitliligi.gd").kapi_modeli(g, onceki, sira)
 
 
 ## Defterdeki bilgi satırı: kaçıncı gece, kaçıncı gelen, sırada kaç kişi.
@@ -238,8 +244,11 @@ func gece_baslat() -> void:
 	_kuyruk = oturum.gece_kuyrugu()
 	preload("res://src/arayuz/chr_kapi_adaptoru.gd").acilis_kur(self)
 	var adlar: Array[String] = []
-	for g in _kuyruk:
-		adlar.append(_model_adi(g))
+	var onceki_model := ""
+	for i in _kuyruk.size():
+		var m_ad := _model_adi(_kuyruk[i], onceki_model, i)
+		onceki_model = m_ad
+		adlar.append(m_ad)
 	var kuyruk_kaynaklari := await VarlikYuklemePaneli.hazirla(self, GirisVarliklari.karakterler(adlar))
 	KapiFirtinaKuyrugu.kur(oturum, sahne)
 	sahne.kuyruk_doldur(adlar)
@@ -307,6 +316,12 @@ func _siradaki() -> void:
 		_karar_goster()
 	else:
 		_sohbet_goster()
+		var kat_tepki := get_node_or_null("KapiAnlikTepkileri")
+		if kat_tepki != null:
+			kat_tepki.call("ziyaret_acildi", _gelen)
+		var kopru := preload("res://src/sistemler/canli_ses_koprusu.gd").al()
+		if kopru != null:
+			kopru.kapi_ziyaretci_sesi(_gelen, int(_gelen.chr_sorgusu().tansiyon) if _gelen.chr_sorgusu() != null else 2)
 
 
 func _sohbet_goster() -> void:
@@ -346,6 +361,7 @@ func _sohbet_goster() -> void:
 		_heybe_dugmesi()
 	if tercuman_dugmesi_gorunur_mu():
 		_tercuman_dugmesi_ekle()
+	preload("res://src/arayuz/kapi/celiski_yuzlestirme_rozeti.gd").dugme_ekle(self)
 	var k := _dugme(tr("arayuz.sohbet.karar_ver"), _eylemler)
 	k.ikon = MenuSatiri.Ikon.KAPI
 	k.pressed.connect(_karar_goster)
@@ -404,6 +420,7 @@ func _heybe_ac() -> void:
 	sahne.heybe_koy()
 	if MuhafizAdaletYetenekleri.heybe_incele(oturum, _gelen.heybe): _heybe_degisti()
 	_heybe_paneli = HeybePaneli.new()
+	_heybe_paneli.set_meta(&"tikirti_ipucu", oturum != null and oturum.bayraklar.has(&"ilk3_gun2_tikirti_yakalandi"))
 	_heybe_paneli.heybe = _gelen.heybe
 	_heybe_paneli.ayarlar = ayarlar
 	_heybe_paneli.gelen_adi = tr(_gelen.ad_anahtari)
@@ -532,7 +549,9 @@ func _soru_sor(i: int) -> void:
 		_yaz("[i][color=#C4843A]%s[/color][/i]" % String(cozum.get("sezgi", "")))
 	preload("res://src/kapi/es_yorumu_adaptoru.gd").soru_soruldu(self, _gelen, _sorulan.size())
 	if _gelen.acik_bayraklar.size() > once:
-		Ses.cal(&"sfx_olay", -6.0)
+		var ses_dugum := get_tree().root.get_node_or_null(^"Ses") if is_inside_tree() else null
+		if ses_dugum != null:
+			ses_dugum.cal(&"sfx_olay", -6.0)
 		for b in _gelen.acik_bayraklar.slice(once):
 			_yaz("[i][color=#C4843A]%s[/color][/i]" % (tr("arayuz.bayrak.acildi") % tr("koy.bayrak." + b)))
 	# Cevap uzunluğu kadar konuşur; sorgu uzadıkça (üçüncü sorudan sonra) gerginleşir.
@@ -544,6 +563,9 @@ func _soru_sor(i: int) -> void:
 		_karar_goster()
 	else:
 		_sohbet_goster()
+		var kat_tepki := get_node_or_null("KapiAnlikTepkileri")
+		if kat_tepki != null:
+			kat_tepki.call("soru_soruldu", _gelen, _sorulan.size())
 
 
 func _karar_goster() -> void:
@@ -698,7 +720,7 @@ func _karar_ver(anahtar: String, is_yeri: StringName = &"") -> void:
 			b.disabled = true
 	_temizle()
 	_bolum.text = ""
-	Ses.cal(&"sfx_onay")
+	_ses_cal(&"sfx_onay")
 	var dedikodu_once := oturum.dedikodu.yazma_sayisi() if oturum != null else 0
 	preload("res://src/kapi/kapi_kavgasi_adaptoru.gd").tanik_hazirla(oturum, _kuyruk)
 	var sonuc := oturum.karar_ver(_gelen, StringName(anahtar), is_yeri)
@@ -709,6 +731,11 @@ func _karar_ver(anahtar: String, is_yeri: StringName = &"") -> void:
 		_gelen.set_meta(&"dil_notlari", _dil_notlari.duplicate(true))
 	if not sonuc.get("engellendi", false):
 		preload("res://src/debug/ilk_saat_kancasi.gd").arac(oturum, "kapi_karar")
+		if anahtar == "kisla":
+			var eskal_odul := preload("res://src/kapi/sancak_eskal_panosu.gd").kisla_odulu_uygula(oturum, _gelen)
+			if bool(eskal_odul.get("odullendi", false)):
+				_yaz("[color=#E0A354][b]Sancak Ödülü:[/b] %s yakalandı (+%d Akçe)[/color]" % [String(eskal_odul.get("baslik", "")), int(eskal_odul.get("akce", 0))])
+				hud.guncelle()
 	preload("res://src/kapi/hastalik_teshis_adaptoru.gd").sonuc_yaz(self, sonuc)
 	if not sonuc.get("engellendi", false):
 		hatirlanma_notunu_bildir({
@@ -718,9 +745,9 @@ func _karar_ver(anahtar: String, is_yeri: StringName = &"") -> void:
 		})
 	set_meta(&"sonuclanan_gelen", _gelen)
 	if anahtar == "rusvet" or anahtar == "elkoy":
-		Ses.cal(&"sfx_kese")
+		_ses_cal(&"sfx_kese")
 		await RusvetKesesiAnimasyonu.oynat(self)
-	Ses.cal(&"sfx_kapi_acilir" if sonuc["kaldi"] else &"sfx_kapi_kapanir", -4.0)
+	_ses_cal(&"sfx_kapi_acilir" if sonuc["kaldi"] else &"sfx_kapi_kapanir", -4.0)
 	await KapiSurguAnimasyonu.oynat(self, bool(sonuc["kaldi"]))
 	var replik := preload("res://src/kapi/karar_replik_adaptoru.gd")
 	if preload("res://src/arayuz/aile_kapi_paneli.gd").sonuc(self, _gelen, sonuc): pass
@@ -787,9 +814,9 @@ func _sira_olayi(o: OlayVerisi) -> bool:
 	_levha_ad.text = tr(o.baslik_anahtari)
 	_bolum.text = tr("arayuz.kapi.karar")
 	_bilgi_yaz()
-	Ses.cal(&"sfx_olay")
+	_ses_cal(&"sfx_olay")
 	if o.ses != &"":
-		Ses.cal(o.ses, -3.0)
+		_ses_cal(o.ses, -3.0)
 	_yaz("[i]%s[/i]" % SiraOlayiKisisi.metin(o.metin_anahtari, kisi))
 	await sahne.sira_olayi_baslat(anahtar)
 	_sira_satirlari = []
@@ -823,8 +850,14 @@ func _sira_olayi(o: OlayVerisi) -> bool:
 
 func _adim_sesi(adet: int) -> void:
 	for i in adet / 2:
-		Ses.cal(&"sfx_adim_tahta", -6.0)
+		_ses_cal(&"sfx_adim_tahta", -6.0)
 		await get_tree().create_timer(Adim.KARE_SN * 4.0).timeout
+
+
+func _ses_cal(ad: StringName, db: float = 0.0) -> void:
+	var ses_dugum := get_tree().root.get_node_or_null(^"Ses") if is_inside_tree() else null
+	if ses_dugum != null:
+		ses_dugum.cal(ad, db)
 
 
 func _daralt(icerden: bool) -> void:
@@ -841,7 +874,7 @@ func _dugme(yazi: String, kap: Container = null) -> MenuSatiri:
 	b.alt_punto = ayarlar.boyut(Kabuk.KUCUK)
 	b.custom_minimum_size = Vector2(0, 52 if kap == _eylemler else 60)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.focus_entered.connect(func() -> void: Ses.cal(&"sfx_secim", -8.0))
+	b.focus_entered.connect(func() -> void: _ses_cal(&"sfx_secim", -8.0))
 	(kap if kap != null else _secenekler).add_child(b)
 	return b
 

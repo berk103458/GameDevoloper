@@ -26,6 +26,9 @@ func _ac(e: KapiEkrani) -> void:
 		b.name = id
 		_dugmeler[id] = b
 		b.pressed.connect(_sec.bind(e, id))
+	var taktik_btn := e._dugme("Taktik Düello (Sıra Tabanlı)")
+	taktik_btn.name = "taktik_duello"
+	taktik_btn.pressed.connect(_taktik_duello_ac.bind(e))
 	var yenile := func() -> void: _yenile(e)
 	e.oturum.yonetim.nobet_degisti.connect(yenile)
 	_yenile(e)
@@ -67,3 +70,17 @@ func _sec(e: KapiEkrani, id: String) -> void:
 		e._yaz(TranslationServer.translate("anlati.kavga.zar") % [int(r.zar.zar), int(r.zar.gerekli)])
 	e.hud.guncelle()
 	tamamlandi.emit()
+
+
+func _taktik_duello_ac(e: KapiEkrani) -> void:
+	if _bitti:
+		return
+	var savas := preload("res://src/arayuz/savas/uc_savas_ekrani.gd").ac(e, "kapi_duellosu", e.oturum.tohum + e.oturum.gun)
+	savas.savas_bitti.connect(func(ozet: Dictionary) -> void:
+		if is_instance_valid(savas):
+			savas.queue_free()
+		_bitti = true
+		var zafer := String(ozet.get("sonuc", "")) == "zafer"
+		e._yaz("[b]Taktik Düello:[/b] %s" % ("Saldırgan geri püskürtüldü!" if zafer else "Muhafız ağır yaralandı ama kapıyı bırakmadı."))
+		tamamlandi.emit()
+	)

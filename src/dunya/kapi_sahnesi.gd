@@ -156,7 +156,9 @@ func kuyruk_doldur(adlar: Array) -> void:
 			continue
 		var k := Dunya3B.karakter(ad)
 		k.position = kuyruk_yeri(i)
+		k.scale = Vector3.ONE * preload("res://src/dunya/karakter_gorunum_cesitliligi.gd").boy_carpani(i + 17)
 		add_child(k)
+		KarakterBeklemeCesitliligi.uygula(k, i + 1)
 		k.bak(kuyruk_yeri(i - 1) + _sapma(i))
 		_kuyruktakiler.append(k)
 		_kuyruk_adlari.append(ad)
@@ -208,7 +210,7 @@ func _yerine_yuru(k: KarakterModel, gecikme: float) -> void:
 		t.tween_property(k, "rotation:x", 0.0, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		await t.finished
 	var hedef := kuyruk_yeri(_kuyruktakiler.find(k))
-	if k.position.distance_to(hedef) > 2.5:
+	if k.mevcut_gorunurluk() < 0.99 or k.position.distance_to(hedef) > 2.5:
 		_belir(k, 1.0)
 	await k.yuru(hedef, ILERLEME_HIZI)
 	var j := _kuyruktakiler.find(k)
@@ -218,9 +220,9 @@ func _yerine_yuru(k: KarakterModel, gecikme: float) -> void:
 
 ## Görünürlüğü `hedef`e `BELIRME_SURESI` içinde götürür (sisten çıkma / sise karışma).
 func _belir(k: KarakterModel, hedef: float) -> void:
-	var t := k.create_tween()
-	t.tween_method(k.gorunurluk, 1.0 - hedef, hedef, BELIRME_SURESI)
-	await t.finished
+	if not is_instance_valid(k):
+		return
+	await k.gorunurluk_gecis(hedef, BELIRME_SURESI)
 
 
 ## Gelen konuşuyor (cevap verirken): Meshy konuşma klibi varsa `sure` saniye oynar.
@@ -265,15 +267,19 @@ func _ayril(g: KarakterModel, kaldi: bool, tehlikeli: bool = true) -> void:
 	if not is_instance_valid(g):
 		return
 	if kaldi:
-		await g.yuru(Vector3(1.6, 0, -0.5))
+		var ara_nokta := Vector3(1.6, ayak_zemini_yuksekligi(Vector3(1.6, 0.0, -0.5)), -0.5)
+		await g.yuru(ara_nokta)
 		if is_instance_valid(g):
-			await g.yuru(ICERI)
+			var ic_nokta := Vector3(ICERI.x, ayak_zemini_yuksekligi(ICERI), ICERI.z)
+			await g.yuru(ic_nokta)
 	else:
 		# Kuyruğun yanından geri döner; kuyruğun içinden geçmez, uzakta sise karışır.
 		var noktalar: Array[Vector3] = []
 		for t: float in [KUYRUK_BAS, KUYRUK_BAS + 0.05, KUYRUK_BAS + 0.1, DONUS_SON]:
 			var p := KapiManzarasi.yol_noktasi(t)
-			noktalar.append(Vector3(p.x + DONUS_YANI, 0, p.z - 3.0))
+			var vx := p.x + DONUS_YANI
+			var vz := p.z - 3.0
+			noktalar.append(Vector3(vx, KapiManzarasi.yukseklik(vx, vz), vz))
 		for i in noktalar.size():
 			if not is_instance_valid(g):
 				return

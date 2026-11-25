@@ -2,16 +2,22 @@
 class_name AmbarBakimi
 extends RefCounted
 static var AYAR: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/koy/ambar_bakimi.json"))
+static func _ayar() -> Dictionary:
+ if AYAR.is_empty():
+  var okunan: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/koy/ambar_bakimi.json"))
+  if okunan is Dictionary: AYAR = okunan
+ return AYAR
 ## Eski/bozuk optional geçmişi güvenli varsayılanla açar.
 static func oku(v: Variant) -> Dictionary:
  var s := {"artik": {}, "tasma": {}, "son_gece": -1}
  if not v is Dictionary: return s
+ var ay := _ayar()
  for alan in ["artik", "tasma"]:
   if not v.get(alan) is Dictionary: continue
   for tur in Kaynaklar.TURLER:
    var n: Variant = v[alan].get(tur)
    if not (n is int or n is float) or not is_finite(float(n)): continue
-   if alan == "artik" and AYAR.gecelik_bozulma.has(tur) and float(n) >= 0 and float(n) < 1: s[alan][tur] = float(n)
+   if alan == "artik" and ay.gecelik_bozulma.has(tur) and float(n) >= 0 and float(n) < 1: s[alan][tur] = float(n)
    if alan == "tasma" and float(n) > 0 and float(n) <= 1000000000 and floor(float(n)) == float(n): s[alan][tur] = int(n)
  var gun: Variant = v.get("son_gece")
  if (gun is int or gun is float) and is_finite(float(gun)) and float(gun) >= -1 and float(gun) <= 1000000000 and floor(float(gun)) == float(gun): s.son_gece = int(gun)
@@ -19,7 +25,7 @@ static func oku(v: Variant) -> Dictionary:
 ## Kapasite düşüşünde fazlayı sıralı çıkarır; raporlanacak kaybı saklar.
 static func sinirla(k: RefCounted) -> void:
  var fazla: int = maxi(0, k.toplam() - k.kapasite)
- for tur in AYAR.tasma_sirasi:
+ for tur in _ayar().tasma_sirasi:
   if fazla == 0: break
   var kayip: int = k.azalt(tur, fazla)
   if kayip > 0: k.bakim.tasma[tur] = int(k.bakim.tasma.get(tur, 0)) + kayip

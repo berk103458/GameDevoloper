@@ -1,0 +1,43 @@
+{
+  "_meta_bilgi": {
+    "proje": "Kapi Muhafizi (GameDevoloper)",
+    "aciklama": "ComfyUI Stable Audio Open 1.0 kisa enstrumantal stinger uretim sablonu (SES-OLAY, SES-GECE-BITTI, SES-TEKFUR-BORU)",
+    "referans_url": "https://comfy.org/hub/models/local/stable-audio-open-1-0/",
+    "ahmet_kurali_uyumu": "Apache-2.0 / ticari acik lisansli yerel uretim"
+  },
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "stable_audio_open_1.0.safetensors"
+    },
+    "_meta": {
+      "title": "Stable Audio Open 1.0 Model Yukleyici"
+    }
+  },
+  "2": {
+    "class_type": "StableAudioSampler",
+    "inputs": {
+      "model": ["1", 0],
+      "prompt": "solitary acoustic pluck of a traditional wooden kopuz string",
+      "negative_prompt": "western orchestra, synth, 8-bit, choir",
+      "seconds_total": 1.5,
+      "steps": 60,
+      "cfg": 6.0,
+      "seed": 124314
+    },
+    "_meta": {
+      "title": "Stable Audio Stinger Sentezleyici"
+    }
+  },
+  "3": {
+    "class_type": "SaveAudioWAV",
+    "inputs": {
+      "audio": ["2", 0],
+      "filename_prefix": "kapi_muhafizi/sfx_olay",
+      "sample_rate": 44100
+    },
+    "_meta": {
+      "title": "WAV Kaydedici (44.1 kHz)"
+    }
+  }
+}

@@ -2,16 +2,26 @@
 class_name DemirZinciri
 extends RefCounted
 static var AYAR: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/koy/demir_zinciri.json"))
+static func _ayar() -> Dictionary:
+	if AYAR.is_empty():
+		var metin := FileAccess.get_file_as_string("res://data/koy/demir_zinciri.json")
+		if metin != "":
+			var v: Variant = JSON.parse_string(metin)
+			if v is Dictionary:
+				AYAR = v
+	return AYAR
 ## Dış yapı verilerini ekler; mevcut demir/alet kimlikleri korunur.
 static func ekle(turler: Dictionary) -> void:
-	turler.merge(AYAR.yapilar.duplicate(true), false)
+	turler.merge(_ayar().yapilar.duplicate(true), false)
 ## Alet gerektiren işte stok sıfırsa verim %70 düşer; rastgele sayı tüketmez.
 static func carpan(y: KoyYonetimi, tur: String) -> float:
-	return float(AYAR.aletsiz_carpan) if tur in AYAR.alet_gereken and y.kaynaklar.miktar("alet") == 0 else 1.0
+	var a := _ayar()
+	return float(a.aletsiz_carpan) if tur in a.alet_gereken and y.kaynaklar.miktar("alet") == 0 else 1.0
 ## Yalnız fiili çalışan ve ambarı açık üretimin aşınmasını toplar.
 static func calisildi(y: KoyYonetimi, tur: String) -> void:
-	if tur not in AYAR.alet_gereken or y.kaynaklar.miktar("alet") == 0: return
-	y.alet_asinma += float(AYAR.asinma_calisma)
+	var a := _ayar()
+	if tur not in a.alet_gereken or y.kaynaklar.miktar("alet") == 0: return
+	y.alet_asinma += float(a.asinma_calisma)
 	if y.alet_asinma + 0.000001 >= 1.0:
 		var tuketilen := y.kaynaklar.azalt("alet", int(floor(y.alet_asinma + 0.000001)))
 		y.alet_asinma = maxf(0.0, y.alet_asinma - tuketilen)

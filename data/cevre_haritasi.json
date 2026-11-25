@@ -163,7 +163,7 @@
       "ikon_tehlike": "res://assets/art/map/pin_sancak_tehlike.png",
       "kesfedildi_varsayilan": false,
       "sis_yaricapi": 0.22,
-      "manzara_gorsel": "res://assets/art/env/harita_uc.png",
+      "manzara_gorsel": "res://assets/art/env/bolge/sancak.png",
       "tooltip_ozet": "Sancak mercii ve ferman kaynağı",
       "olay_kaynaklari": [
         "ulak"
@@ -201,7 +201,7 @@
       "ikon_tehlike": "res://assets/art/map/pin_gozcu_tehlike.png",
       "kesfedildi_varsayilan": false,
       "sis_yaricapi": 0.2,
-      "manzara_gorsel": "res://assets/art/env/bolge/hisar.png",
+      "manzara_gorsel": "res://assets/art/env/bolge/gozcu.png",
       "tooltip_ozet": "Uç hattını gözleyen kule",
       "olay_kaynaklari": [
         "ulak"
@@ -220,7 +220,7 @@
       "ikon_tehlike": "res://assets/art/map/pin_koy_tehlike.png",
       "kesfedildi_varsayilan": false,
       "sis_yaricapi": 0.22,
-      "manzara_gorsel": "res://assets/art/env/bolge/hisar.png",
+      "manzara_gorsel": "res://assets/art/env/bolge/koy.png",
       "tooltip_ozet": "Komşu vadideki uç köyü",
       "olay_kaynaklari": [
         "salgin",
@@ -230,6 +230,91 @@
         "baskin"
       ],
       "metin": "Komşu uç köyü. Salgın ve kıtlık haberleri buradan da duyulur."
+    },
+    {
+      "id": "kervansaray",
+      "tur": "kervansaray",
+      "ad": "Alayhan Kervansarayı",
+      "x": 0.78,
+      "y": 0.58,
+      "renk": "75644a",
+      "ikon_normal": "res://assets/art/map/pin_kervansaray_normal.png",
+      "ikon_secili": "res://assets/art/map/pin_kervansaray_secili.png",
+      "ikon_tehlike": "res://assets/art/map/pin_kervansaray_tehlike.png",
+      "kesfedildi_varsayilan": true,
+      "sis_yaricapi": 0.24,
+      "manzara_gorsel": "res://assets/art/env/bolge/kervansaray.png",
+      "tooltip_ozet": "Taş taçkapılı kervan konak yeri",
+      "olay_kaynaklari": ["kervan", "ulak"],
+      "metin": "Uzak diyarlardan gelen tüccarların konakladığı Selçuklu taş hanı. Pazar ve mal akışı buradan beslenir."
+    },
+    {
+      "id": "dergah",
+      "tur": "dergah",
+      "ad": "Kızılca Zaviyesi",
+      "x": 0.17,
+      "y": 0.74,
+      "renk": "5f6753",
+      "ikon_normal": "res://assets/art/map/pin_dergah_normal.png",
+      "ikon_secili": "res://assets/art/map/pin_dergah_secili.png",
+      "ikon_tehlike": "res://assets/art/map/pin_dergah_tehlike.png",
+      "kesfedildi_varsayilan": true,
+      "sis_yaricapi": 0.22,
+      "manzara_gorsel": "res://assets/art/env/bolge/dergah.png",
+      "tooltip_ozet": "Horasan erenlerinin şifa ve hikmet ocağı",
+      "olay_kaynaklari": ["ulak"],
+      "metin": "Meşelik yamaçtaki derviş tekkesi. Şifalı otlar ve halkı teskin eden sözler buradan çıkar."
+    },
+    {
+      "id": "tuzla",
+      "tur": "tuzla",
+      "ad": "Akçagöl Tuzlası",
+      "x": 0.41,
+      "y": 0.82,
+      "renk": "6d7174",
+      "ikon_normal": "res://assets/art/map/pin_tuzla_normal.png",
+      "ikon_secili": "res://assets/art/map/pin_tuzla_secili.png",
+      "ikon_tehlike": "res://assets/art/map/pin_tuzla_tehlike.png",
+      "kesfedildi_varsayilan": false,
+      "sis_yaricapi": 0.22,
+      "manzara_gorsel": "res://assets/art/env/bolge/tuzla.png",
+      "tooltip_ozet": "Tuz tavaları ve demir madeni ocağı",
+      "olay_kaynaklari": ["kervan", "pusu"],
+      "metin": "Bozkır gölü kıyısındaki tuz tavaları ve yamaç demir ocağı. Taş ve kereste ikmali sağlar."
+    },
+    {
+      "id": "gecit",
+      "tur": "gecit",
+      "ad": "Kırıkhan Köprüsü",
+      "x": 0.5,
+      "y": 0.45,
+      "renk": "5a626a",
+      "ikon_normal": "res://assets/art/map/pin_gecit_normal.png",
+      "ikon_secili": "res://assets/art/map/pin_gecit_secili.png",
+      "ikon_tehlike": "res://assets/art/map/pin_gecit_tehlike.png",
+      "kesfedildi_varsayilan": true,
+      "sis_yaricapi": 0.22,
+      "manzara_gorsel": "res://assets/art/env/bolge/gecit.png",
+      "tooltip_ozet": "Nehir üstü tahkimli taş kemer geçit",
+      "olay_kaynaklari": ["heyet", "pusu"],
+      "metin": "Tekfur sınırıyla hisar arasındaki tek taş kemer köprü. Tahkim edilirse baskınlar yavaşlar."
+    },
+    {
+      "id": "kizil_vadi",
+      "tur": "kizil_vadi",
+      "ad": "Kızılkaya Vadisi",
+      "x": 0.14,
+      "y": 0.18,
+      "renk": "724b43",
+      "ikon_normal": "res://assets/art/map/pin_kizil_vadi_normal.png",
+      "ikon_secili": "res://assets/art/map/pin_kizil_vadi_secili.png",
+      "ikon_tehlike": "res://assets/art/map/pin_kizil_vadi_tehlike.png",
+      "kesfedildi_varsayilan": false,
+      "sis_yaricapi": 0.2,
+      "manzara_gorsel": "res://assets/art/env/bolge/kizil_vadi.png",
+      "tooltip_ozet": "Kızıl kayalık boğaz ve eski mağaralar",
+      "olay_kaynaklari": ["pusu", "baskin"],
+      "metin": "Kuzeybatıdaki sarp kızıl boğaz. Eşkıya sığınakları ve gizli izci yolları burada saklıdır."
     }
   ],
   "yollar": [
@@ -355,6 +440,51 @@
         ]
       ],
       "tip": "ana_yol",
+      "nehir_gecisi": false,
+      "kopru_konum": []
+    },
+    {
+      "id": "goc_kervansaray",
+      "baslangic": "goc_yolu",
+      "bitis": "kervansaray",
+      "ara_noktalar": [],
+      "tip": "ana_yol",
+      "nehir_gecisi": false,
+      "kopru_konum": []
+    },
+    {
+      "id": "hisar_dergah",
+      "baslangic": "hisar",
+      "bitis": "dergah",
+      "ara_noktalar": [],
+      "tip": "patika",
+      "nehir_gecisi": false,
+      "kopru_konum": []
+    },
+    {
+      "id": "hisar_tuzla",
+      "baslangic": "hisar",
+      "bitis": "tuzla",
+      "ara_noktalar": [],
+      "tip": "patika",
+      "nehir_gecisi": false,
+      "kopru_konum": []
+    },
+    {
+      "id": "hisar_gecit",
+      "baslangic": "hisar",
+      "bitis": "gecit",
+      "ara_noktalar": [],
+      "tip": "ana_yol",
+      "nehir_gecisi": true,
+      "kopru_konum": [0.5, 0.45]
+    },
+    {
+      "id": "karaboran_kizil",
+      "baslangic": "karaboran",
+      "bitis": "kizil_vadi",
+      "ara_noktalar": [],
+      "tip": "sinir",
       "nehir_gecisi": false,
       "kopru_konum": []
     }

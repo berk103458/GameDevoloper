@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/unit/harita/mekan_derinligi_test.gd" id="1_md"]
+
+[node name="MekanDerinligiTest" type="Node"]
+script = ExtResource("1_md")

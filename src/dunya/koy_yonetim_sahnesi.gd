@@ -147,6 +147,10 @@ func _kamera_yerlestir() -> void:
 	var y := deg_to_rad(yon)
 	kamera.position = hedef + Vector3(sin(y) * cos(e), sin(e), cos(y) * cos(e)) * uzaklik
 	kamera.look_at(hedef)
+	if is_inside_tree():
+		var kopru := get_tree().root.get_node_or_null(^"CanliSesKoprusu")
+		if kopru != null:
+			kopru.call("koy_irtifa_guncelle", kamera)
 
 
 # ── Izgara ↔ dünya ────────────────────────────────────────────────────────────────────────────────

@@ -32,6 +32,8 @@ static func olustur(tur: StringName, ayarlar_: Ayarlar, oyun_: OyunAyarlari) -> 
 			m = OkculukOyunu.new()
 		&"harman":
 			m = HarmanOyunu.new()
+		&"kazik":
+			m = preload("res://src/arayuz/mini_oyunlar/kazik_cakma_oyunu.gd").new()
 		_:
 			return null
 	m.ayarlar = ayarlar_

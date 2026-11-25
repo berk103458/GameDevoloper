@@ -19,6 +19,7 @@ var _lejant: Control
 var _vinyet: TextureRect
 var _kart_rozet: HBoxContainer
 var _gorunen: Label
+var _derinlik_paneli: MekanDerinlikPaneli
 var _rota_cizim: Array[Control]=[]
 var _sis_bulut: Dictionary={}
 var _secili: String="hisar"
@@ -181,6 +182,8 @@ func _ready() -> void:
  _gorunen.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
  _gorunen.add_theme_font_size_override("font_size",ayarlar.boyut(20))
  bilgi.add_child(_gorunen)
+ _derinlik_paneli=MekanDerinlikPaneli.new()
+ bilgi.add_child(_derinlik_paneli)
  var geri:=Button.new()
  geri.name="harita_kapat"
  geri.text="Köye dön"
@@ -205,6 +208,7 @@ func bolge_sec(id: String) -> void:
     genel+="\n\nGün: %d · Nüfus: %d\n\n%s\n\n%s"%[oturum.gosterilen_gece(), oturum.yonetim.nufus(), MogolOncusu.metin(oturum), GozcuOngoru.metin(oturum)]
    _bilgi.text=genel
   if _gorunen: _gorunen.text=_genel_gorunen_metni()
+  if _derinlik_paneli: _derinlik_paneli.guncelle(oturum, "")
   if _kart_rozet:
    for c in _kart_rozet.get_children(): c.queue_free()
   _manzara_gec(ARKA_HARITA)
@@ -223,6 +227,8 @@ func bolge_sec(id: String) -> void:
  _rozet_satiri(durum)
  if _gorunen:
   _gorunen.text=_bolge_gorunen_metni(id, durum)
+ if _derinlik_paneli:
+  _derinlik_paneli.guncelle(oturum, id)
  _noktalari_guncelle()
 func _genel_gorunen_metni() -> String:
  var bolgeler:=CevreHaritasi.bolgeler()

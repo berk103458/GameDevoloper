@@ -210,20 +210,48 @@ func guncelle() -> void:
 		_satir_ekle(bosta == 0 or nufus - bosta >= 2, "Boştaki köylüleri değerlendir (%d boşta)" % bosta, alt_px)
 		_satir_ekle(false, "Akşam kapısı için sağ üstten günü ilerlet", alt_px)
 		_ipucu_label.text = "İpucu: Alttaki şeritten Taş Yatağı'na tıkla, '+' ile işçi ekle."
+		if tas_calisan > 0 and (bosta == 0 or nufus - bosta >= 2):
+			_imece_odulu_ver(o, y, 0)
 	elif y.gun <= 1:
 		_asama_baslik.text = "1. Akşam – 2. Gün · İlk Kapı ve Denge"
 		_satir_ekle(ilk_aile, "İlk aileyi kapıda karşıla ve karar ver", alt_px)
 		_satir_ekle(yatak >= nufus, "Barınak / yatak dengesini koru (%d/%d)" % [nufus, yatak], alt_px)
 		_satir_ekle(gida_gun >= 2.0, "En az 2 günlük gıda stoğu tut (%.1f gün)" % gida_gun, alt_px)
 		_ipucu_label.text = "İpucu: Bir köylüye tıklayıp 'Muhabbet Et' ile köydeki havayı yoklayabilirsin."
+		if y.gun == 1 and ilk_aile and yatak >= nufus and gida_gun >= 2.0:
+			_imece_odulu_ver(o, y, 1)
 	else:
 		_asama_baslik.text = "%d. Gün · Köy ve Gece Nöbeti" % (y.gun + 1)
 		_satir_ekle(bosta == 0, "Boşta işçi bırakma (%d boşta)" % bosta, alt_px)
 		_satir_ekle(yatak >= nufus, "Yatak kapasitesi: %d / %d" % [nufus, yatak], alt_px)
 		_satir_ekle(gida_gun >= 2.0, "Gıda güvencesi: %.1f günlük stok" % gida_gun, alt_px)
 		_ipucu_label.text = "İpucu: 'Mekanikler' düğmesinden tüm temel kuralları açıp kapatabilirsin."
+		if y.gun == 2 and bosta == 0 and yatak >= nufus and gida_gun >= 2.0:
+			_imece_odulu_ver(o, y, 2)
 
 	_gorunumu_uygula()
+
+
+func _imece_odulu_ver(o: Oturum, y: KoyYonetimi, gun: int) -> void:
+	if o == null or y == null:
+		return
+	var bayrak := StringName("ilk3_rehber_imece_%d" % gun)
+	if o.bayraklar.has(bayrak):
+		return
+	o.bayraklar[bayrak] = true
+	var moral_ek := 2 if gun < 2 else 3
+	for k in y.koylular:
+		k.moral = clampi(k.moral + moral_ek, 0, 100)
+	if gun == 0:
+		y.kaynaklar.ekle("odun", 1)
+	elif gun == 1:
+		y.kaynaklar.ekle("gida", 1)
+	elif gun == 2:
+		y.akce += 2
+	if has_node("/root/Ses"):
+		get_node("/root/Ses").call("cal", &"sfx_onay", -4.0)
+	if _ipucu_label != null:
+		_ipucu_label.text = "✓ Günlük düzen kuruldu! Köylüler imeceyle destek verdi."
 
 
 func _satir_ekle(tamam: bool, metin: String, alt_px: int) -> void:

@@ -2,9 +2,17 @@
 class_name MuhafizMaasi
 extends RefCounted
 static var AYAR: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/koy/muhafiz_maasi.json"))
+static func _ayar() -> Dictionary:
+	if AYAR.is_empty():
+		var metin := FileAccess.get_file_as_string("res://data/koy/muhafiz_maasi.json")
+		if metin != "":
+			var v: Variant = JSON.parse_string(metin)
+			if v is Dictionary:
+				AYAR = v
+	return AYAR
 ## CHR kışla hedefini gerçek kurulabilir savunma türüyle genişletir.
 static func ekle(turler: Dictionary) -> void:
-	turler["muhafiz_kislasi"] = AYAR.kisla.duplicate(true)
+	turler["muhafiz_kislasi"] = _ayar().kisla.duplicate(true)
 ## Eski muhafız görevi ve hazır kışla çalışanı aynı nöbetçi sözleşmesini kullanır.
 static func aday(k: Koylu, y: KoyYonetimi) -> bool:
 	return IsKazalari.nobet(k, y)

@@ -68,6 +68,9 @@ func _onbellekleri_bosalt() -> void:
 
 ## Çalan her şeyi durdurur ve akışları bırakır; ses sunucusu birkaç karede çalanları siler.
 func sustur() -> void:
+	var kopru := get_tree().root.get_node_or_null(^"CanliSesKoprusu")
+	if kopru != null:
+		kopru.call("sustur")
 	get_tree().call_group("chr_tansiyon_muzigi", "durdur")
 	for o: AudioStreamPlayer in [_muzik, _muzik_yedek, _ortam, _ortam_yedek] + _efektler:
 		if is_instance_valid(o):

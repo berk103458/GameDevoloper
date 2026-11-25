@@ -1,0 +1,145 @@
+{
+  "aciklama": "Harita uzerindeki tum 14 bolge icin yerel sahsiyetler, hikaye ve etkilesimli sinir eylemleri",
+  "mekanlar": {
+    "hisar": {
+      "sahsiyetler": [
+        {"ad": "Çavuş Bedri", "unvan": "Sur Nöbet Başısı", "soz": "Burç taşları soğuk, lakin nöbet aksamaz."},
+        {"ad": "Ebe Dudu", "unvan": "Hisar Şifacısı", "soz": "İyi otla sarılan yara kışı çıkarır."}
+      ],
+      "derinlik_ozeti": "Taşlık Hisar geçidin kilididir. Buradaki düzen bütün vadiyi ayakta tutar.",
+      "eylemler": [
+        {"id": "hisar_devriye", "ad": "Sur Devriyesini Sıklaştır", "maliyet_akce": 6, "maliyet_erzak": 0, "odul_guven": 4, "odul_moral": 2, "ulak_gun": 1, "rapor": "Hisar çevresinde iz süren iki kaçak gözcü yakalandı."}
+      ]
+    },
+    "karaboran": {
+      "sahsiyetler": [
+        {"ad": "Topal Veli", "unvan": "Eski Kervancı", "soz": "Karaboran geçidinde her kayanın ardında bir göz vardır."},
+        {"ad": "Kızıl İlyas", "unvan": "Dağ Çetesi Reisi", "soz": "Bu boğazdan izinsiz geçen malın yarısı bizimdir."}
+      ],
+      "derinlik_ozeti": "Sarp kuzey geçidi. Eşkıya pusu noktaları ve gizli mağara yolları buradan geçer.",
+      "eylemler": [
+        {"id": "karaboran_ulak", "ad": "Geçide İzci Ulak Sal", "maliyet_akce": 8, "maliyet_erzak": 0, "odul_guven": 3, "odul_moral": 0, "ulak_gun": 1, "rapor": "Karaboran sırtlarında harami ateşlerinin yeri saptandı."}
+      ]
+    },
+    "tekfur": {
+      "sahsiyetler": [
+        {"ad": "Komutan Theodoros", "unvan": "Sınır Tekfuru", "soz": "Sınırda barış da haraç da kılıcın gölgesinde tartılır."},
+        {"ad": "Katip Nikola", "unvan": "Rum Defterdarı", "soz": "Her kervanın geçiş kaydı mühürlüdür."}
+      ],
+      "derinlik_ozeti": "İznik sınırındaki taş hisar. Haraç heyetleri ve sınır elçileri buradan yola çıkar.",
+      "eylemler": [
+        {"id": "tekfur_elci", "ad": "Sınırda Nabız Yokla", "maliyet_akce": 10, "maliyet_erzak": 0, "odul_guven": 2, "odul_moral": 2, "ulak_gun": 1, "rapor": "Tekfur kalesinde garnizon değişimi olduğu öğrenildi."}
+      ]
+    },
+    "goc_yolu": {
+      "sahsiyetler": [
+        {"ad": "Kervancı Sungur", "unvan": "Kafile Başı", "soz": "Yol emin olursa tekerlek döner, ambar dolar."},
+        {"ad": "Göçmen Ana Hatice", "unvan": "Muhacir Öncüsü", "soz": "Doğudan gelen her kafile bir dam altı arar."}
+      ],
+      "derinlik_ozeti": "Doğu-batı kervan ve göç hattı. Güvenli kaldıkça yeni zanaatkârlar kapıya uğrar.",
+      "eylemler": [
+        {"id": "goc_koruma", "ad": "Kervan Yoluna Muhafız Çıkar", "maliyet_akce": 8, "maliyet_erzak": 2, "odul_guven": 3, "odul_moral": 4, "ulak_gun": 1, "rapor": "Göç yolundaki bir kafile güvenle hisara yönlendirildi.", "kapi_elcisi": "tuc_gezgin"}
+      ]
+    },
+    "oba": {
+      "sahsiyetler": [
+        {"ad": "Bamsı Alp", "unvan": "Oba Akıncı Başı", "soz": "Atımız eğerli, yayımız kurulu bekleriz."},
+        {"ad": "Hayme Hatun", "unvan": "Oba İleri Geleni", "soz": "Uçta birliğimiz bozulursa kış hepimizi vurur."}
+      ],
+      "derinlik_ozeti": "Batı uçtaki Türkmen obası. Dostluk güçlendikçe atlı devriye ve yün/keçe desteği gelir.",
+      "eylemler": [
+        {"id": "oba_takas", "ad": "Oba ile Keçe & Atlı İttifakı", "maliyet_akce": 10, "maliyet_erzak": 0, "odul_guven": 4, "odul_moral": 3, "ulak_gun": 1, "rapor": "Türkmen obasından kapıya bir öncü alp selam getirdi.", "kapi_elcisi": "turkmen_alp"}
+      ]
+    },
+    "sancak": {
+      "sahsiyetler": [
+        {"ad": "Subaşı Saltuk", "unvan": "Sancak Komutanı", "soz": "Ferman geldi mi tereddüt edilmez muhafız."},
+        {"ad": "Kadı Burhan", "unvan": "Divan Hakimi", "soz": "Adalet terazisi eğilirse sancak düşer."}
+      ],
+      "derinlik_ozeti": "Selçuklu sancak merkezi. Asker desteği, eşkal pusulaları ve fermanlar buradan çıkar.",
+      "eylemler": [
+        {"id": "sancak_arz", "ad": "Sancağa İstihbarat Arz Et", "maliyet_akce": 5, "maliyet_erzak": 0, "odul_guven": 5, "odul_moral": 2, "ulak_gun": 1, "rapor": "Sancak subaşısı sınır raporunu takdirle karşıladı."}
+      ]
+    },
+    "mogol": {
+      "sahsiyetler": [
+        {"ad": "Noyan Baycu Öncüsü", "unvan": "Keşif Bölüğü Komutanı", "soz": "Atlarımızın tozu ufku karartmadan haraç hazırlanır."},
+        {"ad": "İzci Temür", "unvan": "Tercüman Çavuş", "soz": "Büyük kol gelmeden küçük kollar yolu ölçer."}
+      ],
+      "derinlik_ozeti": "Kuzey bozkırından yaklaşan Moğol keşif kolu. Hareketleri gözcülerle izlenebilir.",
+      "eylemler": [
+        {"id": "mogol_gozlem", "ad": "Kuzey Ufkuna Gece İzcisi Sal", "maliyet_akce": 12, "maliyet_erzak": 0, "odul_guven": 3, "odul_moral": 1, "ulak_gun": 1, "rapor": "Moğol keşif atlılarının konakladığı vadi işaretlendi."}
+      ]
+    },
+    "gozcu": {
+      "sahsiyetler": [
+        {"ad": "Gözcü Kaya", "unvan": "Kule Nöbetçisi", "soz": "Dumanı ilk biz görürüz, boruyu ilk biz çalarız."},
+        {"ad": "Yardımcı Alptekin", "unvan": "Meşaleci Er", "soz": "Yağlı çalı hazır, bir kıvılcıma bakar."}
+      ],
+      "derinlik_ozeti": "Yüksek sırt gözcü kulesi. Çevredeki kör noktaların savaş sisini dağıtır.",
+      "eylemler": [
+        {"id": "gozcu_isaret", "ad": "Kulelere Yağ ve Odun Çıkar", "maliyet_akce": 6, "maliyet_erzak": 0, "odul_guven": 4, "odul_moral": 2, "ulak_gun": 1, "rapor": "Gözcü kulesi gece görüş menzilini iki katına çıkardı."}
+      ]
+    },
+    "koy": {
+      "sahsiyetler": [
+        {"ad": "Muhtar Hasan", "unvan": "Komşu Köy İhtiyarı", "soz": "Komşuda yangın çıkarsa kıvılcımı bizim dama da sıçrar."},
+        {"ad": "Değirmenci Yusuf", "unvan": "Tahıl Ustası", "soz": "Unu birlikte öğütürsek kışa aç girmeyiz."}
+      ],
+      "derinlik_ozeti": "Komşu uç köyü. Salgın ve kıtlık haberleri ilk buradan duyulur.",
+      "eylemler": [
+        {"id": "koy_yardim", "ad": "Komşu Köyle Tohum Paylaş", "maliyet_akce": 0, "maliyet_erzak": 4, "odul_guven": 2, "odul_moral": 6, "ulak_gun": 1, "rapor": "Komşu köyden iki çiftçi şükranlarını sunmaya geldi."}
+      ]
+    },
+    "kervansaray": {
+      "sahsiyetler": [
+        {"ad": "Hancı Rüstem Ağa", "unvan": "Alayhan Kethüdası", "soz": "Taş hanın kapısı gün batımında sürgülenir, şafakta açılır."},
+        {"ad": "Şamlı Tacir İshak", "unvan": "Baharat Kervancısı", "soz": "İpek ve şap taşıyan kafile sağlam kapı arar."}
+      ],
+      "derinlik_ozeti": "Selçuklu taş taçkapılı Alayhan Kervansarayı. Uzak diyarlardan gelen tüccarların konak yeridir.",
+      "eylemler": [
+        {"id": "kervansaray_ticaret", "ad": "Kervansarayda Pazar Kur (+12 Odun/Taş)", "maliyet_akce": 10, "maliyet_erzak": 0, "odul_guven": 1, "odul_moral": 3, "odul_odun": 6, "odul_tas": 4, "ulak_gun": 1, "rapor": "Alayhan'dan yola çıkan mal kafilesi hisar ambarına ulaştı.", "kapi_elcisi": "tuc_gezgin"}
+      ]
+    },
+    "dergah": {
+      "sahsiyetler": [
+        {"ad": "Baba İshak", "unvan": "Horasan Erenlerinden", "soz": "Korkuyla değil, hikmet ve şefkatle durulur fırtına."},
+        {"ad": "Bacı Sultan", "unvan": "Merhemci Hatun", "soz": "Yaban nanesi ve kekik suyu vebanın ateşini kırar."}
+      ],
+      "derinlik_ozeti": "Kızılca Abdal Zaviyesi. Köydeki batıl inanç gerilimini yatıştırır ve şifalı ot sağlar.",
+      "eylemler": [
+        {"id": "dergah_dua", "ad": "Zaviyeden Şifalı Ot & Teskin İsteme", "maliyet_akce": 6, "maliyet_erzak": 2, "odul_guven": 2, "odul_moral": 8, "ulak_gun": 1, "rapor": "Dergahtan gelen derviş köy meydanında halkı teskin etti."}
+      ]
+    },
+    "tuzla": {
+      "sahsiyetler": [
+        {"ad": "Tuz Emini Sadettin", "unvan": "Tuzla Nazırı", "soz": "Tuzsuz et kokar, demirsiz kılıç bükülür."},
+        {"ad": "Madenci Kosta", "unvan": "Kaya Ustası", "soz": "Dağın karnından ham demir çıkarmak bilek ister."}
+      ],
+      "derinlik_ozeti": "Akçagöl Tuzlası ve Demir Ocağı. Sur onarımı ve silah dövümü için taş ile cevher kaynağıdır.",
+      "eylemler": [
+        {"id": "tuzla_ikmal", "ad": "Tuz ve Demir Cevheri Kervanı Çıkar", "maliyet_akce": 12, "maliyet_erzak": 0, "odul_guven": 2, "odul_moral": 1, "odul_tas": 8, "odul_odun": 4, "ulak_gun": 1, "rapor": "Akçagöl'den gelen cevher ve tuz arabaları hisara indirildi."}
+      ]
+    },
+    "gecit": {
+      "sahsiyetler": [
+        {"ad": "Köprücü Bali Subaşı", "unvan": "Köprü Muhafızı", "soz": "Tek kemer ayakta kaldıkça nehir bizi ayıramaz."},
+        {"ad": "Gümrükçü Mihail", "unvan": "Bac Yazıcısı", "soz": "Geçen her yükten bir akçe bac düşer."}
+      ],
+      "derinlik_ozeti": "Kırıkhan Tahkimli Taş Köprüsü. Nehir geçişini ve Tekfur sınırındaki gümrük akışını tutar.",
+      "eylemler": [
+        {"id": "gecit_tahkim", "ad": "Köprü Başını Tahkim Et", "maliyet_akce": 9, "maliyet_erzak": 0, "odul_guven": 6, "odul_moral": 1, "ulak_gun": 1, "rapor": "Kırıkhan Köprüsü'ndeki nöbet kulesi güçlendirildi."}
+      ]
+    },
+    "kizil_vadi": {
+      "sahsiyetler": [
+        {"ad": "Münzevi Keşiş Teodor", "unvan": "Şapel Bekçisi", "soz": "Kızıl kayalar eski fermanların ve kaçakların sığınağıdır."},
+        {"ad": "İzci Bozkurt", "unvan": "Vadi Avcısı", "soz": "Mağara ağızlarında taze at izi gördüm."}
+      ],
+      "derinlik_ozeti": "Kızılkaya Vadisi. Kaçakların ve gizli ulakların saklandığı kızıl kayalık boğaz.",
+      "eylemler": [
+        {"id": "kizil_vadi_tara", "ad": "Kızılkaya Mağaralarını Tara", "maliyet_akce": 8, "maliyet_erzak": 0, "odul_guven": 5, "odul_moral": 2, "ulak_gun": 1, "rapor": "Vadi mağaralarında terk edilmiş bir eşkıya sandığı bulundu (+10 Akçe).", "odul_akce": 10}
+      ]
+    }
+  }
+}

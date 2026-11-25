@@ -1,0 +1,559 @@
+{
+  "_meta": {
+    "proje": "Kapi Muhafizi (GameDevoloper)",
+    "aciklama": "Muhafiz sorgu/karar komutlari ve CHR_001..CHR_020 karakterlerinin 3 tansiyon durumuna (Idle 0-3, Stressed 4-7, Panic 8-10) gore Turkce TTS ve prosedurel mirilti manifestosu",
+    "tts_modelleri": [
+      "https://comfy.org/hub/workflows/chatter-box-multilingual-text-to-speech-with-voice-cloning-20ff6cad791c/",
+      "https://comfy.org/hub/workflows/fish-audio-text-to-speech-8b24ee5765ae/"
+    ],
+    "akustik_kural": "Yakin mikrofon (close-mic), 85 Hz High-Pass filtreli, sifir oda yankisi (dry), donem Turkcesi"
+  },
+  "muhafiz_komutlari": {
+    "sorgu_sorulari": [
+      {
+        "komut_id": "komut_kimsin",
+        "buton_etiketi": "Kimsin",
+        "hedef_dosya": "assets/ses/vokal/komut_kimsin.wav",
+        "metin": "Dur bakalım yolcu... Kimsin?",
+        "ses_profili": "muhafiz_tok_yorgun",
+        "temel_frekans_hz": 112.0
+      },
+      {
+        "komut_id": "komut_nesin",
+        "buton_etiketi": "Nesin",
+        "hedef_dosya": "assets/ses/vokal/komut_nesin.wav",
+        "metin": "Nesin sen, ne iş tutarsın?",
+        "ses_profili": "muhafiz_tok_yorgun",
+        "temel_frekans_hz": 114.0
+      },
+      {
+        "komut_id": "komut_kendini_tanit",
+        "buton_etiketi": "Kendini tanıt",
+        "hedef_dosya": "assets/ses/vokal/komut_kendini_tanit.wav",
+        "metin": "Kendini tanıt. Nereden gelir, ne taşırsın?",
+        "ses_profili": "muhafiz_tok_yorgun",
+        "temel_frekans_hz": 110.0
+      }
+    ],
+    "karar_komutlari": [
+      {
+        "komut_id": "komut_kabul",
+        "buton_etiketi": "Kabul",
+        "hedef_dosya": "assets/ses/vokal/komut_kabul.wav",
+        "metin": "Kaldırın sürgüyü, geç bakalım içeri.",
+        "ses_profili": "muhafiz_tok_yorgun",
+        "eslik_eden_sfx": "assets/ses/sfx_kapi_acilir.wav"
+      },
+      {
+        "komut_id": "komut_ret",
+        "buton_etiketi": "Ret",
+        "hedef_dosya": "assets/ses/vokal/komut_ret.wav",
+        "metin": "Kapı kapalı! Çekil sur dibinden, geri dön!",
+        "ses_profili": "muhafiz_sert_emir",
+        "eslik_eden_sfx": "assets/ses/sfx_kapi_kapanir.wav"
+      },
+      {
+        "komut_id": "komut_rusvet",
+        "buton_etiketi": "Rüşvet",
+        "hedef_dosya": "assets/ses/vokal/komut_rusvet.wav",
+        "metin": "Uzat bakalım şu keseyi... Görmedim sayarım.",
+        "ses_profili": "muhafiz_fisilti_kurnaz",
+        "eslik_eden_sfx": "assets/ses/sfx_kese.wav"
+      },
+      {
+        "komut_id": "komut_kisla",
+        "buton_etiketi": "Kışla",
+        "hedef_dosya": "assets/ses/vokal/komut_kisla.wav",
+        "metin": "Muhafızlar! Alın bunu, doğru kışlaya!",
+        "ses_profili": "muhafiz_sert_emir",
+        "eslik_eden_sfx": "assets/ses/sfx_chr_metal.wav"
+      }
+    ],
+    "ozel_eylemler": [
+      {
+        "komut_id": "komut_selam",
+        "buton_etiketi": "Selam",
+        "hedef_dosya": "assets/ses/vokal/komut_selam.wav",
+        "metin": "Selamünaleyküm yolcu, hayırdır?",
+        "ses_profili": "muhafiz_kapi_otoriter",
+        "temel_frekans_hz": 108.0
+      },
+      {
+        "komut_id": "komut_ikram",
+        "buton_etiketi": "İkram",
+        "hedef_dosya": "assets/ses/vokal/komut_ikram.wav",
+        "metin": "Al şu tas suyu, soluklan biraz.",
+        "ses_profili": "muhafiz_kapi_ikram_babacan",
+        "temel_frekans_hz": 102.0
+      },
+      {
+        "komut_id": "komut_susma_nefes",
+        "buton_etiketi": "Susma Baskısı",
+        "hedef_dosya": "assets/ses/vokal/komut_susma_nefes.wav",
+        "metin": "Hmm... Gözlerime bak.",
+        "ses_profili": "muhafiz_kapi_otoriter",
+        "temel_frekans_hz": 96.0
+      },
+      {
+        "komut_id": "komut_heybe_ac",
+        "buton_etiketi": "Heybe Aç",
+        "hedef_dosya": "assets/ses/vokal/komut_heybe_ac.wav",
+        "metin": "Çöz bakalım şu heybenin bağını.",
+        "ses_profili": "muhafiz_kapi_otoriter",
+        "temel_frekans_hz": 106.0
+      },
+      {
+        "komut_id": "komut_yuzlesme",
+        "buton_etiketi": "Yüzleşme",
+        "hedef_dosya": "assets/ses/vokal/komut_yuzlesme.wav",
+        "metin": "Defterdeki sözünle bu tutmuyor!",
+        "ses_profili": "muhafiz_kapi_otoriter",
+        "temel_frekans_hz": 114.0
+      },
+      {
+        "komut_id": "komut_yemin",
+        "buton_etiketi": "Yemin",
+        "hedef_dosya": "assets/ses/vokal/komut_yemin.wav",
+        "metin": "Ekmek ve kılıç üstüne yemin et!",
+        "ses_profili": "muhafiz_kapi_otoriter",
+        "temel_frekans_hz": 112.0
+      },
+      {
+        "komut_id": "komut_kavga_mudahale",
+        "buton_etiketi": "Kavga Müdahale",
+        "hedef_dosya": "assets/ses/vokal/komut_kavga_mudahale.wav",
+        "metin": "Dağılın! Sur dibinde kılıç çekilmez!",
+        "ses_profili": "muhafiz_sert_emir",
+        "temel_frekans_hz": 118.0
+      }
+    ]
+  },
+  "es_aksam_modlari": [
+    {
+      "komut_id": "komut_es_ogreti",
+      "mod": "es_sefkatli_ogreti",
+      "hedef_dosya": "assets/ses/vokal/komut_es_ogreti.wav",
+      "metin": "Otur şuraya beyim, günün yorgunluğunu ateş alsın.",
+      "temel_frekans_hz": 208.0
+    },
+    {
+      "komut_id": "komut_es_endise",
+      "mod": "es_endisel_uyari",
+      "hedef_dosya": "assets/ses/vokal/komut_es_endise.wav",
+      "metin": "Köyde fısıltılar çoğaldı, kapıda gözünü dört aç.",
+      "temel_frekans_hz": 222.0
+    },
+    {
+      "komut_id": "komut_es_sitem",
+      "mod": "es_sitemkar_ahlak",
+      "hedef_dosya": "assets/ses/vokal/komut_es_sitem.wav",
+      "metin": "Kesenin ağzı açıldıkça vicdanın kapısı kapanır...",
+      "temel_frekans_hz": 196.0
+    },
+    {
+      "komut_id": "komut_es_umut",
+      "mod": "es_gururlu_umut",
+      "hedef_dosya": "assets/ses/vokal/komut_es_umut.wav",
+      "metin": "Bacalar tütüyor, halk senin nöbetine güveniyor.",
+      "temel_frekans_hz": 218.0
+    },
+    {
+      "komut_id": "komut_es_kusatma",
+      "mod": "es_korku_kusatma",
+      "hedef_dosya": "assets/ses/vokal/komut_es_kusatma.wav",
+      "metin": "Surların ötesinden boru sesi geliyor, Allah yardımcımız olsun!",
+      "temel_frekans_hz": 234.0
+    }
+  ],
+  "prosedurel_mirilti_profilleri": {
+    "muhafiz": {
+      "hedef_dosya": "assets/ses/vokal/hece_muhafiz.wav",
+      "temel_frekans_hz": 106.0,
+      "formant_f1_hz": 440.0,
+      "formant_f2_hz": 1080.0,
+      "perde_varyasyonu": 0.05
+    },
+    "es_kadin": {
+      "hedef_dosya": "assets/ses/vokal/hece_es_kadin.wav",
+      "temel_frekans_hz": 212.0,
+      "formant_f1_hz": 620.0,
+      "formant_f2_hz": 1720.0,
+      "perde_varyasyonu": 0.08
+    },
+    "tuccar_kurnaz": {
+      "hedef_dosya": "assets/ses/vokal/hece_tuccar_kurnaz.wav",
+      "temel_frekans_hz": 148.0,
+      "formant_f1_hz": 580.0,
+      "formant_f2_hz": 1620.0,
+      "perde_varyasyonu": 0.12
+    },
+    "harami": {
+      "hedef_dosya": "assets/ses/vokal/hece_harami.wav",
+      "temel_frekans_hz": 92.0,
+      "formant_f1_hz": 410.0,
+      "formant_f2_hz": 980.0,
+      "perde_varyasyonu": 0.07
+    },
+    "asker": {
+      "hedef_dosya": "assets/ses/vokal/hece_asker.wav",
+      "temel_frekans_hz": 115.0,
+      "formant_f1_hz": 480.0,
+      "formant_f2_hz": 1150.0,
+      "perde_varyasyonu": 0.07
+    },
+    "esnaf": {
+      "hedef_dosya": "assets/ses/vokal/hece_esnaf.wav",
+      "temel_frekans_hz": 135.0,
+      "formant_f1_hz": 530.0,
+      "formant_f2_hz": 1450.0,
+      "perde_varyasyonu": 0.09
+    },
+    "ciftci": {
+      "hedef_dosya": "assets/ses/vokal/hece_ciftci.wav",
+      "temel_frekans_hz": 122.0,
+      "formant_f1_hz": 500.0,
+      "formant_f2_hz": 1280.0,
+      "perde_varyasyonu": 0.08
+    },
+    "kadin": {
+      "hedef_dosya": "assets/ses/vokal/hece_kadin.wav",
+      "temel_frekans_hz": 215.0,
+      "formant_f1_hz": 640.0,
+      "formant_f2_hz": 1760.0,
+      "perde_varyasyonu": 0.09
+    },
+    "ihtiyar": {
+      "hedef_dosya": "assets/ses/vokal/hece_ihtiyar.wav",
+      "temel_frekans_hz": 104.0,
+      "formant_f1_hz": 450.0,
+      "formant_f2_hz": 1080.0,
+      "perde_varyasyonu": 0.06
+    }
+  },
+  "karakter_ses_listesi": [
+    {
+      "chr_id": "CHR_001",
+      "ad": "Hamza",
+      "sinif": "asker",
+      "rol_ozeti": "Karaboran harami cetesinin sabotajci oncusu",
+      "ses_arketipi": "asker",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_001_idle.wav", "metin": "Selamünaleyküm ağam, yoldan gelirim."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_001_stressed.wav", "metin": "Ne diye üstüme varırsın muhafız?"},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_001_panic.wav", "metin": "Çekil önümden, yakarım bu kapıyı!"}
+      }
+    },
+    {
+      "chr_id": "CHR_002",
+      "ad": "Meryem",
+      "sinif": "ciftci",
+      "rol_ozeti": "Haydutlarin banotu ile kandirdigi safdil koylu kizi",
+      "ses_arketipi": "kadin",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_002_idle.wav", "metin": "Ağam, ocağınıza düştüm, kapıyı açın."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_002_stressed.wav", "metin": "Vallahi kötü bir niyetim yoktur ağam..."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_002_panic.wav", "metin": "Kıyma bana ağam, bana bereket tohumu dediler!"}
+      }
+    },
+    {
+      "chr_id": "CHR_003",
+      "ad": "Haydar",
+      "sinif": "esnaf",
+      "rol_ozeti": "Kalayci kiliginda kacak usta cerrah ve celik dokumcusu",
+      "ses_arketipi": "esnaf",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_003_idle.wav", "metin": "Garip bir kalaycıyım muhafız başı."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_003_stressed.wav", "metin": "Elimdeki alet zanaat işidir, silah değil."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_003_panic.wav", "metin": "Sancak beyine verme beni, ocağında kulun olayım!"}
+      }
+    },
+    {
+      "chr_id": "CHR_004",
+      "ad": "İlyas",
+      "sinif": "esnaf",
+      "rol_ozeti": "Kurk tuccari kiliginda Karaboran harami reisi",
+      "ses_arketipi": "asker",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_004_idle.wav", "metin": "Yolumuz uzun muhafız, denklerim ağırdır."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_004_stressed.wav", "metin": "Kürk tüccarına bu muamele reva mıdır?"},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_004_panic.wav", "metin": "Karaboran'ın öcünü bu surlardan sorarım!"}
+      }
+    },
+    {
+      "chr_id": "CHR_005",
+      "ad": "Çolak Kerim",
+      "sinif": "asker",
+      "rol_ozeti": "Sargisinda zehirli kama saklayan sakat coban kiliginda fedai",
+      "ses_arketipi": "asker",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_005_idle.wav", "metin": "Merhamet et ağa, dağda ayı bastı, kolumu kırdı..."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_005_stressed.wav", "metin": "Şüpheyi bırak ağa! Yaralı adamla alay mı edersin?"},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_005_panic.wav", "metin": "Yaklaşma! Boğazını biçerim muhafız!"}
+      }
+    },
+    {
+      "chr_id": "CHR_006",
+      "ad": "Seyit",
+      "sinif": "ciftci",
+      "rol_ozeti": "Dilsiz hamal numarasi yapan katran fitilli kundakci",
+      "ses_arketipi": "ciftci",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_006_idle.wav", "metin": "Hımm... Uhh..."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_006_stressed.wav", "metin": "Ehh! Sepetime dokunma!"},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_006_panic.wav", "metin": "Dilim var elbet! Bırak kolumu!"}
+      }
+    },
+    {
+      "chr_id": "CHR_007",
+      "ad": "Şemsettin",
+      "sinif": "asker",
+      "rol_ozeti": "Rusvetci ve harami kaciran yozlasmis kadi naibi",
+      "ses_arketipi": "ihtiyar",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_007_idle.wav", "metin": "Destur ver nefer, kadı naibi Şemsettin Efendi geldi."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_007_stressed.wav", "metin": "Haddini bil! İlim ehline sual mi sorarsın?"},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_007_panic.wav", "metin": "Elini çek heybeden! Seni divanda süründürürüm!"}
+      }
+    },
+    {
+      "chr_id": "CHR_008",
+      "ad": "Dudu Hatun",
+      "sinif": "esnaf",
+      "rol_ozeti": "Ebe kiliginda sancaktan kacan usta hekim",
+      "ses_arketipi": "kadin",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_008_idle.wav", "metin": "Yaralıya merhem, hastaya şifa taşırım oğul."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_008_stressed.wav", "metin": "Hekimin neşterinden korkulmaz evlat."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_008_panic.wav", "metin": "Kimi sardıysam Allah rızasına sardım, suçum yoktur!"}
+      }
+    },
+    {
+      "chr_id": "CHR_009",
+      "ad": "Abbas",
+      "sinif": "esnaf",
+      "rol_ozeti": "Engerek zehri tasiyan seyyar cerci kuryesi",
+      "ses_arketipi": "esnaf",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_009_idle.wav", "metin": "İğne, iplik, şifalı yağlar getirdim muhafız ağa."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_009_stressed.wav", "metin": "O şişeyi sallama ağam, kıymetlidir dökülür."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_009_panic.wav", "metin": "Zehir değil o, iftira atma bana!"}
+      }
+    },
+    {
+      "chr_id": "CHR_010",
+      "ad": "Gaffar",
+      "sinif": "ciftci",
+      "rol_ozeti": "Pazar tellali kiliginda bati kapisini actirmaya gelen madrabaz",
+      "ses_arketipi": "esnaf",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_010_idle.wav", "metin": "Pazarın bereketi ayağınıza geldi yiğidim!"},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_010_stressed.wav", "metin": "Aramızda anlaşırız muhafız, sesini yükseltme."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_010_panic.wav", "metin": "Al bütün akçeyi, yeter ki kışlaya verme beni!"}
+      }
+    },
+    {
+      "chr_id": "CHR_011",
+      "ad": "İdris",
+      "sinif": "ciftci",
+      "rol_ozeti": "Tefeciden kunduru bugdayini kaciran harman irgati",
+      "ses_arketipi": "ciftci",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_011_idle.wav", "metin": "Bileğimin hakkıyla harman dövmeye geldim ağa."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_011_stressed.wav", "metin": "Çuvaldaki kendi alın terimdir, çalıntı değil!"},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_011_panic.wav", "metin": "Tefeciye geri yollama, açlıktan kırılırız!"}
+      }
+    },
+    {
+      "chr_id": "CHR_012",
+      "ad": "Zeynep",
+      "sinif": "ciftci",
+      "rol_ozeti": "Yetim oglunu asma kufesinde kaciran usta bagci kadin",
+      "ses_arketipi": "kadin",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_012_idle.wav", "metin": "Bağ bozumundan kaçtım ağa, sığınacak dam ararım."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_012_stressed.wav", "metin": "Küfeye mızrak dürtme muhafız, asma çubuğudur..."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_012_panic.wav", "metin": "Yavruma dokunma! Yetimimi kul yaptırmam!"}
+      }
+    },
+    {
+      "chr_id": "CHR_013",
+      "ad": "Osman Dayı",
+      "sinif": "ciftci",
+      "rol_ozeti": "Kadim kuraklik tohumunu testisinde kaciran ihtiyar tohumcu",
+      "ses_arketipi": "ihtiyar",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_013_idle.wav", "metin": "İhtiyar kemiklerime bir avlu gölgesi çok görme evlat."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_013_stressed.wav", "metin": "Testiyi kırma oğul, içinde yedi köyün rızkı var."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_013_panic.wav", "metin": "Bu tohum zayi olursa kıtlıkta taş kemirirsiniz!"}
+      }
+    },
+    {
+      "chr_id": "CHR_014",
+      "ad": "Bekir",
+      "sinif": "ciftci",
+      "rol_ozeti": "Agir vergiden kacan merinos cobani",
+      "ses_arketipi": "ciftci",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_014_idle.wav", "metin": "Davar güder, ağıl temizlerim muhafız ağa."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_014_stressed.wav", "metin": "Köyüm kuraklıktan dağıldı dedim ya ağam..."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_014_panic.wav", "metin": "Vergi memuru postumu yüzecekti, doğruyu diyemedim!"}
+      }
+    },
+    {
+      "chr_id": "CHR_015",
+      "ad": "Emine Hatun",
+      "sinif": "ciftci",
+      "rol_ozeti": "Aganin su bendini parcalayip kacan bostanci ve su arki ustasi",
+      "ses_arketipi": "kadin",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_015_idle.wav", "metin": "Toprağı suya kavuştururum, bostanınıza bereket olurum."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_015_stressed.wav", "metin": "Ellerimdeki balçık su arkı harcıdır muhafız."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_015_panic.wav", "metin": "Halkın suyunu kesen ağanın bendini yıktım, pişman değilim!"}
+      }
+    },
+    {
+      "chr_id": "CHR_016",
+      "ad": "Kalkanlı Nefer (Sahne 11)",
+      "sinif": "asker",
+      "rol_ozeti": "Kolu sarili, catlak kalkanli uc beyi piyadesi",
+      "ses_arketipi": "asker",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_016_idle.wav", "metin": "Gerideki nöbetten kaçan neferim."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_016_stressed.wav", "metin": "Köprü başında süvarileri gördük, kalkanı siper ettim."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_016_panic.wav", "metin": "Dışarıda kalırsam kurtlara yem olurum!"}
+      }
+    },
+    {
+      "chr_id": "CHR_017",
+      "ad": "Bakırcı Esnaf (Sahne 12)",
+      "sinif": "esnaf",
+      "rol_ozeti": "Heybesinde bakir tas ve kepce tasiyan kalayci",
+      "ses_arketipi": "esnaf",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_017_idle.wav", "metin": "Pazar pazar gezen kalaycıyım."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_017_stressed.wav", "metin": "Aşağı köyün pazarını atlılar bastı, heybeyi kaptım."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_017_panic.wav", "metin": "Bu mallarla gece dışarıda başıma iş alırım!"}
+      }
+    },
+    {
+      "chr_id": "CHR_018",
+      "ad": "Oğlaklı Çoban (Sahne 13)",
+      "sinif": "ciftci",
+      "rol_ozeti": "Kucaginda topal teke yavrusu tasiyan coban",
+      "ses_arketipi": "ciftci",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_018_idle.wav", "metin": "Yamaçtaki ağılın çobanıyım."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_018_stressed.wav", "metin": "Dumanı görünce sürüyü dağıttım, kayalıktan indim."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_018_panic.wav", "metin": "Hemen şu eşiğe çöker, sabahı beklerim!"}
+      }
+    },
+    {
+      "chr_id": "CHR_019",
+      "ad": "Tuz Tüccarı (Sahne 14)",
+      "sinif": "esnaf",
+      "rol_ozeti": "Kusaginda deri tuz kesesi tasiyan kervanci",
+      "ses_arketipi": "esnaf",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_019_idle.wav", "metin": "Gölden tuz çeken kervancıyım."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_019_stressed.wav", "metin": "Geçir beni, şu ak tuzdan bir avuç torbana dökeyim."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_019_panic.wav", "metin": "Karanlık çöküyor, kapı önünde eşkıya beni soyar!"}
+      }
+    },
+    {
+      "chr_id": "CHR_020",
+      "ad": "Borazancı Nefer (Sahne 15)",
+      "sinif": "asker",
+      "rol_ozeti": "Gozetleme kulesinden kacan bakir borazanli sancak neferi",
+      "ses_arketipi": "asker",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_020_idle.wav", "metin": "İlerideki gözetleme kulesinin borazancısıyım."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_020_stressed.wav", "metin": "Baskın borusunu çaldım, kuleyi ateşe verdiler!"},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_020_panic.wav", "metin": "Elinizde bir borazan bile yok, sur dibinde ziyan olurum!"}
+      }
+    },
+    {
+      "chr_id": "CHR_021",
+      "ad": "Cemil",
+      "sinif": "asker",
+      "rol_ozeti": "Yorgun kacak piyade",
+      "ses_arketipi": "asker",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_021_idle.wav", "metin": "Yolum uzun ağam, bir tas su yeter."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_021_stressed.wav", "metin": "Kışladan değil, açlıktan kaçtım muhafız."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_021_panic.wav", "metin": "Subaşıya verme beni, boynumu vururlar!"}
+      }
+    },
+    {
+      "chr_id": "CHR_022",
+      "ad": "Bayram",
+      "sinif": "asker",
+      "rol_ozeti": "Eski kisla davulcusu",
+      "ses_arketipi": "asker",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_022_idle.wav", "metin": "Davulun tokmağı elimde nasır bağladı ağam."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_022_stressed.wav", "metin": "Savaş borusu çalalı çok oldu, bırak geçeyim."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_022_panic.wav", "metin": "Geri dönemem, geride külden başka şey kalmadı!"}
+      }
+    },
+    {
+      "chr_id": "CHR_023",
+      "ad": "Necip",
+      "sinif": "asker",
+      "rol_ozeti": "Kesif eri",
+      "ses_arketipi": "asker",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_023_idle.wav", "metin": "Dağ geçidinden haber getirdim muhafız."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_023_stressed.wav", "metin": "Çavuş Bedri'nin adını boşuna mı andım?"},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_023_panic.wav", "metin": "Atlılar peşimde, kapıyı açmazsan işim biter!"}
+      }
+    },
+    {
+      "chr_id": "CHR_024",
+      "ad": "Fehmi",
+      "sinif": "esnaf",
+      "rol_ozeti": "Cebeci yamagi",
+      "ses_arketipi": "esnaf",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_024_idle.wav", "metin": "Zırh perçini, kılıç bilemesi elimden gelir."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_024_stressed.wav", "metin": "Çekiç benim ekmeğimdir, ne diye şüphelenirsin?"},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_024_panic.wav", "metin": "Ustamı bastılar, tek başıma nereye gideyim!"}
+      }
+    },
+    {
+      "chr_id": "CHR_025",
+      "ad": "İsmail",
+      "sinif": "ciftci",
+      "rol_ozeti": "Kervan izcisi",
+      "ses_arketipi": "ciftci",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/chr_025_idle.wav", "metin": "Aşağı geçitten gelirim, yol taşlıktır."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/chr_025_stressed.wav", "metin": "İzimi kaybettirmeye çalışmıyorum ağa."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/chr_025_panic.wav", "metin": "Karanlıkta kurtlar sürüye iner, kapıyı aç!"}
+      }
+    },
+    {
+      "chr_id": "TUC_GEZGIN",
+      "ad": "Sungur",
+      "sinif": "esnaf",
+      "rol_ozeti": "Gezgin kervanci ve pazarlikci",
+      "ses_arketipi": "tuccar_kurnaz",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/tuc_gezgin_idle.wav", "metin": "Uzak yoldan mal getirdim muhafız ağa, bereket olsun."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/tuc_gezgin_stressed.wav", "metin": "Hakkını veririz elbet, defteri fazla kurcalama."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/tuc_gezgin_panic.wav", "metin": "Kervanım dışarıda talan olur, geçit ver!"}
+      }
+    },
+    {
+      "chr_id": "TUC_CELEP",
+      "ad": "Hamdullah",
+      "sinif": "esnaf",
+      "rol_ozeti": "Koyun ve davar celebi",
+      "ses_arketipi": "tuccar_kurnaz",
+      "tepkiler": {
+        "idle_0_3": {"dosya": "assets/ses/vokal/tuc_celep_idle.wav", "metin": "Semiz koyun, koç getirdim köye ağam."},
+        "stressed_4_7": {"dosya": "assets/ses/vokal/tuc_celep_stressed.wav", "metin": "Pazarlık sünnettir muhafız, orta yolu buluruz."},
+        "panic_8_10": {"dosya": "assets/ses/vokal/tuc_celep_panic.wav", "metin": "Sürüm gece ayazında telef olacak!"}
+      }
+    }
+  ]
+}

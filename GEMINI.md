@@ -4,8 +4,16 @@
 Gemini — planlama / analiz ajanı (ROADMAP, mimari not, doğrulama).
 
 ## Şu an üzerinde çalışılan
-- **Harita ekranı 2D asset hazırlığı (Alpha, 23 Kas 2026):** `docs/arayuz/HARITA_URETIM_LISTESI.md` oluşturuldu (`65` yeni kalem: `23` işaretçi, `9` rota/sınır/nehir/köprü, `22` katman, `11` harita arayüzü; `6` çekirdek + `13` paylaşılan mevcut dosya işaretlendi; `data/cevre_haritasi.json` eksik alan şeması ve kod/düğüm bağlama planı eklendi; görsel ve kod üretilmedi). kota görünmüyor.
-- **MESHY-27 (`klip_eksik:*` 44/44 karakter):** Tamamlandı (`0` atlanan karakter; pilot `34` + toplu `618` = **`652` kredi** harcandı, yedek anahtar `...AqQC` kalan bakiye: **`205` kredi**). `ciftci_bekle.res` `SAH-03` adım boyu aşımı nedeniyle reddedilip çıkarıldı; `ayak_zemini_kontrol.tscn` ve `chr_kapi_kontrol.tscn` `RC=0` ile geçti.
+- **Dalga 0–7 Tamamlandı ve Doğrulandı (25 Kas 2026):**
+  - 5 dakikalık kontrol rutini (`tools/bes_dakika_kontrol_rutini.py`),
+  - Google Drive Ses/Müzik/Vokal paketi aşama 4–7 (`ses_envanter_hazirla.py`, `comfy_muzik_uret.py`, `comfy_tts_diyalog.py`, `CanliSesKoprusu`),
+  - 3B karakter görünüm çeşitliliği, kuyruk anti-klon ve yumuşak belirme (`karakter_gorunum_cesitliligi.gd`, `kapi_sahnesi.gd`, `koy_halk_hareketi.gd`),
+  - Kapı meşale fiziksel inceleme ve Subaşı eşkal panosu (`mesale_fiziksel_inceleme.gd`, `sancak_eskal_panosu.gd`, 3 RGBA UI asset),
+  - Harita genişlemesi: 5 yeni uç mekanı, 15 harita pini, 8 bölge manzarası, 28 isimli yerli şahsiyet (`harita_mekan_derinligi.gd`, `mekan_derinlik_paneli.gd`),
+  - İlk Hafta (4–7. gün) + Çınar Altı Hesaplaşma Meclisi (`ilk_hafta_akisi.gd`, `ilk_hafta_meclis_paneli.gd`),
+  - ROADMAP 3 Sıra Tabanlı Uç Savaşı (`uc_savas_motoru.gd`, `uc_savas_ekrani.gd`) ve görsel geri bildirim (`canli_geri_bildirim.gd`, `koylu_durum_belirteci.gd`).
+  - `kota görünmüyor`.
+- **Dalga 8+ (Otonom Hata Avı ve Derinleştirme):** Başlıyor. kota görünmüyor.
 
 ## Sonraki plan
 Ahmet'in yeni görev veya inceleme talimatı bekleniyor.

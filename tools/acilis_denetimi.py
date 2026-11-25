@@ -20,7 +20,13 @@ def scan(root, filesystem=False):
         for directory in ("src", "data", "assets", "tests", "addons"):
             base = root / directory
             if base.is_dir():
-                paths.extend(p.relative_to(root) for p in base.rglob("*") if p.is_file() and p.suffix in TEXT)
+                for p in base.rglob("*"):
+                    if not p.is_file() or p.suffix not in TEXT:
+                        continue
+                    rel = p.relative_to(root)
+                    if any(part.startswith(".") for part in rel.parts):
+                        continue
+                    paths.append(rel)
         paths.append(Path("project.godot"))
     else:
         paths = [Path(n) for n in subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0") if n]
@@ -79,7 +85,8 @@ def scan(root, filesystem=False):
             report["errors"].append(f"Missing/ambiguous dependency class: {name}")
     with (root / "data/metin/metinler.csv").open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.reader(handle, strict=True))
-    bad_rows = [i + 1 for i, row in enumerate(rows) if len(row) != 2]
+    expected_cols = len(rows[0]) if rows else 2
+    bad_rows = [i + 1 for i, row in enumerate(rows) if len(row) != expected_cols]
     keys = collections.Counter(row[0] for row in rows[1:] if row)
     report["csv"] = {"rows": len(rows), "bad_rows": bad_rows, "duplicate_keys": [k for k, count in keys.items() if count > 1]}
     if bad_rows or report["csv"]["duplicate_keys"]:

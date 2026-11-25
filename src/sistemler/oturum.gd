@@ -165,6 +165,8 @@ func gece_kuyrugu() -> Array[Gelen]:
 	preload("res://src/sistemler/sancak_ulagi.gd").ekle(self, sonuc)
 	KararDonusu.spawn_ekle(self, sonuc)
 	sonuc = GelenAkisi.kuyrugu_temizle_ve_sinirla(self, sonuc)
+	sonuc = IlkUcGunAkisi.kuyrugu_zenginlestir(self, sonuc)
+	sonuc = preload("res://src/sistemler/harita_mekan_derinligi.gd").bekleyen_elcileri_ekle(self, sonuc)
 	DunyaZamani.kapi_haberi_ekle(self, sonuc)
 	preload("res://src/kapi/kapi_kavgasi_adaptoru.gd").kuyruk_hazirla(self, sonuc)
 	set_meta(&"bos_gun", sonuc.is_empty())
@@ -575,6 +577,9 @@ func sira_olayi_sec(kuyruk: int) -> OlayVerisi:
 	if preload("res://src/sistemler/ozel_olay.gd").sira_kapali(self):
 		preload("res://src/sistemler/ozel_olay.gd").bos_gun_yaz(self)
 		return null
+	var erken_sira := IlkUcGunAkisi.garantili_sira_olayi(self, kuyruk)
+	if erken_sira != null:
+		return erken_sira
 	if kuyruk <= 0 or _rng.randf() >= ayarlar.sira_olay_olasiligi:
 		return null
 	var adaylar: Array[OlayVerisi] = []
@@ -952,6 +957,7 @@ func aksam_sohbeti_hazirla(ek_baglam: Dictionary = {}) -> Dictionary:
 	var secim := AksamSohbeti.konu_sec(etkin_kararlar, gun + 1, baglam)
 	if not secim.is_empty():
 		aksam_sohbeti_gece = gun
+		preload("res://src/koy/ilk_gunler_istek_zinciri.gd").aksam_yankisi_ekle(self, secim)
 		preload("res://src/koy/es_aksam_ogretisi.gd").ekle(self, secim)
 	return secim
 
