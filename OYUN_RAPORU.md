@@ -3,6 +3,7 @@
 1. **Yön dönüşünü birleştir.** Yürüyüş ve varışta modelin ayak kemiklerinden bulunan ön eksen izlenir. Köylü hedefe kısa bir dönüşle yönelir. Hareket geçişi birim testi ve köy hareketi sahnesi geçti. Kapı görüşü testi taban sürümünde de aynı eksik inceleme düğümünde durdu.
 2. **Köy ve kapı figürlerini solarak değiştir.** Köylüler ve kapı kuyruğu kademeli görünür. Ayrılan ve değiştirilen modeller solma tamamlandığında silinir. Hareket birim testi, köy hareketi ve altı rotalı karakter ömrü sahnesi geçti. Tipi kuyruğu testi taban sürümünde de 37. satırdaki gelen kimliği kontrolünde durdu.
 3. **Koşu kliplerini ve yürüyüş yedeğini bağla.** Usta, nalbur, silah tüccarı ve Sorhan’ın karısı koşu klibini kullanır. Koşu klibi bulunmadığında yürüyüş klibi hızlanır. Hareket birim testi ve sinsi gece sahnesi geçti. Dört gerçek koşu klibi ile eksik klipte hızlanan yürüyüş ayrıca ölçüldü.
+4. **Köylü rotası parçalarını kesintisiz ilerlet.** Ara duraklar bekleme pozuna geçmeden aşılır. Yatay tolerans ara noktalarda 6 cm, son durakta 3 cm. Yol kesilirse rota yeniden hesaplanır. Hareket ve köy rotası birim testleri, köy hareketi, zemin navigasyonu ve muhafız devriyesi sahneleri geçti.
 
 ## 2026-12-04 — Görsel Tur, Animasyon Denetimi ve Tripo Asset Hattı (Alpha)
 

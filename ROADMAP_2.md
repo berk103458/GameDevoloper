@@ -9,6 +9,7 @@ Bu dosya ROADMAP 2’nin tek ve geçerli kopyasıdır (11 Ekim 2026, Muharrir bi
 - [x] 1. **Yön dönüşünü birleştir.** Yürüyüş ve varışta modelin ayak kemiklerinden bulunan ön eksen izlenir. Köylü hedefe kısa bir dönüşle yönelir. (Kalfa)
 - [x] 2. **Köy ve kapı figürlerini solarak değiştir.** Köylüler ve kapı kuyruğu kademeli görünür. Ayrılan ve değiştirilen modeller solma tamamlandığında silinir. (Kalfa)
 - [x] 3. **Koşu kliplerini ve yürüyüş yedeğini bağla.** Usta, nalbur, silah tüccarı ve Sorhan’ın karısı koşu klibini kullanır. Koşu klibi bulunmadığında yürüyüş klibi hızlanır. (Kalfa)
+- [x] 4. **Köylü rotası parçalarını kesintisiz ilerlet.** Ara duraklar bekleme pozuna geçmeden aşılır. Yatay tolerans ara noktalarda 6 cm, son durakta 3 cm. Yol kesilirse rota yeniden hesaplanır. (Kalfa)
 
 ## Eklenti bağları (Cursor, 20 Kasım 2026)
 

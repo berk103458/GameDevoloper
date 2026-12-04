@@ -25,7 +25,12 @@ static func yenile(h: KoyHalkHareketi) -> void:
  mesh.cell_height = NavigationServer3D.map_get_cell_height(n.get_navigation_map())
  n.navigation_layers = int(AYAR.navigation_layers)
  n.navigation_mesh = mesh
- n._ornek = mesh.vertices[0] if not mesh.vertices.is_empty() else Vector3.ZERO
+ if mesh.vertices.is_empty():
+  n._bekliyor = false
+  n.set_physics_process(false)
+ else:
+  # İlk karenin içini kullan; ortak kenarın ait olduğu bölge değişebilir.
+  n._ornek = n.to_global(mesh.vertices[0].lerp(mesh.vertices[2], 0.5))
 
 ## Bina/engele polygon yazmaz; ortak kenarlı dört yönlü kollar köşeden kesmeyi önler.
 static func koridor(g: Izgara, hucre: float, kose: Vector3) -> NavigationMesh:
@@ -82,12 +87,13 @@ static func yol(h: KoyHalkHareketi, hucreler: Array[Vector2i]) -> Array[Vector3]
  var n := h.get_node_or_null("zemin_navigasyonu") as KoyZeminNavigasyonu
  if n == null or not n.hazir() or eski.size() < 2: return eski
  var sonuc: Array[Vector3] = [eski[0]]
+ var tolerans := float(AYAR.hedef_toleransi)
  for i in range(1, eski.size()):
   var parca := NavigationServer3D.map_get_path(n.get_navigation_map(), eski[i - 1], eski[i], true, n.navigation_layers)
   n.sorgu_sayisi += 1
-  if parca.is_empty() or parca[-1].distance_to(eski[i]) > float(AYAR.hedef_toleransi):
+  if parca.is_empty() or parca[-1].distance_to(eski[i]) > tolerans:
    n.yedek_sayisi += 1
    return eski
   for p in parca:
-   if not sonuc[-1].is_equal_approx(p): sonuc.append(p)
+   if sonuc[-1].distance_to(p) > tolerans: sonuc.append(p)
  return sonuc

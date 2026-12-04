@@ -2,7 +2,6 @@
 class_name KoyHalkHareketi
 extends Node
 
-const ADIM_TEKRAR_SURESI := 0.25
 const HALK_SOLMA_SURESI := 0.35
 const SAHNE_AYARI: Dictionary = preload("res://data/ayarlar/sahne.json").data
 
@@ -50,10 +49,12 @@ func _is_yuruyusu(id: int) -> bool:
 ## Salt okunur debug gözlemi; rota/animasyon veya kalıcı model ilerletilmez.
 func eylem(id: int) -> String:
 	if not modeller.has(id): return "Sahne sınırı dışında"
-	if _bekleyen.has(id): return "Rota bekliyor"
 	var d: Dictionary = _durum.get(id, {})
 	if d.is_empty(): return "Durum yok"
-	if int(d.adim) < d.yol.size(): return "Yürüyor"
+	if int(d.adim) < d.yol.size():
+		return "Yürüyor" if modeller[id].hareket_bandi() != "dur" else "Yol açılınca devam edecek"
+	if _bekleyen.has(id): return "Rota bekliyor"
+	if d.has("rota_tekrar"): return "Yol kapalı"
 	var k := sahne.yonetim.koylu(id)
 	if d.get("siginma", false): return "Yağmurdan saçak altında korunuyor"
 	if d.get("karantina", false): return "Şifahane karantinasında"
@@ -100,6 +101,7 @@ func yenile() -> void:
 			var silinecek: KarakterModel = modeller[id]
 			modeller.erase(id)
 			_durum.erase(id)
+			_bekleyen.erase(id)
 			_aktoru_ayir(silinecek)
 	MuhafizDonanimi.yenile(self)
 	KonuslanmaDonanimi.yenile(self)
@@ -148,11 +150,13 @@ func faz(ad: StringName) -> void:
 func _iste(id: int, dolu_adimdan: bool = false) -> void:
 	if not _bekleyen.has(id):
 		_bekleyen.append(id)
+	_durum[id].erase("rota_tekrar")
 	var f: KarakterModel = modeller[id]
 	if f._yurume == null or not f._yurume.is_running():
 		f.yurumeyi_durdur()
 		f.calis(&"")
 		_durum[id].yol = []
+		_durum[id].adim = 0
 	_durum[id].sinsi_kacis = false
 	_durum[id].dolu_adimdan = dolu_adimdan
 	if not dolu_adimdan:
@@ -173,33 +177,35 @@ func _process(delta: float) -> void:
 		var d: Dictionary = _durum[id]
 		if _bekleyen.has(id) and int(d.adim) >= d.yol.size():
 			continue
+		if d.has("rota_tekrar"):
+			d.rota_tekrar -= delta
+			if d.rota_tekrar <= 0.0:
+				_iste(id)
+			continue
 		var f: KarakterModel = modeller[id]
 		if SinsiGeceRutini.guncelle(self, id, delta): continue
 		if d.adim < d.yol.size():
 			var hedef: Vector3 = d.yol[d.adim]
-			if _sikismada_bekle(f, d, hedef, delta):
-				continue
-			var varis_mesafesi := float(_ayar.varis_mesafesi)
-			if f.position.distance_to(hedef) <= varis_mesafesi or KoyRotaAraligi.duz_nokta_gecildi(self, f.position, d.yol, d.adim, varis_mesafesi):
+			var ara_durak: bool = int(d.adim) + 1 < d.yol.size()
+			var varis_mesafesi := float(_ayar.ara_varis_mesafesi if ara_durak else _ayar.varis_mesafesi)
+			var fark := f.position - hedef
+			var vardi := Vector2(fark.x, fark.z).length_squared() <= varis_mesafesi * varis_mesafesi
+			if vardi or KoyRotaAraligi.duz_nokta_gecildi(self, f.position, d.yol, d.adim, varis_mesafesi):
 				d.adim += 1
 				if d.adim < d.yol.size():
 					_adim(id)
 				else:
-					if d.is and d.get("zanaat", false):
-						f.yurumeyi_durdur(true)
+					f.yurumeyi_durdur(d.is and d.get("zanaat", false))
 					OduncuRutini.varis(f, d.get("oduncu", false) and int(d.get("oduncu_i", 0)) == 0)
 					SulamaRutini.varis(f, d.get("sulama", false) and int(d.get("sulama_i", 0)) == 1)
 					f.bak(d.bak)
 					f.calis(&"isin" if d.get("ates_basi", false) else (StringName(d.get("zanaat_hareket", "calis")) if d.is else &""))
 					d.bekle = 0.0
+			elif _sikisti(f, d, delta):
+				f.yurumeyi_durdur()
+				_iste(id, true)
 			elif f._yurume == null or not f._yurume.is_running():
-				d.bekle += delta
-				if d.bekle >= ADIM_TEKRAR_SURESI:
-					d.bekle = 0.0
-					if d.get("ortak_durak", false):
-						_iste(id, true)
-					else:
-						_adim(id)
+				_adim(id)
 		elif d.get("oduncu", false):
 			d.bekle += delta
 			if d.bekle >= float(OduncuRutini.AYAR.sureler[d.oduncu_i]):
@@ -231,29 +237,14 @@ func _process(delta: float) -> void:
 				d.dinlen = not d.dinlen
 				_iste(id)
 
-func _sikismada_bekle(figur: KarakterModel, durum: Dictionary, hedef: Vector3, delta: float) -> bool:
+func _sikisti(figur: KarakterModel, durum: Dictionary, delta: float) -> bool:
 	var onceki: Vector3 = durum.get("ilerleme_konumu", figur.position)
-	if not figur.position.is_equal_approx(onceki):
+	if figur.position.distance_squared_to(onceki) >= 0.0001:
 		durum.ilerleme_konumu = figur.position
 		durum.sikisma = 0.0
 		return false
-	if figur.position.distance_to(hedef) <= float(_ayar.varis_mesafesi):
-		durum.sikisma = 0.0
-		return false
 	durum.sikisma = float(durum.get("sikisma", 0.0)) + delta
-	if KalabalikYol.sikisma_durumu(durum.sikisma) != "bekle":
-		return false
-	if figur.hareket_bandi() != "dur":
-		figur.yurumeyi_durdur()
-	durum.bekle += delta
-	if durum.bekle < ADIM_TEKRAR_SURESI:
-		return true
-	durum.bekle = 0.0
-	var aday := KoyRotaAraligi.adim(hedef, 0.02, self, figur)
-	if aday.is_equal_approx(figur.position):
-		return true
-	durum.sikisma = 0.0
-	return false
+	return KalabalikYol.sikisma_durumu(durum.sikisma) == "bekle"
 
 
 func _planla(id: int) -> void:
@@ -269,13 +260,15 @@ func _planla(id: int) -> void:
 	f.yurumeyi_durdur()
 	f.calis(&"")
 	d.yol = []
+	d.adim = 0
 	var ham := KoyRotaAraligi.hucre(self, f.position)
 	var bas := ham
 	if not rotaci.gecilir(ham):
 		bas = KoyRotaAraligi.bos_hucre(self, ham, f)
 		if bas.x < 0:
+			d.rota_tekrar = float(_ayar.rota_tekrar_suresi)
 			return
-		if f.position.distance_to(_konum(bas)) > 5.0:
+		if f.position.distance_to(_konum(bas)) > 5.0 or d.get("dolu_adimdan", false):
 			f.position = _konum(bas)
 	var m := sahne.yonetim.a.meydan
 	var bekleme := rotaci.yakin(m.position + Vector2i(id % m.size.x, (id / m.size.x) % m.size.y))
@@ -403,16 +396,26 @@ func _planla(id: int) -> void:
 		d.devriye_ad = "Kapıda nöbet"
 		d.bak = _konum(son) - Vector3.FORWARD * sahne.HUCRE
 	var ortak_durak: bool = d.devriye or (not d.is and son == bekleme)
-	d.ortak_durak = ortak_durak
+	var dolu_adimdan: bool = d.get("dolu_adimdan", false)
 	var hucreler := KoyRotaAraligi.varis_yolu(self, f, bas, son) if ortak_durak else rotaci.yol(bas, son)
-	if hucreler.is_empty():
-		d.is = false
+	if dolu_adimdan and not ortak_durak:
+		var duranlar := {}
+		for diger_id in modeller:
+			if diger_id != id and modeller[diger_id].hareket_bandi() == "dur":
+				duranlar[KoyRotaAraligi.hucre(self, modeller[diger_id].position)] = true
+		hucreler = rotaci.kalabalik_yolu(bas, [son], duranlar, {})
 	d.yol = KoyZeminNavigasyonu.yol(self, hucreler)
+	d.sikisma = 0.0
+	d.ilerleme_konumu = f.position
+	if d.yol.is_empty():
+		d.is = false
+		d.rota_tekrar = float(_ayar.rota_tekrar_suresi)
+		return
 	if not d.yol.is_empty() and not d.ates_basi:
 		# Küçük, hücre içinde kalan durak farkı: aynı durakta üst üste binmeyi azaltır.
 		d.yol[-1] += Vector3((id % 3 - 1) * float(_ayar.durak_araligi), 0, ((id / 3) % 3 - 1) * float(_ayar.durak_araligi))
 	TarlaIsNoktalari.bitir(d)
-	d.adim = 1 if d.get("dolu_adimdan", false) and bas == ham and d.yol.size() > 1 else 0
+	d.adim = 1 if dolu_adimdan and bas == ham and d.yol.size() > 1 else 0
 	d.dolu_adimdan = false
 	if d.coban: CobanSurusu.plan(self, k, d.yol)
 	if not d.yol.is_empty():
@@ -433,7 +436,7 @@ func _adim(id: int) -> void:
 		var yas_carpanlari: Dictionary = SAHNE_AYARI.yas_yuruyus_carpanlari
 		hiz *= float(yas_carpanlari.get(String(kisi.yas_grubu), 1.0))
 	hiz *= KarakterHavaTepkisi.hiz(sahne.yonetim) * preload("res://src/koy/aclik_kademesi.gd").yurume(kisi)
-	modeller[id].yuru(d.yol[d.adim], hiz, durum)
+	modeller[id].rota_parcasina_yuru(d.yol[d.adim], hiz, durum)
 	# SAH-19: kaçış başlayınca yakındaki nöbetçi aynı anda kovalamaya (koşuya) geçer.
 	if durum == &"kacis":
 		for gid in SinsiGeceRutini.kovalayanlar(self, id):

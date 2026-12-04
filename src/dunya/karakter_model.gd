@@ -102,6 +102,15 @@ func _process(delta: float) -> void:
 
 ## Hedefe yürür (dünya konumu), yüzünü yürüdüğü yöne çevirir.
 func yuru(hedef: Vector3, hiz: float = YURUME_HIZI, durum: StringName = &"") -> void:
+	await _yuru(hedef, hiz, durum, true)
+
+
+## Köy rotasında ara parçalar animasyonu kesmez. Son varışı rota sahibi durdurur.
+func rota_parcasina_yuru(hedef: Vector3, hiz: float, durum: StringName) -> void:
+	_yuru(hedef, hiz, durum, false)
+
+
+func _yuru(hedef: Vector3, hiz: float, durum: StringName, varista_dur: bool) -> void:
 	hiz = absf(hiz)
 	var band := HareketGecisi.tablo_bandi(hiz)
 	if band == "dur":
@@ -145,7 +154,9 @@ func yuru(hedef: Vector3, hiz: float = YURUME_HIZI, durum: StringName = &"") -> 
 	_yurume = t
 	await t.finished
 	if is_inside_tree() and _yurume == t:
-		dur()
+		_yurume = null
+		if varista_dur:
+			dur()
 
 
 func hareket_bandi() -> String:
