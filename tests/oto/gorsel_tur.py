@@ -71,13 +71,15 @@ def karsilastir(once_dir: Path, sonra_dir: Path) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--etiket", default="ilk", help="Alt klasör etiketi (örn: ilk, sonra)")
+    parser.add_argument("--etiket", default="", help="Alt klasör etiketi (örn: ilk, sonra; boşsa doğrudan tarih klasörü)")
     parser.add_argument("--tarih", default=date.today().isoformat(), help="Tarih klasörü (YYYY-AA-GG)")
     parser.add_argument("--karsilastir", nargs=2, metavar=("ONCE", "SONRA"), help="İki koşu klasörünü karşılaştır")
     args = parser.parse_args()
     if args.karsilastir:
         return karsilastir(Path(args.karsilastir[0]), Path(args.karsilastir[1]))
-    cikti = ROOT / "tests" / "oto" / "ekran" / args.tarih / args.etiket
+    cikti = ROOT / "tests" / "oto" / "ekran" / args.tarih
+    if args.etiket:
+        cikti = cikti / args.etiket
     return tur_calistir(cikti)
 
 

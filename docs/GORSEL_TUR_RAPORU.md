@@ -2,8 +2,13 @@
 
 **Tarih:** 4 Aralık 2026  
 **Tur Betiği:** `tests/oto/gorsel_tur.py` + `tests/oto/gorsel_tur_kontrol.tscn` (`1920x1080` pencereli, `OyunKoprusu.run_command("screenshot", ...)`).  
-**Çıktı Klasörü (commit dışı):** `tests/oto/ekran/2026-12-04/ilk/`  
-**İncelenen Kareler:** `01_koy_sabah.png`, `01b_koy_sabah_akis.png`, `02_koy_aksam.png`, `03_koy_gece.png`, `04_kapi_kuyrugu.png`, `05_kervan.png`, `05b_kervan_3b_sahne.png`, `06_tezgah.png`, `06b_tezgah_3b_sahne.png` ve `koylu_durumu.txt`.
+**Çıktı Klasörü (commit'li):** `tests/oto/ekran/2026-12-04/` (`Kalfa 7a8edb0d` ve `Tripo 27 GLB + 13 çiftçi GLB` sonrası)  
+**İncelenen Kareler:** `01a_koy_acilis_belirme.png`, `01_koy_sabah.png`, `01b_koy_sabah_akis.png`, `02_koy_aksam.png`, `03_koy_gece.png`, `04_kapi_kuyrugu.png`, `04b_kapi_heybe_arama.png`, `05_kervan.png`, `05b_kervan_3b_sahne.png`, `06_tezgah.png`, `06b_tezgah_3b_sahne.png` ve `koylu_durumu.txt`.
+
+> **Kalfa `7a8edb0d` + Tripo 27 GLB Sonrası Özet:**
+> - **Tripo 3B eşya modelleri:** `05_kervan.png` (`demir`, `civi`, `balta`, `tirpan`, `kece`, `yay`), `06_tezgah.png` (`odun`, `tas`, `gida`, `kereste`, `kurk`, `alet`) ve `04b_kapi_heybe_arama.png` (`ekmek`, `bakir`, `hancer`, `yuzuk` = `glb`; yalnız `akce` = `yedek_kutu`) karelerinde kutu yerine gerçek 3B Tripo modelleri görünüyor.
+> - **Kapı kuyruğu:** `04_kapi_kuyrugu.png` karesinde önde `Saruca Hatun`, arkada `Thessra` ve diğer figürler çoklu kuyruk hâlinde görünüyor (`gorunen_karakter_sayisi = 2`, `gor = 1.00`).
+> - **Yürüme ve ayak teması:** Tüm köy karelerinde `>8 cm` ayak hatası `0` (`ayak_y = 0.000..0.076 m`); ancak `bakis_fark > 90°` hâlâ kare başına `3–4` köylüde devam ediyor (**Kalfa'ya**).
 
 ---
 

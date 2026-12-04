@@ -92,13 +92,19 @@ func _calistir() -> void:
 		koy._kart_kapat()
 		await _bekle_kare(3)
 
-	# 1. Köy Sabah
-	print("TUR: 01_koy_sabah aliniyor...")
+	# 1a. Köy açılış belirme (pop-in kontrolü)
 	koy.sahne3b.faz(&"gunduz", 0.0)
 	koy._sahne_arkasi_ayarla("koy_gunduz")
-	await _bekle_saniye(2.2)
+	koy.sahne3b.uzaklik = 13.5
+	koy.sahne3b._kamera_yerlestir()
+	await _bekle_saniye(0.35)
+	await _kare_al("koy_acilis_belirme", "01a_koy_acilis_belirme.png", koy)
+
+	# 1. Köy Sabah (yürüyen köylüler yakın kadraj)
+	print("TUR: 01_koy_sabah aliniyor...")
+	await _bekle_saniye(1.9)
 	await _kare_al("koy_sabah", "01_koy_sabah.png", koy)
-	await _bekle_saniye(1.4)
+	await _bekle_saniye(1.5)
 	await _kare_al("koy_sabah_akis", "01b_koy_sabah_akis.png", koy)
 
 	# 2. Köy Akşam
@@ -112,7 +118,7 @@ func _calistir() -> void:
 	await _bekle_saniye(2.2)
 	await _kare_al("koy_gece", "03_koy_gece.png", koy)
 
-	# 5. Kervan (2D Ticaret Sekansı + 3B Konak Yeri)
+	# 5. Kervan (2D Ticaret Sekansı + 3B Konak Yeri yakın plan tezgah)
 	koy.sahne3b.faz(&"gunduz", 0.0)
 	koy._sahne_arkasi_ayarla("koy_gunduz")
 	await _bekle_kare(4)
@@ -122,26 +128,31 @@ func _calistir() -> void:
 	if koy._ust_kart != null:
 		koy._kart_kapat()
 	await _bekle_kare(3)
-	koy.sahne3b.odaklan(Vector3(4.6, 0.0, 28.5), 0.0)
-	koy.sahne3b.uzaklik = 14.0
+	var kervan_node := koy.sahne3b.find_child("kervan_tezgahi", true, false) as Node3D
+	var kervan_odak := kervan_node.global_position + Vector3(0.0, 0.72, 0.0) if kervan_node != null else Vector3(3.2, 0.7, 29.2)
+	koy.sahne3b.odaklan(kervan_odak, 0.0)
+	koy.sahne3b.uzaklik = 3.8
 	koy.sahne3b._kamera_yerlestir()
 	await _bekle_kare(5)
 	await _kare_al("kervan_3b", "05b_kervan_3b_sahne.png", koy)
 
-	# 6. Tezgah (2D Pazar + 3B Meydan Tezgahı)
+	# 6. Tezgah (2D Pazar + 3B Tezgah üstü eşyalar yakın plan)
 	koy._pazar_ac()
 	await _bekle_kare(6)
 	await _kare_al("tezgah_ekrani", "06_tezgah.png", koy)
 	if koy._ust_kart != null:
 		koy._kart_kapat()
 	await _bekle_kare(3)
-	koy.sahne3b.odaklan(OlayYapilari._pazar_yeri(koy.sahne3b), 0.0)
-	koy.sahne3b.uzaklik = 10.0
+	var tezgah_mallar := koy.sahne3b.find_child("tezgah_mallari", true, false) as Node3D
+	var tezgah_odak := tezgah_mallar.global_position + Vector3(0.0, 0.8, 0.0) if tezgah_mallar != null else OlayYapilari._pazar_yeri(koy.sahne3b)
+	koy.sahne3b.odaklan(tezgah_odak, 0.0)
+	koy.sahne3b.uzaklik = 3.6
 	koy.sahne3b._kamera_yerlestir()
 	await _bekle_kare(5)
 	await _kare_al("tezgah_3b", "06b_tezgah_3b_sahne.png", koy)
 
-	# 4. Kapı Kuyruğu ve Heybe Arama
+	# 4. Kapı Kuyruğu ve Heybe Arama (çoklu ziyaretçi kuyruğu için gün=1)
+	y.gun = 1
 	_ana._kapiya_git()
 	for _i in 300:
 		if _ana._ekran is KapiEkrani:
@@ -155,14 +166,17 @@ func _calistir() -> void:
 		await _kare_al("kapi_kuyrugu", "04_kapi_kuyrugu.png", kapi)
 		if kapi._gelen != null:
 			var ornek_h := Heybe.new()
+			ornek_h.ekle("akce", "akce", 1, 6, false)
 			ornek_h.ekle("ekmek", "gida", 2, 2, false)
 			ornek_h.ekle("bakir", "mal", 5, 1, false)
 			ornek_h.ekle("hancer", "mal", 12, 1, true)
+			ornek_h.ekle("yuzuk", "mal", 18, 1, true)
+			ornek_h.astar_yokla()
 			var panel := HeybePaneli.new()
 			panel.heybe = ornek_h
 			panel.ayarlar = kapi.ayarlar
 			panel.gelen_adi = kapi._ad.text
-			panel.beyan_metni = "2 ekmek, 1 bakır"
+			panel.beyan_metni = "6 akçe, 2 ekmek, 1 bakır"
 			panel.position = kapi._dunya.position
 			kapi.add_child(panel)
 			HeybeKadraji.ac(kapi, panel)
@@ -288,12 +302,18 @@ func _telemetri_topla(ad: String, dosya_adi: String, ekran: Control) -> Dictiona
 
 	var tasmalar: Array[Dictionary] = []
 	_tasma_tara(ekran, tasmalar)
+	var tripo_esya: Array[String] = []
+	for tn in get_tree().root.find_children("tripo_*", "Node3D", true, false):
+		var nd := tn as Node3D
+		if nd.has_meta(&"esya_kimlik") and nd.is_visible_in_tree():
+			tripo_esya.append("%s:%s" % [String(nd.get_meta(&"esya_kimlik")), String(nd.get_meta(&"tripo_kaynak", "?"))])
 	return {
 		"kare": ad,
 		"dosya": dosya_adi,
 		"simulasyon_nufus": simulasyon_nufus,
 		"gorunen_karakter_sayisi": koyluler.size(),
 		"koyluler": koyluler,
+		"tripo_esya_durumu": tripo_esya,
 		"arayuz_tasmalari": tasmalar,
 	}
 
@@ -373,6 +393,9 @@ func _metne_yaz(kayit: Dictionary) -> void:
 			k["yaw_deg"], k["ileri_xz"][0], k["ileri_xz"][1], k["bakis_fark_deg"],
 			str(k["konum"]), str(k["ayak_y"]), k["gorunurluk"],
 		])
+	var esya_listesi: Array = kayit.get("tripo_esya_durumu", [])
+	if not esya_listesi.is_empty():
+		_satirlar.append("  TRİPO EŞYALAR (%d): %s" % [esya_listesi.size(), ", ".join(esya_listesi)])
 	var tasmalar: Array = kayit["arayuz_tasmalari"]
 	if not tasmalar.is_empty():
 		_satirlar.append("  ARAYÜZ TAŞMALARI (%d):" % tasmalar.size())

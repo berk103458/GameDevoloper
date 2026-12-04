@@ -1,0 +1,3471 @@
+{
+  "kareler": [
+    {
+      "arayuz_tasmalari": [
+        {
+          "rect": [
+            30.0,
+            10.0,
+            3367.0,
+            143.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180"
+        },
+        {
+          "rect": [
+            1834.0,
+            10.0,
+            1963.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260"
+        },
+        {
+          "rect": [
+            1846.0,
+            44.0,
+            1951.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261"
+        },
+        {
+          "rect": [
+            1971.0,
+            10.0,
+            2071.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2059.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir"
+        },
+        {
+          "rect": [
+            2021.0,
+            44.0,
+            2034.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270"
+        },
+        {
+          "rect": [
+            2042.0,
+            48.0,
+            2059.0,
+            74.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271"
+        },
+        {
+          "rect": [
+            2079.0,
+            10.0,
+            2179.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2167.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi"
+        },
+        {
+          "rect": [
+            2129.0,
+            44.0,
+            2142.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277"
+        }
+      ],
+      "dosya": "01a_koy_acilis_belirme.png",
+      "gorunen_karakter_sayisi": 5,
+      "kare": "koy_acilis_belirme",
+      "koyluler": [
+        {
+          "ad": "Demirci Ali",
+          "ayak_y": 0.074,
+          "bakis_fark_deg": 141.7,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "200",
+          "ileri_xz": [
+            0.0,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -3.0,
+            0.0,
+            -1.18
+          ],
+          "model": "karaca_usta",
+          "surekli": "",
+          "yaw_deg": -180.0
+        },
+        {
+          "ad": "Tarlacı Veli",
+          "ayak_y": 0.021,
+          "bakis_fark_deg": 144.4,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "201",
+          "ileri_xz": [
+            0.0,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.0,
+            0.0,
+            -0.52
+          ],
+          "model": "hasan_celebi",
+          "surekli": "",
+          "yaw_deg": -180.0
+        },
+        {
+          "ad": "Nöbetçi Kaya",
+          "ayak_y": 0.037,
+          "bakis_fark_deg": 180.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "202",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            2.76
+          ],
+          "model": "aydogdu",
+          "surekli": "",
+          "yaw_deg": 0.0
+        },
+        {
+          "ad": "Fırıncı Ayşe",
+          "ayak_y": 0.073,
+          "bakis_fark_deg": 108.1,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "203",
+          "ileri_xz": [
+            0.0,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            3.0,
+            0.0,
+            -0.5
+          ],
+          "model": "sorhan",
+          "surekli": "",
+          "yaw_deg": -180.0
+        },
+        {
+          "ad": "Gezgin Hasan",
+          "ayak_y": 0.055,
+          "bakis_fark_deg": 53.6,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "204",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -3.0,
+            0.0,
+            2.64
+          ],
+          "model": "celep",
+          "surekli": "",
+          "yaw_deg": -360.0
+        }
+      ],
+      "simulasyon_nufus": 5,
+      "tripo_esya_durumu": [
+        "demir:glb",
+        "civi:glb",
+        "balta:glb",
+        "tirpan:glb",
+        "kece:glb",
+        "odun:glb",
+        "tas:glb",
+        "gida:glb",
+        "kereste:glb",
+        "kurk:glb"
+      ]
+    },
+    {
+      "arayuz_tasmalari": [
+        {
+          "rect": [
+            30.0,
+            10.0,
+            3367.0,
+            143.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180"
+        },
+        {
+          "rect": [
+            1834.0,
+            10.0,
+            1963.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260"
+        },
+        {
+          "rect": [
+            1846.0,
+            44.0,
+            1951.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261"
+        },
+        {
+          "rect": [
+            1971.0,
+            10.0,
+            2071.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2059.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir"
+        },
+        {
+          "rect": [
+            2021.0,
+            44.0,
+            2034.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270"
+        },
+        {
+          "rect": [
+            2042.0,
+            48.0,
+            2059.0,
+            74.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271"
+        },
+        {
+          "rect": [
+            2079.0,
+            10.0,
+            2179.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2167.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi"
+        },
+        {
+          "rect": [
+            2129.0,
+            44.0,
+            2142.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277"
+        }
+      ],
+      "dosya": "01_koy_sabah.png",
+      "gorunen_karakter_sayisi": 5,
+      "kare": "koy_sabah",
+      "koyluler": [
+        {
+          "ad": "Demirci Ali",
+          "ayak_y": 0.074,
+          "bakis_fark_deg": 55.6,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "200",
+          "ileri_xz": [
+            -1.0,
+            0.04
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.76,
+            0.0,
+            -2.9
+          ],
+          "model": "karaca_usta",
+          "surekli": "",
+          "yaw_deg": -268.0
+        },
+        {
+          "ad": "Tarlacı Veli",
+          "ayak_y": 0.0,
+          "bakis_fark_deg": 84.1,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "201",
+          "ileri_xz": [
+            0.53,
+            0.85
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.16,
+            0.0,
+            -3.0
+          ],
+          "model": "hasan_celebi",
+          "surekli": "",
+          "yaw_deg": -147.9
+        },
+        {
+          "ad": "Nöbetçi Kaya",
+          "ayak_y": 0.037,
+          "bakis_fark_deg": 180.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "202",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            6.18
+          ],
+          "model": "aydogdu",
+          "surekli": "",
+          "yaw_deg": 0.0
+        },
+        {
+          "ad": "Fırıncı Ayşe",
+          "ayak_y": 0.044,
+          "bakis_fark_deg": 106.2,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "203",
+          "ileri_xz": [
+            0.08,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            -1.52
+          ],
+          "model": "sorhan",
+          "surekli": "",
+          "yaw_deg": -175.7
+        },
+        {
+          "ad": "Gezgin Hasan",
+          "ayak_y": 0.059,
+          "bakis_fark_deg": 151.4,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "204",
+          "ileri_xz": [
+            -1.0,
+            0.04
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -2.4,
+            0.0,
+            1.0
+          ],
+          "model": "celep",
+          "surekli": "",
+          "yaw_deg": -627.8
+        }
+      ],
+      "simulasyon_nufus": 5,
+      "tripo_esya_durumu": [
+        "demir:glb",
+        "civi:glb",
+        "balta:glb",
+        "tirpan:glb",
+        "kece:glb",
+        "odun:glb",
+        "tas:glb",
+        "gida:glb",
+        "kereste:glb",
+        "kurk:glb"
+      ]
+    },
+    {
+      "arayuz_tasmalari": [
+        {
+          "rect": [
+            30.0,
+            10.0,
+            3367.0,
+            143.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180"
+        },
+        {
+          "rect": [
+            1834.0,
+            10.0,
+            1963.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260"
+        },
+        {
+          "rect": [
+            1846.0,
+            44.0,
+            1951.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261"
+        },
+        {
+          "rect": [
+            1971.0,
+            10.0,
+            2071.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2059.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir"
+        },
+        {
+          "rect": [
+            2021.0,
+            44.0,
+            2034.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270"
+        },
+        {
+          "rect": [
+            2042.0,
+            48.0,
+            2059.0,
+            74.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271"
+        },
+        {
+          "rect": [
+            2079.0,
+            10.0,
+            2179.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2167.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi"
+        },
+        {
+          "rect": [
+            2129.0,
+            44.0,
+            2142.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277"
+        }
+      ],
+      "dosya": "01b_koy_sabah_akis.png",
+      "gorunen_karakter_sayisi": 5,
+      "kare": "koy_sabah_akis",
+      "koyluler": [
+        {
+          "ad": "Demirci Ali",
+          "ayak_y": 0.074,
+          "bakis_fark_deg": 44.9,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "200",
+          "ileri_xz": [
+            -0.12,
+            0.99
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.7,
+            0.0,
+            -2.6
+          ],
+          "model": "karaca_usta",
+          "surekli": "",
+          "yaw_deg": -186.7
+        },
+        {
+          "ad": "Tarlacı Veli",
+          "ayak_y": 0.037,
+          "bakis_fark_deg": 154.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "201",
+          "ileri_xz": [
+            0.34,
+            -0.94
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.3,
+            0.0,
+            -3.06
+          ],
+          "model": "hasan_celebi",
+          "surekli": "",
+          "yaw_deg": -20.2
+        },
+        {
+          "ad": "Nöbetçi Kaya",
+          "ayak_y": 0.037,
+          "bakis_fark_deg": 180.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "202",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            8.9
+          ],
+          "model": "aydogdu",
+          "surekli": "",
+          "yaw_deg": 0.0
+        },
+        {
+          "ad": "Fırıncı Ayşe",
+          "ayak_y": 0.073,
+          "bakis_fark_deg": 160.1,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "203",
+          "ileri_xz": [
+            1.0,
+            0.01
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            0.1,
+            0.0,
+            -3.0
+          ],
+          "model": "sorhan",
+          "surekli": "",
+          "yaw_deg": -90.7
+        },
+        {
+          "ad": "Gezgin Hasan",
+          "ayak_y": 0.067,
+          "bakis_fark_deg": 120.8,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "204",
+          "ileri_xz": [
+            -0.01,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.0,
+            0.0,
+            0.1
+          ],
+          "model": "celep",
+          "surekli": "",
+          "yaw_deg": -540.5
+        }
+      ],
+      "simulasyon_nufus": 5,
+      "tripo_esya_durumu": [
+        "demir:glb",
+        "civi:glb",
+        "balta:glb",
+        "tirpan:glb",
+        "kece:glb",
+        "odun:glb",
+        "tas:glb",
+        "gida:glb",
+        "kereste:glb",
+        "kurk:glb"
+      ]
+    },
+    {
+      "arayuz_tasmalari": [
+        {
+          "rect": [
+            30.0,
+            10.0,
+            3367.0,
+            143.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180"
+        },
+        {
+          "rect": [
+            1834.0,
+            10.0,
+            1963.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260"
+        },
+        {
+          "rect": [
+            1846.0,
+            44.0,
+            1951.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261"
+        },
+        {
+          "rect": [
+            1971.0,
+            10.0,
+            2071.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2059.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir"
+        },
+        {
+          "rect": [
+            2021.0,
+            44.0,
+            2034.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270"
+        },
+        {
+          "rect": [
+            2042.0,
+            48.0,
+            2059.0,
+            74.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271"
+        },
+        {
+          "rect": [
+            2079.0,
+            10.0,
+            2179.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2167.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi"
+        },
+        {
+          "rect": [
+            2129.0,
+            44.0,
+            2142.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277"
+        }
+      ],
+      "dosya": "02_koy_aksam.png",
+      "gorunen_karakter_sayisi": 5,
+      "kare": "koy_aksam",
+      "koyluler": [
+        {
+          "ad": "Demirci Ali",
+          "ayak_y": 0.068,
+          "bakis_fark_deg": 166.2,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "200",
+          "ileri_xz": [
+            -0.63,
+            -0.78
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.44,
+            0.0,
+            -3.08
+          ],
+          "model": "karaca_usta",
+          "surekli": "",
+          "yaw_deg": 39.0
+        },
+        {
+          "ad": "Tarlacı Veli",
+          "ayak_y": 0.076,
+          "bakis_fark_deg": 108.5,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "201",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.0,
+            0.0,
+            -0.34
+          ],
+          "model": "hasan_celebi",
+          "surekli": "",
+          "yaw_deg": 0.0
+        },
+        {
+          "ad": "Nöbetçi Kaya",
+          "ayak_y": 0.043,
+          "bakis_fark_deg": 180.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "202",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            12.72
+          ],
+          "model": "aydogdu",
+          "surekli": "",
+          "yaw_deg": 0.0
+        },
+        {
+          "ad": "Fırıncı Ayşe",
+          "ayak_y": 0.073,
+          "bakis_fark_deg": 41.4,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "203",
+          "ileri_xz": [
+            0.84,
+            0.54
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -0.84,
+            0.0,
+            -3.0
+          ],
+          "model": "sorhan",
+          "surekli": "",
+          "yaw_deg": 237.2
+        },
+        {
+          "ad": "Gezgin Hasan",
+          "ayak_y": 0.051,
+          "bakis_fark_deg": 101.3,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "204",
+          "ileri_xz": [
+            -0.49,
+            -0.87
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            0.98,
+            0.0,
+            -0.84
+          ],
+          "model": "celep",
+          "surekli": "",
+          "yaw_deg": -690.7
+        }
+      ],
+      "simulasyon_nufus": 5,
+      "tripo_esya_durumu": [
+        "demir:glb",
+        "civi:glb",
+        "balta:glb",
+        "tirpan:glb",
+        "kece:glb",
+        "odun:glb",
+        "tas:glb",
+        "gida:glb",
+        "kereste:glb",
+        "kurk:glb"
+      ]
+    },
+    {
+      "arayuz_tasmalari": [
+        {
+          "rect": [
+            30.0,
+            10.0,
+            3367.0,
+            143.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180"
+        },
+        {
+          "rect": [
+            1834.0,
+            10.0,
+            1963.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260"
+        },
+        {
+          "rect": [
+            1846.0,
+            44.0,
+            1951.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261"
+        },
+        {
+          "rect": [
+            1971.0,
+            10.0,
+            2071.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2059.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir"
+        },
+        {
+          "rect": [
+            2021.0,
+            44.0,
+            2034.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270"
+        },
+        {
+          "rect": [
+            2042.0,
+            48.0,
+            2059.0,
+            74.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271"
+        },
+        {
+          "rect": [
+            2079.0,
+            10.0,
+            2179.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2167.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi"
+        },
+        {
+          "rect": [
+            2129.0,
+            44.0,
+            2142.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277"
+        }
+      ],
+      "dosya": "03_koy_gece.png",
+      "gorunen_karakter_sayisi": 5,
+      "kare": "koy_gece",
+      "koyluler": [
+        {
+          "ad": "Demirci Ali",
+          "ayak_y": 0.065,
+          "bakis_fark_deg": 98.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "200",
+          "ileri_xz": [
+            -0.95,
+            0.32
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.26,
+            0.0,
+            -2.54
+          ],
+          "model": "karaca_usta",
+          "surekli": "",
+          "yaw_deg": 468.6
+        },
+        {
+          "ad": "Tarlacı Veli",
+          "ayak_y": 0.076,
+          "bakis_fark_deg": 58.3,
+          "band": "dur",
+          "gorunurluk": 1.0,
+          "id": "201",
+          "ileri_xz": [
+            -0.08,
+            -1.0
+          ],
+          "klip": "bekle",
+          "konum": [
+            -1.34,
+            0.0,
+            0.98
+          ],
+          "model": "hasan_celebi",
+          "surekli": "",
+          "yaw_deg": -355.6
+        },
+        {
+          "ad": "Nöbetçi Kaya",
+          "ayak_y": 0.043,
+          "bakis_fark_deg": 180.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "202",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            16.68
+          ],
+          "model": "aydogdu",
+          "surekli": "",
+          "yaw_deg": 0.0
+        },
+        {
+          "ad": "Fırıncı Ayşe",
+          "ayak_y": 0.073,
+          "bakis_fark_deg": 117.9,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "203",
+          "ileri_xz": [
+            0.7,
+            -0.72
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.0,
+            0.0,
+            -3.06
+          ],
+          "model": "sorhan",
+          "surekli": "",
+          "yaw_deg": 675.9
+        },
+        {
+          "ad": "Gezgin Hasan",
+          "ayak_y": 0.051,
+          "bakis_fark_deg": 30.7,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "204",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            1.68
+          ],
+          "model": "celep",
+          "surekli": "",
+          "yaw_deg": -720.0
+        }
+      ],
+      "simulasyon_nufus": 5,
+      "tripo_esya_durumu": [
+        "demir:glb",
+        "civi:glb",
+        "balta:glb",
+        "tirpan:glb",
+        "kece:glb",
+        "odun:glb",
+        "tas:glb",
+        "gida:glb",
+        "kereste:glb",
+        "kurk:glb"
+      ]
+    },
+    {
+      "arayuz_tasmalari": [
+        {
+          "rect": [
+            30.0,
+            10.0,
+            3367.0,
+            143.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180"
+        },
+        {
+          "rect": [
+            1834.0,
+            10.0,
+            1963.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260"
+        },
+        {
+          "rect": [
+            1846.0,
+            44.0,
+            1951.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261"
+        },
+        {
+          "rect": [
+            1971.0,
+            10.0,
+            2071.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2059.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir"
+        },
+        {
+          "rect": [
+            2021.0,
+            44.0,
+            2034.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270"
+        },
+        {
+          "rect": [
+            2042.0,
+            48.0,
+            2059.0,
+            74.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271"
+        },
+        {
+          "rect": [
+            2079.0,
+            10.0,
+            2179.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2167.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi"
+        },
+        {
+          "rect": [
+            2129.0,
+            44.0,
+            2142.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277"
+        }
+      ],
+      "dosya": "05_kervan.png",
+      "gorunen_karakter_sayisi": 5,
+      "kare": "kervan_ekrani",
+      "koyluler": [
+        {
+          "ad": "Demirci Ali",
+          "ayak_y": 0.074,
+          "bakis_fark_deg": 45.7,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "200",
+          "ileri_xz": [
+            -0.6,
+            0.8
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -0.64,
+            0.0,
+            -2.4
+          ],
+          "model": "karaca_usta",
+          "surekli": "",
+          "yaw_deg": 503.2
+        },
+        {
+          "ad": "Tarlacı Veli",
+          "ayak_y": 0.042,
+          "bakis_fark_deg": 110.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "201",
+          "ileri_xz": [
+            -0.76,
+            0.65
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.04,
+            0.0,
+            0.9
+          ],
+          "model": "hasan_celebi",
+          "surekli": "",
+          "yaw_deg": -229.3
+        },
+        {
+          "ad": "Nöbetçi Kaya",
+          "ayak_y": 0.038,
+          "bakis_fark_deg": 180.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "202",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            17.44
+          ],
+          "model": "aydogdu",
+          "surekli": "",
+          "yaw_deg": 0.0
+        },
+        {
+          "ad": "Fırıncı Ayşe",
+          "ayak_y": 0.032,
+          "bakis_fark_deg": 58.7,
+          "band": "dur",
+          "gorunurluk": 1.0,
+          "id": "203",
+          "ileri_xz": [
+            -0.86,
+            -0.51
+          ],
+          "klip": "karakter_hareketleri/m_bekle",
+          "konum": [
+            -0.66,
+            0.0,
+            -3.02
+          ],
+          "model": "sorhan",
+          "surekli": "",
+          "yaw_deg": 779.5
+        },
+        {
+          "ad": "Gezgin Hasan",
+          "ayak_y": 0.059,
+          "bakis_fark_deg": 138.3,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "204",
+          "ileri_xz": [
+            0.0,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            1.62
+          ],
+          "model": "celep",
+          "surekli": "",
+          "yaw_deg": -540.0
+        }
+      ],
+      "simulasyon_nufus": 5,
+      "tripo_esya_durumu": [
+        "demir:glb",
+        "civi:glb",
+        "balta:glb",
+        "tirpan:glb",
+        "kece:glb",
+        "odun:glb",
+        "tas:glb",
+        "gida:glb",
+        "kereste:glb",
+        "kurk:glb",
+        "demir:glb",
+        "civi:glb",
+        "balta:glb",
+        "tirpan:glb",
+        "kece:glb",
+        "yay:glb"
+      ]
+    },
+    {
+      "arayuz_tasmalari": [
+        {
+          "rect": [
+            30.0,
+            10.0,
+            3367.0,
+            143.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180"
+        },
+        {
+          "rect": [
+            1834.0,
+            10.0,
+            1963.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260"
+        },
+        {
+          "rect": [
+            1846.0,
+            44.0,
+            1951.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261"
+        },
+        {
+          "rect": [
+            1971.0,
+            10.0,
+            2071.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2059.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir"
+        },
+        {
+          "rect": [
+            2021.0,
+            44.0,
+            2034.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270"
+        },
+        {
+          "rect": [
+            2042.0,
+            48.0,
+            2059.0,
+            74.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271"
+        },
+        {
+          "rect": [
+            2079.0,
+            10.0,
+            2179.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2167.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi"
+        },
+        {
+          "rect": [
+            2129.0,
+            44.0,
+            2142.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277"
+        }
+      ],
+      "dosya": "05b_kervan_3b_sahne.png",
+      "gorunen_karakter_sayisi": 5,
+      "kare": "kervan_3b",
+      "koyluler": [
+        {
+          "ad": "Demirci Ali",
+          "ayak_y": 0.068,
+          "bakis_fark_deg": 54.5,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "200",
+          "ileri_xz": [
+            -0.41,
+            0.91
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -0.88,
+            0.0,
+            -2.46
+          ],
+          "model": "karaca_usta",
+          "surekli": "",
+          "yaw_deg": 515.8
+        },
+        {
+          "ad": "Tarlacı Veli",
+          "ayak_y": 0.041,
+          "bakis_fark_deg": 152.3,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "201",
+          "ileri_xz": [
+            -0.07,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.0,
+            0.0,
+            0.54
+          ],
+          "model": "hasan_celebi",
+          "surekli": "",
+          "yaw_deg": -184.1
+        },
+        {
+          "ad": "Nöbetçi Kaya",
+          "ayak_y": 0.042,
+          "bakis_fark_deg": 180.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "202",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            17.92
+          ],
+          "model": "aydogdu",
+          "surekli": "",
+          "yaw_deg": 0.0
+        },
+        {
+          "ad": "Fırıncı Ayşe",
+          "ayak_y": 0.033,
+          "bakis_fark_deg": 180.0,
+          "band": "dur",
+          "gorunurluk": 1.0,
+          "id": "203",
+          "ileri_xz": [
+            0.88,
+            -0.47
+          ],
+          "klip": "karakter_hareketleri/m_bekle",
+          "konum": [
+            -0.66,
+            0.0,
+            -3.02
+          ],
+          "model": "sorhan",
+          "surekli": "",
+          "yaw_deg": 658.2
+        },
+        {
+          "ad": "Gezgin Hasan",
+          "ayak_y": 0.057,
+          "bakis_fark_deg": 136.2,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "204",
+          "ileri_xz": [
+            0.0,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            1.22
+          ],
+          "model": "celep",
+          "surekli": "",
+          "yaw_deg": -540.0
+        }
+      ],
+      "simulasyon_nufus": 5,
+      "tripo_esya_durumu": [
+        "demir:glb",
+        "civi:glb",
+        "balta:glb",
+        "tirpan:glb",
+        "kece:glb",
+        "odun:glb",
+        "tas:glb",
+        "gida:glb",
+        "kereste:glb",
+        "kurk:glb"
+      ]
+    },
+    {
+      "arayuz_tasmalari": [
+        {
+          "rect": [
+            30.0,
+            10.0,
+            3367.0,
+            143.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180"
+        },
+        {
+          "rect": [
+            1834.0,
+            10.0,
+            1963.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260"
+        },
+        {
+          "rect": [
+            1846.0,
+            44.0,
+            1951.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261"
+        },
+        {
+          "rect": [
+            1971.0,
+            10.0,
+            2071.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2059.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir"
+        },
+        {
+          "rect": [
+            2021.0,
+            44.0,
+            2034.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270"
+        },
+        {
+          "rect": [
+            2042.0,
+            48.0,
+            2059.0,
+            74.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271"
+        },
+        {
+          "rect": [
+            2079.0,
+            10.0,
+            2179.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2167.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi"
+        },
+        {
+          "rect": [
+            2129.0,
+            44.0,
+            2142.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277"
+        }
+      ],
+      "dosya": "06_tezgah.png",
+      "gorunen_karakter_sayisi": 5,
+      "kare": "tezgah_ekrani",
+      "koyluler": [
+        {
+          "ad": "Demirci Ali",
+          "ayak_y": 0.074,
+          "bakis_fark_deg": 67.3,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "200",
+          "ileri_xz": [
+            -0.25,
+            0.97
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -0.5,
+            0.0,
+            -2.44
+          ],
+          "model": "karaca_usta",
+          "surekli": "",
+          "yaw_deg": 525.4
+        },
+        {
+          "ad": "Tarlacı Veli",
+          "ayak_y": 0.076,
+          "bakis_fark_deg": 153.2,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "201",
+          "ileri_xz": [
+            -0.01,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.0,
+            0.0,
+            0.22
+          ],
+          "model": "hasan_celebi",
+          "surekli": "",
+          "yaw_deg": -180.5
+        },
+        {
+          "ad": "Nöbetçi Kaya",
+          "ayak_y": 0.037,
+          "bakis_fark_deg": 180.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "202",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            18.18
+          ],
+          "model": "aydogdu",
+          "surekli": "",
+          "yaw_deg": 0.0
+        },
+        {
+          "ad": "Fırıncı Ayşe",
+          "ayak_y": 0.033,
+          "bakis_fark_deg": 180.0,
+          "band": "dur",
+          "gorunurluk": 1.0,
+          "id": "203",
+          "ileri_xz": [
+            0.88,
+            -0.47
+          ],
+          "klip": "karakter_hareketleri/m_bekle",
+          "konum": [
+            -0.66,
+            0.0,
+            -3.02
+          ],
+          "model": "sorhan",
+          "surekli": "",
+          "yaw_deg": 658.2
+        },
+        {
+          "ad": "Gezgin Hasan",
+          "ayak_y": 0.055,
+          "bakis_fark_deg": 134.3,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "204",
+          "ileri_xz": [
+            0.0,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            0.88
+          ],
+          "model": "celep",
+          "surekli": "",
+          "yaw_deg": -540.0
+        }
+      ],
+      "simulasyon_nufus": 5,
+      "tripo_esya_durumu": [
+        "demir:glb",
+        "civi:glb",
+        "balta:glb",
+        "tirpan:glb",
+        "kece:glb",
+        "odun:glb",
+        "tas:glb",
+        "gida:glb",
+        "kereste:glb",
+        "kurk:glb",
+        "odun:glb",
+        "tas:glb",
+        "gida:glb",
+        "kereste:glb",
+        "kurk:glb",
+        "alet:glb"
+      ]
+    },
+    {
+      "arayuz_tasmalari": [
+        {
+          "rect": [
+            30.0,
+            10.0,
+            3367.0,
+            143.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180"
+        },
+        {
+          "rect": [
+            1834.0,
+            10.0,
+            1963.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259"
+        },
+        {
+          "rect": [
+            1846.0,
+            18.0,
+            1951.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260"
+        },
+        {
+          "rect": [
+            1846.0,
+            44.0,
+            1951.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261"
+        },
+        {
+          "rect": [
+            1971.0,
+            10.0,
+            2071.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266"
+        },
+        {
+          "rect": [
+            1983.0,
+            18.0,
+            2059.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2059.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269"
+        },
+        {
+          "rect": [
+            1983.0,
+            44.0,
+            2013.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir"
+        },
+        {
+          "rect": [
+            2021.0,
+            44.0,
+            2034.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270"
+        },
+        {
+          "rect": [
+            2042.0,
+            48.0,
+            2059.0,
+            74.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271"
+        },
+        {
+          "rect": [
+            2079.0,
+            10.0,
+            2179.0,
+            143.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            135.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273"
+        },
+        {
+          "rect": [
+            2091.0,
+            18.0,
+            2167.0,
+            44.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2167.0,
+            79.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276"
+        },
+        {
+          "rect": [
+            2091.0,
+            44.0,
+            2121.0,
+            79.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi"
+        },
+        {
+          "rect": [
+            2129.0,
+            44.0,
+            2142.0,
+            79.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277"
+        }
+      ],
+      "dosya": "06b_tezgah_3b_sahne.png",
+      "gorunen_karakter_sayisi": 5,
+      "kare": "tezgah_3b",
+      "koyluler": [
+        {
+          "ad": "Demirci Ali",
+          "ayak_y": 0.068,
+          "bakis_fark_deg": 73.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "200",
+          "ileri_xz": [
+            -0.09,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -0.2,
+            0.0,
+            -2.62
+          ],
+          "model": "karaca_usta",
+          "surekli": "",
+          "yaw_deg": 535.0
+        },
+        {
+          "ad": "Tarlacı Veli",
+          "ayak_y": 0.042,
+          "bakis_fark_deg": 149.6,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "201",
+          "ileri_xz": [
+            0.0,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            -1.0,
+            0.0,
+            -0.14
+          ],
+          "model": "hasan_celebi",
+          "surekli": "",
+          "yaw_deg": -180.1
+        },
+        {
+          "ad": "Nöbetçi Kaya",
+          "ayak_y": 0.042,
+          "bakis_fark_deg": 180.0,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "202",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            18.66
+          ],
+          "model": "aydogdu",
+          "surekli": "",
+          "yaw_deg": 0.0
+        },
+        {
+          "ad": "Fırıncı Ayşe",
+          "ayak_y": 0.032,
+          "bakis_fark_deg": 180.0,
+          "band": "dur",
+          "gorunurluk": 1.0,
+          "id": "203",
+          "ileri_xz": [
+            0.88,
+            -0.47
+          ],
+          "klip": "karakter_hareketleri/m_bekle",
+          "konum": [
+            -0.66,
+            0.0,
+            -3.02
+          ],
+          "model": "sorhan",
+          "surekli": "",
+          "yaw_deg": 658.2
+        },
+        {
+          "ad": "Gezgin Hasan",
+          "ayak_y": 0.053,
+          "bakis_fark_deg": 131.9,
+          "band": "yuru",
+          "gorunurluk": 1.0,
+          "id": "204",
+          "ileri_xz": [
+            0.0,
+            1.0
+          ],
+          "klip": "Armature|walking_man|baselayer",
+          "konum": [
+            1.0,
+            0.0,
+            0.48
+          ],
+          "model": "celep",
+          "surekli": "",
+          "yaw_deg": -540.0
+        }
+      ],
+      "simulasyon_nufus": 5,
+      "tripo_esya_durumu": [
+        "demir:glb",
+        "civi:glb",
+        "balta:glb",
+        "tirpan:glb",
+        "kece:glb",
+        "odun:glb",
+        "tas:glb",
+        "gida:glb",
+        "kereste:glb",
+        "kurk:glb"
+      ]
+    },
+    {
+      "arayuz_tasmalari": [
+        {
+          "rect": [
+            30.0,
+            16.0,
+            2803.0,
+            93.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038"
+        },
+        {
+          "rect": [
+            1839.0,
+            16.0,
+            1939.0,
+            93.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151"
+        },
+        {
+          "rect": [
+            1851.0,
+            24.0,
+            1927.0,
+            85.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152"
+        },
+        {
+          "rect": [
+            1851.0,
+            24.0,
+            1927.0,
+            50.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152/@Label@1153"
+        },
+        {
+          "rect": [
+            1851.0,
+            50.0,
+            1927.0,
+            85.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152/@HBoxContainer@1154"
+        },
+        {
+          "rect": [
+            1910.0,
+            54.0,
+            1927.0,
+            80.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152/@HBoxContainer@1154/@Label@1157"
+        },
+        {
+          "rect": [
+            1947.0,
+            16.0,
+            2047.0,
+            93.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158"
+        },
+        {
+          "rect": [
+            1959.0,
+            24.0,
+            2035.0,
+            85.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159"
+        },
+        {
+          "rect": [
+            1959.0,
+            24.0,
+            2035.0,
+            50.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@Label@1160"
+        },
+        {
+          "rect": [
+            1959.0,
+            50.0,
+            2035.0,
+            85.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161"
+        },
+        {
+          "rect": [
+            1959.0,
+            50.0,
+            1989.0,
+            85.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@TextureRect@1162"
+        },
+        {
+          "rect": [
+            1959.0,
+            50.0,
+            1989.0,
+            85.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@TextureRect@1162/sargi"
+        },
+        {
+          "rect": [
+            1997.0,
+            50.0,
+            2010.0,
+            85.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@Label@1163"
+        },
+        {
+          "rect": [
+            2018.0,
+            54.0,
+            2035.0,
+            80.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@Label@1164"
+        },
+        {
+          "rect": [
+            2055.0,
+            16.0,
+            2155.0,
+            93.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165"
+        },
+        {
+          "rect": [
+            2067.0,
+            24.0,
+            2143.0,
+            85.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166"
+        },
+        {
+          "rect": [
+            2067.0,
+            24.0,
+            2143.0,
+            50.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@Label@1167"
+        },
+        {
+          "rect": [
+            2067.0,
+            50.0,
+            2143.0,
+            85.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@HBoxContainer@1168"
+        },
+        {
+          "rect": [
+            2067.0,
+            50.0,
+            2097.0,
+            85.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@HBoxContainer@1168/@TextureRect@1169"
+        },
+        {
+          "rect": [
+            2067.0,
+            50.0,
+            2097.0,
+            85.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@HBoxContainer@1168/@TextureRect@1169/kece"
+        }
+      ],
+      "dosya": "04_kapi_kuyrugu.png",
+      "gorunen_karakter_sayisi": 2,
+      "kare": "kapi_kuyrugu",
+      "koyluler": [
+        {
+          "ad": "Saruca Hatun",
+          "ayak_y": -0.049,
+          "bakis_fark_deg": 179.2,
+          "band": "dur",
+          "gorunurluk": 1.0,
+          "id": "gelen",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "bekle",
+          "konum": [
+            0.0,
+            0.0,
+            -2.5
+          ],
+          "model": "saruca_hatun",
+          "surekli": "kapi_bekle",
+          "yaw_deg": 0.0
+        },
+        {
+          "ad": "Kuyruk 0",
+          "ayak_y": 0.023,
+          "bakis_fark_deg": 172.6,
+          "band": "dur",
+          "gorunurluk": 1.0,
+          "id": "kuyruk_0",
+          "ileri_xz": [
+            -0.18,
+            -0.98
+          ],
+          "klip": "bekle",
+          "konum": [
+            -0.3,
+            0.0,
+            -7.96
+          ],
+          "model": "thessra",
+          "surekli": "kapi_bekle",
+          "yaw_deg": 10.3
+        }
+      ],
+      "simulasyon_nufus": 5,
+      "tripo_esya_durumu": []
+    },
+    {
+      "arayuz_tasmalari": [
+        {
+          "rect": [
+            30.0,
+            16.0,
+            2803.0,
+            93.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038"
+        },
+        {
+          "rect": [
+            1839.0,
+            16.0,
+            1939.0,
+            93.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151"
+        },
+        {
+          "rect": [
+            1851.0,
+            24.0,
+            1927.0,
+            85.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152"
+        },
+        {
+          "rect": [
+            1851.0,
+            24.0,
+            1927.0,
+            50.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152/@Label@1153"
+        },
+        {
+          "rect": [
+            1851.0,
+            50.0,
+            1927.0,
+            85.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152/@HBoxContainer@1154"
+        },
+        {
+          "rect": [
+            1910.0,
+            54.0,
+            1927.0,
+            80.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152/@HBoxContainer@1154/@Label@1157"
+        },
+        {
+          "rect": [
+            1947.0,
+            16.0,
+            2047.0,
+            93.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158"
+        },
+        {
+          "rect": [
+            1959.0,
+            24.0,
+            2035.0,
+            85.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159"
+        },
+        {
+          "rect": [
+            1959.0,
+            24.0,
+            2035.0,
+            50.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@Label@1160"
+        },
+        {
+          "rect": [
+            1959.0,
+            50.0,
+            2035.0,
+            85.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161"
+        },
+        {
+          "rect": [
+            1959.0,
+            50.0,
+            1989.0,
+            85.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@TextureRect@1162"
+        },
+        {
+          "rect": [
+            1959.0,
+            50.0,
+            1989.0,
+            85.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@TextureRect@1162/sargi"
+        },
+        {
+          "rect": [
+            1997.0,
+            50.0,
+            2010.0,
+            85.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@Label@1163"
+        },
+        {
+          "rect": [
+            2018.0,
+            54.0,
+            2035.0,
+            80.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@Label@1164"
+        },
+        {
+          "rect": [
+            2055.0,
+            16.0,
+            2155.0,
+            93.0
+          ],
+          "sinif": "PanelContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165"
+        },
+        {
+          "rect": [
+            2067.0,
+            24.0,
+            2143.0,
+            85.0
+          ],
+          "sinif": "VBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166"
+        },
+        {
+          "rect": [
+            2067.0,
+            24.0,
+            2143.0,
+            50.0
+          ],
+          "sinif": "Label",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@Label@1167"
+        },
+        {
+          "rect": [
+            2067.0,
+            50.0,
+            2143.0,
+            85.0
+          ],
+          "sinif": "HBoxContainer",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@HBoxContainer@1168"
+        },
+        {
+          "rect": [
+            2067.0,
+            50.0,
+            2097.0,
+            85.0
+          ],
+          "sinif": "TextureRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@HBoxContainer@1168/@TextureRect@1169"
+        },
+        {
+          "rect": [
+            2067.0,
+            50.0,
+            2097.0,
+            85.0
+          ],
+          "sinif": "ColorRect",
+          "yol": "/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@HBoxContainer@1168/@TextureRect@1169/kece"
+        }
+      ],
+      "dosya": "04b_kapi_heybe_arama.png",
+      "gorunen_karakter_sayisi": 2,
+      "kare": "kapi_heybe_arama",
+      "koyluler": [
+        {
+          "ad": "Saruca Hatun",
+          "ayak_y": -0.049,
+          "bakis_fark_deg": 179.2,
+          "band": "dur",
+          "gorunurluk": 1.0,
+          "id": "gelen",
+          "ileri_xz": [
+            0.0,
+            -1.0
+          ],
+          "klip": "bekle",
+          "konum": [
+            0.0,
+            0.0,
+            -2.5
+          ],
+          "model": "saruca_hatun",
+          "surekli": "kapi_bekle",
+          "yaw_deg": 0.0
+        },
+        {
+          "ad": "Kuyruk 0",
+          "ayak_y": 0.023,
+          "bakis_fark_deg": 171.4,
+          "band": "dur",
+          "gorunurluk": 1.0,
+          "id": "kuyruk_0",
+          "ileri_xz": [
+            -0.2,
+            -0.98
+          ],
+          "klip": "bekle",
+          "konum": [
+            -0.3,
+            0.0,
+            -7.96
+          ],
+          "model": "thessra",
+          "surekli": "kapi_bekle",
+          "yaw_deg": 11.4
+        }
+      ],
+      "simulasyon_nufus": 5,
+      "tripo_esya_durumu": [
+        "akce:yedek_kutu",
+        "ekmek:glb",
+        "bakir:glb",
+        "hancer:glb",
+        "yuzuk:glb"
+      ]
+    }
+  ]
+}

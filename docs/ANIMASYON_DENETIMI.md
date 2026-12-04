@@ -358,3 +358,20 @@
 | `usta` | 24 | 1.65 | kayan | kayan | kayan | kayan | kayan | kayan | kayan |
 | `yasli` | 24 | 1.55 | kayan | kayan | OK | OK | OK | kayan | OK |
 | `yusuf` | 24 | 1.30 | OK | yanlis_iskelet | yanlis_iskelet | yanlis_iskelet | yanlis_iskelet | yanlis_iskelet,kayan | OK |
+
+---
+
+## Tripo Çiftçi Hareket Seti (`assets/model/hareket_tripo/`) — 4 Aralık 2026
+
+- **Referans iskelet:** `ciftci_iskelet.glb` (`78` kemik, `meshes=1`, `skins=1`).
+- **Uyumlu klipler (`12/12`, `tools/tripo_dogrula.py` ve `TripoAnimasyonDogrulayici` ile doğrulandı):**
+  - Köy / genel (`7`): `ciftci_bekle.glb`, `ciftci_capa.glb`, `ciftci_ek.glb`, `ciftci_hasat.glb`, `ciftci_tasi.glb`, `ciftci_otur.glb`, `ciftci_kapi_bekle.glb`.
+  - Kapı (`5`): `ciftci_heybe_uzat.glb`, `ciftci_aranma.glb`, `ciftci_rusvet_uzat.glb`, `ciftci_bas_onde_don.glb`, `ciftci_ofkeli_don.glb`.
+- **Eksik klip:** `ciftci_yuru.glb` klasörde **bulunmamaktadır** (Tripo yürüyüş klibi henüz yok; köy yürüyüşü mevcut `*_yuru.glb` / Kalfa yürüyüş yedeğiyle sürüyor).
+
+## Canlı Görsel Turda Gözlenen Yürüme ve Pop-in Durumu (`tests/oto/ekran/2026-12-04/`, Kalfa `7a8edb0d` sonrası)
+
+- **Yürüme ve ayak teması:** Köy karelerinde (`01_koy_sabah.png`..`06b_tezgah_3b_sahne.png`, `koylu_durumu.txt`) Kalfa'nın `6c8cf7d0` / `518124c3` / `7a8edb0d` düzeltmeleri sonrası `ayak_y` köyde `0.000..0.076 m` aralığında (8 cm eşiği aşan ayak taşması `0`). Kapıda `Saruca Hatun` `-0.049 m` (eşik tahtasına ~4.9 cm gömülü), kuyruktaki `Thessra` `+0.023 m`.
+- **Yön / bakış açısı:** Kalfa'nın `3cf0d75a` dönüş birleştirmesine rağmen köy telemetrisinde `Nöbetçi Kaya` (`aydogdu`, `yaw=0.0°`, `bakis_fark=180.0°`), `Tarlacı Veli` (`hasan_celebi`, `149.6°–154.0°`), `Fırıncı Ayşe` (`sorhan`, `106.2°–180.0°`) ve `Gezgin Hasan` (`celep`, `120.8°–151.4°`) hedef yönüyle `>90°` sapma göstermeyi sürdürüyor (**Kalfa'ya**).
+- **Pop-in / belirme:** `01a_koy_acilis_belirme.png` karesinde tüm köylüler `gor=1.00` ile yumuşak belirmiş durumda; `04_kapi_kuyrugu.png` ve `04b_kapi_heybe_arama.png` karelerinde `Saruca Hatun` ve kuyruktaki `Thessra` `gor=1.00` ile kesintisiz görünüyor (birden belirme/pop-in görülmedi).
+- **Not:** `01a_koy_acilis_belirme.png` karesinde sabah parşömen/mühür açılış perdesi (`~0.35 sn`) henüz sönmekte olduğu için ekranın ortasını kapatıyor; `01_koy_sabah.png` ve sonrasında ise `"4. Gün — Kervanbaşı Sungur'un Pazarlık Kervanı"` olay penceresi sahne merkezinin üstüne açılıyor.

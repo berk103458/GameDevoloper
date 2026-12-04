@@ -1,0 +1,323 @@
+=== KARE: koy_acilis_belirme (01a_koy_acilis_belirme.png) ===
+Simülasyon nüfusu: 5 | Görünen köylü/karakter sayısı: 5
+  - [200] Demirci Ali (karaca_usta) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-180.0° ileri=(0.00, 1.00) bakis_fark=141.7° | konum=[-3.0, 0.0, -1.18] | ayak_y=0.074 | gor=1.00
+  - [201] Tarlacı Veli (hasan_celebi) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-180.0° ileri=(0.00, 1.00) bakis_fark=144.4° | konum=[-1.0, 0.0, -0.52] | ayak_y=0.021 | gor=1.00
+  - [202] Nöbetçi Kaya (aydogdu) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=0.0° ileri=(0.00, -1.00) bakis_fark=180.0° | konum=[1.0, 0.0, 2.76] | ayak_y=0.037 | gor=1.00
+  - [203] Fırıncı Ayşe (sorhan) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-180.0° ileri=(0.00, 1.00) bakis_fark=108.1° | konum=[3.0, 0.0, -0.5] | ayak_y=0.073 | gor=1.00
+  - [204] Gezgin Hasan (celep) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-360.0° ileri=(0.00, -1.00) bakis_fark=53.6° | konum=[-3.0, 0.0, 2.64] | ayak_y=0.055 | gor=1.00
+  TRİPO EŞYALAR (10): demir:glb, civi:glb, balta:glb, tirpan:glb, kece:glb, odun:glb, tas:glb, gida:glb, kereste:glb, kurk:glb
+  ARAYÜZ TAŞMALARI (20):
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180): [30.0, 10.0, 3367.0, 143.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258): [1834.0, 10.0, 1963.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259): [1846.0, 18.0, 1951.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260): [1846.0, 18.0, 1951.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261): [1846.0, 44.0, 1951.0, 79.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265): [1971.0, 10.0, 2071.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266): [1983.0, 18.0, 2059.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267): [1983.0, 18.0, 2059.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268): [1983.0, 44.0, 2059.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269): [1983.0, 44.0, 2013.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir): [1983.0, 44.0, 2013.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270): [2021.0, 44.0, 2034.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271): [2042.0, 48.0, 2059.0, 74.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272): [2079.0, 10.0, 2179.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273): [2091.0, 18.0, 2167.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274): [2091.0, 18.0, 2167.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275): [2091.0, 44.0, 2167.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276): [2091.0, 44.0, 2121.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi): [2091.0, 44.0, 2121.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277): [2129.0, 44.0, 2142.0, 79.0]
+
+=== KARE: koy_sabah (01_koy_sabah.png) ===
+Simülasyon nüfusu: 5 | Görünen köylü/karakter sayısı: 5
+  - [200] Demirci Ali (karaca_usta) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-268.0° ileri=(-1.00, 0.04) bakis_fark=55.6° | konum=[-1.76, 0.0, -2.9] | ayak_y=0.074 | gor=1.00
+  - [201] Tarlacı Veli (hasan_celebi) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-147.9° ileri=(0.53, 0.85) bakis_fark=84.1° | konum=[-1.16, 0.0, -3.0] | ayak_y=0.0 | gor=1.00
+  - [202] Nöbetçi Kaya (aydogdu) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=0.0° ileri=(0.00, -1.00) bakis_fark=180.0° | konum=[1.0, 0.0, 6.18] | ayak_y=0.037 | gor=1.00
+  - [203] Fırıncı Ayşe (sorhan) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-175.7° ileri=(0.08, 1.00) bakis_fark=106.2° | konum=[1.0, 0.0, -1.52] | ayak_y=0.044 | gor=1.00
+  - [204] Gezgin Hasan (celep) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-627.8° ileri=(-1.00, 0.04) bakis_fark=151.4° | konum=[-2.4, 0.0, 1.0] | ayak_y=0.059 | gor=1.00
+  TRİPO EŞYALAR (10): demir:glb, civi:glb, balta:glb, tirpan:glb, kece:glb, odun:glb, tas:glb, gida:glb, kereste:glb, kurk:glb
+  ARAYÜZ TAŞMALARI (20):
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180): [30.0, 10.0, 3367.0, 143.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258): [1834.0, 10.0, 1963.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259): [1846.0, 18.0, 1951.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260): [1846.0, 18.0, 1951.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261): [1846.0, 44.0, 1951.0, 79.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265): [1971.0, 10.0, 2071.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266): [1983.0, 18.0, 2059.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267): [1983.0, 18.0, 2059.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268): [1983.0, 44.0, 2059.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269): [1983.0, 44.0, 2013.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir): [1983.0, 44.0, 2013.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270): [2021.0, 44.0, 2034.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271): [2042.0, 48.0, 2059.0, 74.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272): [2079.0, 10.0, 2179.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273): [2091.0, 18.0, 2167.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274): [2091.0, 18.0, 2167.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275): [2091.0, 44.0, 2167.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276): [2091.0, 44.0, 2121.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi): [2091.0, 44.0, 2121.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277): [2129.0, 44.0, 2142.0, 79.0]
+
+=== KARE: koy_sabah_akis (01b_koy_sabah_akis.png) ===
+Simülasyon nüfusu: 5 | Görünen köylü/karakter sayısı: 5
+  - [200] Demirci Ali (karaca_usta) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-186.7° ileri=(-0.12, 0.99) bakis_fark=44.9° | konum=[-1.7, 0.0, -2.6] | ayak_y=0.074 | gor=1.00
+  - [201] Tarlacı Veli (hasan_celebi) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-20.2° ileri=(0.34, -0.94) bakis_fark=154.0° | konum=[-1.3, 0.0, -3.06] | ayak_y=0.037 | gor=1.00
+  - [202] Nöbetçi Kaya (aydogdu) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=0.0° ileri=(0.00, -1.00) bakis_fark=180.0° | konum=[1.0, 0.0, 8.9] | ayak_y=0.037 | gor=1.00
+  - [203] Fırıncı Ayşe (sorhan) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-90.7° ileri=(1.00, 0.01) bakis_fark=160.1° | konum=[0.1, 0.0, -3.0] | ayak_y=0.073 | gor=1.00
+  - [204] Gezgin Hasan (celep) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-540.5° ileri=(-0.01, 1.00) bakis_fark=120.8° | konum=[-1.0, 0.0, 0.1] | ayak_y=0.067 | gor=1.00
+  TRİPO EŞYALAR (10): demir:glb, civi:glb, balta:glb, tirpan:glb, kece:glb, odun:glb, tas:glb, gida:glb, kereste:glb, kurk:glb
+  ARAYÜZ TAŞMALARI (20):
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180): [30.0, 10.0, 3367.0, 143.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258): [1834.0, 10.0, 1963.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259): [1846.0, 18.0, 1951.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260): [1846.0, 18.0, 1951.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261): [1846.0, 44.0, 1951.0, 79.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265): [1971.0, 10.0, 2071.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266): [1983.0, 18.0, 2059.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267): [1983.0, 18.0, 2059.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268): [1983.0, 44.0, 2059.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269): [1983.0, 44.0, 2013.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir): [1983.0, 44.0, 2013.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270): [2021.0, 44.0, 2034.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271): [2042.0, 48.0, 2059.0, 74.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272): [2079.0, 10.0, 2179.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273): [2091.0, 18.0, 2167.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274): [2091.0, 18.0, 2167.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275): [2091.0, 44.0, 2167.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276): [2091.0, 44.0, 2121.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi): [2091.0, 44.0, 2121.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277): [2129.0, 44.0, 2142.0, 79.0]
+
+=== KARE: koy_aksam (02_koy_aksam.png) ===
+Simülasyon nüfusu: 5 | Görünen köylü/karakter sayısı: 5
+  - [200] Demirci Ali (karaca_usta) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=39.0° ileri=(-0.63, -0.78) bakis_fark=166.2° | konum=[-1.44, 0.0, -3.08] | ayak_y=0.068 | gor=1.00
+  - [201] Tarlacı Veli (hasan_celebi) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=0.0° ileri=(0.00, -1.00) bakis_fark=108.5° | konum=[-1.0, 0.0, -0.34] | ayak_y=0.076 | gor=1.00
+  - [202] Nöbetçi Kaya (aydogdu) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=0.0° ileri=(0.00, -1.00) bakis_fark=180.0° | konum=[1.0, 0.0, 12.72] | ayak_y=0.043 | gor=1.00
+  - [203] Fırıncı Ayşe (sorhan) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=237.2° ileri=(0.84, 0.54) bakis_fark=41.4° | konum=[-0.84, 0.0, -3.0] | ayak_y=0.073 | gor=1.00
+  - [204] Gezgin Hasan (celep) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-690.7° ileri=(-0.49, -0.87) bakis_fark=101.3° | konum=[0.98, 0.0, -0.84] | ayak_y=0.051 | gor=1.00
+  TRİPO EŞYALAR (10): demir:glb, civi:glb, balta:glb, tirpan:glb, kece:glb, odun:glb, tas:glb, gida:glb, kereste:glb, kurk:glb
+  ARAYÜZ TAŞMALARI (20):
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180): [30.0, 10.0, 3367.0, 143.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258): [1834.0, 10.0, 1963.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259): [1846.0, 18.0, 1951.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260): [1846.0, 18.0, 1951.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261): [1846.0, 44.0, 1951.0, 79.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265): [1971.0, 10.0, 2071.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266): [1983.0, 18.0, 2059.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267): [1983.0, 18.0, 2059.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268): [1983.0, 44.0, 2059.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269): [1983.0, 44.0, 2013.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir): [1983.0, 44.0, 2013.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270): [2021.0, 44.0, 2034.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271): [2042.0, 48.0, 2059.0, 74.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272): [2079.0, 10.0, 2179.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273): [2091.0, 18.0, 2167.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274): [2091.0, 18.0, 2167.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275): [2091.0, 44.0, 2167.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276): [2091.0, 44.0, 2121.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi): [2091.0, 44.0, 2121.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277): [2129.0, 44.0, 2142.0, 79.0]
+
+=== KARE: koy_gece (03_koy_gece.png) ===
+Simülasyon nüfusu: 5 | Görünen köylü/karakter sayısı: 5
+  - [200] Demirci Ali (karaca_usta) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=468.6° ileri=(-0.95, 0.32) bakis_fark=98.0° | konum=[-1.26, 0.0, -2.54] | ayak_y=0.065 | gor=1.00
+  - [201] Tarlacı Veli (hasan_celebi) | klip='bekle' band='dur' surekli='' | yaw=-355.6° ileri=(-0.08, -1.00) bakis_fark=58.3° | konum=[-1.34, 0.0, 0.98] | ayak_y=0.076 | gor=1.00
+  - [202] Nöbetçi Kaya (aydogdu) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=0.0° ileri=(0.00, -1.00) bakis_fark=180.0° | konum=[1.0, 0.0, 16.68] | ayak_y=0.043 | gor=1.00
+  - [203] Fırıncı Ayşe (sorhan) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=675.9° ileri=(0.70, -0.72) bakis_fark=117.9° | konum=[-1.0, 0.0, -3.06] | ayak_y=0.073 | gor=1.00
+  - [204] Gezgin Hasan (celep) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-720.0° ileri=(0.00, -1.00) bakis_fark=30.7° | konum=[1.0, 0.0, 1.68] | ayak_y=0.051 | gor=1.00
+  TRİPO EŞYALAR (10): demir:glb, civi:glb, balta:glb, tirpan:glb, kece:glb, odun:glb, tas:glb, gida:glb, kereste:glb, kurk:glb
+  ARAYÜZ TAŞMALARI (20):
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180): [30.0, 10.0, 3367.0, 143.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258): [1834.0, 10.0, 1963.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259): [1846.0, 18.0, 1951.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260): [1846.0, 18.0, 1951.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261): [1846.0, 44.0, 1951.0, 79.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265): [1971.0, 10.0, 2071.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266): [1983.0, 18.0, 2059.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267): [1983.0, 18.0, 2059.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268): [1983.0, 44.0, 2059.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269): [1983.0, 44.0, 2013.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir): [1983.0, 44.0, 2013.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270): [2021.0, 44.0, 2034.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271): [2042.0, 48.0, 2059.0, 74.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272): [2079.0, 10.0, 2179.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273): [2091.0, 18.0, 2167.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274): [2091.0, 18.0, 2167.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275): [2091.0, 44.0, 2167.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276): [2091.0, 44.0, 2121.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi): [2091.0, 44.0, 2121.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277): [2129.0, 44.0, 2142.0, 79.0]
+
+=== KARE: kervan_ekrani (05_kervan.png) ===
+Simülasyon nüfusu: 5 | Görünen köylü/karakter sayısı: 5
+  - [200] Demirci Ali (karaca_usta) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=503.2° ileri=(-0.60, 0.80) bakis_fark=45.7° | konum=[-0.64, 0.0, -2.4] | ayak_y=0.074 | gor=1.00
+  - [201] Tarlacı Veli (hasan_celebi) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-229.3° ileri=(-0.76, 0.65) bakis_fark=110.0° | konum=[-1.04, 0.0, 0.9] | ayak_y=0.042 | gor=1.00
+  - [202] Nöbetçi Kaya (aydogdu) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=0.0° ileri=(0.00, -1.00) bakis_fark=180.0° | konum=[1.0, 0.0, 17.44] | ayak_y=0.038 | gor=1.00
+  - [203] Fırıncı Ayşe (sorhan) | klip='karakter_hareketleri/m_bekle' band='dur' surekli='' | yaw=779.5° ileri=(-0.86, -0.51) bakis_fark=58.7° | konum=[-0.66, 0.0, -3.02] | ayak_y=0.032 | gor=1.00
+  - [204] Gezgin Hasan (celep) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-540.0° ileri=(0.00, 1.00) bakis_fark=138.3° | konum=[1.0, 0.0, 1.62] | ayak_y=0.059 | gor=1.00
+  TRİPO EŞYALAR (16): demir:glb, civi:glb, balta:glb, tirpan:glb, kece:glb, odun:glb, tas:glb, gida:glb, kereste:glb, kurk:glb, demir:glb, civi:glb, balta:glb, tirpan:glb, kece:glb, yay:glb
+  ARAYÜZ TAŞMALARI (20):
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180): [30.0, 10.0, 3367.0, 143.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258): [1834.0, 10.0, 1963.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259): [1846.0, 18.0, 1951.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260): [1846.0, 18.0, 1951.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261): [1846.0, 44.0, 1951.0, 79.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265): [1971.0, 10.0, 2071.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266): [1983.0, 18.0, 2059.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267): [1983.0, 18.0, 2059.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268): [1983.0, 44.0, 2059.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269): [1983.0, 44.0, 2013.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir): [1983.0, 44.0, 2013.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270): [2021.0, 44.0, 2034.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271): [2042.0, 48.0, 2059.0, 74.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272): [2079.0, 10.0, 2179.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273): [2091.0, 18.0, 2167.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274): [2091.0, 18.0, 2167.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275): [2091.0, 44.0, 2167.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276): [2091.0, 44.0, 2121.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi): [2091.0, 44.0, 2121.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277): [2129.0, 44.0, 2142.0, 79.0]
+
+=== KARE: kervan_3b (05b_kervan_3b_sahne.png) ===
+Simülasyon nüfusu: 5 | Görünen köylü/karakter sayısı: 5
+  - [200] Demirci Ali (karaca_usta) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=515.8° ileri=(-0.41, 0.91) bakis_fark=54.5° | konum=[-0.88, 0.0, -2.46] | ayak_y=0.068 | gor=1.00
+  - [201] Tarlacı Veli (hasan_celebi) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-184.1° ileri=(-0.07, 1.00) bakis_fark=152.3° | konum=[-1.0, 0.0, 0.54] | ayak_y=0.041 | gor=1.00
+  - [202] Nöbetçi Kaya (aydogdu) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=0.0° ileri=(0.00, -1.00) bakis_fark=180.0° | konum=[1.0, 0.0, 17.92] | ayak_y=0.042 | gor=1.00
+  - [203] Fırıncı Ayşe (sorhan) | klip='karakter_hareketleri/m_bekle' band='dur' surekli='' | yaw=658.2° ileri=(0.88, -0.47) bakis_fark=180.0° | konum=[-0.66, 0.0, -3.02] | ayak_y=0.033 | gor=1.00
+  - [204] Gezgin Hasan (celep) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-540.0° ileri=(0.00, 1.00) bakis_fark=136.2° | konum=[1.0, 0.0, 1.22] | ayak_y=0.057 | gor=1.00
+  TRİPO EŞYALAR (10): demir:glb, civi:glb, balta:glb, tirpan:glb, kece:glb, odun:glb, tas:glb, gida:glb, kereste:glb, kurk:glb
+  ARAYÜZ TAŞMALARI (20):
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180): [30.0, 10.0, 3367.0, 143.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258): [1834.0, 10.0, 1963.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259): [1846.0, 18.0, 1951.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260): [1846.0, 18.0, 1951.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261): [1846.0, 44.0, 1951.0, 79.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265): [1971.0, 10.0, 2071.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266): [1983.0, 18.0, 2059.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267): [1983.0, 18.0, 2059.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268): [1983.0, 44.0, 2059.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269): [1983.0, 44.0, 2013.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir): [1983.0, 44.0, 2013.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270): [2021.0, 44.0, 2034.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271): [2042.0, 48.0, 2059.0, 74.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272): [2079.0, 10.0, 2179.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273): [2091.0, 18.0, 2167.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274): [2091.0, 18.0, 2167.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275): [2091.0, 44.0, 2167.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276): [2091.0, 44.0, 2121.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi): [2091.0, 44.0, 2121.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277): [2129.0, 44.0, 2142.0, 79.0]
+
+=== KARE: tezgah_ekrani (06_tezgah.png) ===
+Simülasyon nüfusu: 5 | Görünen köylü/karakter sayısı: 5
+  - [200] Demirci Ali (karaca_usta) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=525.4° ileri=(-0.25, 0.97) bakis_fark=67.3° | konum=[-0.5, 0.0, -2.44] | ayak_y=0.074 | gor=1.00
+  - [201] Tarlacı Veli (hasan_celebi) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-180.5° ileri=(-0.01, 1.00) bakis_fark=153.2° | konum=[-1.0, 0.0, 0.22] | ayak_y=0.076 | gor=1.00
+  - [202] Nöbetçi Kaya (aydogdu) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=0.0° ileri=(0.00, -1.00) bakis_fark=180.0° | konum=[1.0, 0.0, 18.18] | ayak_y=0.037 | gor=1.00
+  - [203] Fırıncı Ayşe (sorhan) | klip='karakter_hareketleri/m_bekle' band='dur' surekli='' | yaw=658.2° ileri=(0.88, -0.47) bakis_fark=180.0° | konum=[-0.66, 0.0, -3.02] | ayak_y=0.033 | gor=1.00
+  - [204] Gezgin Hasan (celep) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-540.0° ileri=(0.00, 1.00) bakis_fark=134.3° | konum=[1.0, 0.0, 0.88] | ayak_y=0.055 | gor=1.00
+  TRİPO EŞYALAR (16): demir:glb, civi:glb, balta:glb, tirpan:glb, kece:glb, odun:glb, tas:glb, gida:glb, kereste:glb, kurk:glb, odun:glb, tas:glb, gida:glb, kereste:glb, kurk:glb, alet:glb
+  ARAYÜZ TAŞMALARI (20):
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180): [30.0, 10.0, 3367.0, 143.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258): [1834.0, 10.0, 1963.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259): [1846.0, 18.0, 1951.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260): [1846.0, 18.0, 1951.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261): [1846.0, 44.0, 1951.0, 79.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265): [1971.0, 10.0, 2071.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266): [1983.0, 18.0, 2059.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267): [1983.0, 18.0, 2059.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268): [1983.0, 44.0, 2059.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269): [1983.0, 44.0, 2013.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir): [1983.0, 44.0, 2013.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270): [2021.0, 44.0, 2034.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271): [2042.0, 48.0, 2059.0, 74.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272): [2079.0, 10.0, 2179.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273): [2091.0, 18.0, 2167.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274): [2091.0, 18.0, 2167.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275): [2091.0, 44.0, 2167.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276): [2091.0, 44.0, 2121.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi): [2091.0, 44.0, 2121.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277): [2129.0, 44.0, 2142.0, 79.0]
+
+=== KARE: tezgah_3b (06b_tezgah_3b_sahne.png) ===
+Simülasyon nüfusu: 5 | Görünen köylü/karakter sayısı: 5
+  - [200] Demirci Ali (karaca_usta) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=535.0° ileri=(-0.09, 1.00) bakis_fark=73.0° | konum=[-0.2, 0.0, -2.62] | ayak_y=0.068 | gor=1.00
+  - [201] Tarlacı Veli (hasan_celebi) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-180.1° ileri=(0.00, 1.00) bakis_fark=149.6° | konum=[-1.0, 0.0, -0.14] | ayak_y=0.042 | gor=1.00
+  - [202] Nöbetçi Kaya (aydogdu) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=0.0° ileri=(0.00, -1.00) bakis_fark=180.0° | konum=[1.0, 0.0, 18.66] | ayak_y=0.042 | gor=1.00
+  - [203] Fırıncı Ayşe (sorhan) | klip='karakter_hareketleri/m_bekle' band='dur' surekli='' | yaw=658.2° ileri=(0.88, -0.47) bakis_fark=180.0° | konum=[-0.66, 0.0, -3.02] | ayak_y=0.032 | gor=1.00
+  - [204] Gezgin Hasan (celep) | klip='Armature|walking_man|baselayer' band='yuru' surekli='' | yaw=-540.0° ileri=(0.00, 1.00) bakis_fark=131.9° | konum=[1.0, 0.0, 0.48] | ayak_y=0.053 | gor=1.00
+  TRİPO EŞYALAR (10): demir:glb, civi:glb, balta:glb, tirpan:glb, kece:glb, odun:glb, tas:glb, gida:glb, kereste:glb, kurk:glb
+  ARAYÜZ TAŞMALARI (20):
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180): [30.0, 10.0, 3367.0, 143.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258): [1834.0, 10.0, 1963.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259): [1846.0, 18.0, 1951.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@Label@260): [1846.0, 18.0, 1951.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@258/@VBoxContainer@259/@HBoxContainer@261): [1846.0, 44.0, 1951.0, 79.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265): [1971.0, 10.0, 2071.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266): [1983.0, 18.0, 2059.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@Label@267): [1983.0, 18.0, 2059.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268): [1983.0, 44.0, 2059.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269): [1983.0, 44.0, 2013.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@TextureRect@269/demir): [1983.0, 44.0, 2013.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@270): [2021.0, 44.0, 2034.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@265/@VBoxContainer@266/@HBoxContainer@268/@Label@271): [2042.0, 48.0, 2059.0, 74.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272): [2079.0, 10.0, 2179.0, 143.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273): [2091.0, 18.0, 2167.0, 135.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@Label@274): [2091.0, 18.0, 2167.0, 44.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275): [2091.0, 44.0, 2167.0, 79.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276): [2091.0, 44.0, 2121.0, 79.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@TextureRect@276/civi): [2091.0, 44.0, 2121.0, 79.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@103/@PanelContainer@175/@HBoxContainer@371/@ScrollContainer@178/@HBoxContainer@180/@PanelContainer@272/@VBoxContainer@273/@HBoxContainer@275/@Label@277): [2129.0, 44.0, 2142.0, 79.0]
+
+=== KARE: kapi_kuyrugu (04_kapi_kuyrugu.png) ===
+Simülasyon nüfusu: 5 | Görünen köylü/karakter sayısı: 2
+  - [gelen] Saruca Hatun (saruca_hatun) | klip='bekle' band='dur' surekli='kapi_bekle' | yaw=0.0° ileri=(0.00, -1.00) bakis_fark=179.2° | konum=[0.0, 0.0, -2.5] | ayak_y=-0.049 | gor=1.00
+  - [kuyruk_0] Kuyruk 0 (thessra) | klip='bekle' band='dur' surekli='kapi_bekle' | yaw=10.3° ileri=(-0.18, -0.98) bakis_fark=172.6° | konum=[-0.3, 0.0, -7.96] | ayak_y=0.023 | gor=1.00
+  ARAYÜZ TAŞMALARI (20):
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038): [30.0, 16.0, 2803.0, 93.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151): [1839.0, 16.0, 1939.0, 93.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152): [1851.0, 24.0, 1927.0, 85.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152/@Label@1153): [1851.0, 24.0, 1927.0, 50.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152/@HBoxContainer@1154): [1851.0, 50.0, 1927.0, 85.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152/@HBoxContainer@1154/@Label@1157): [1910.0, 54.0, 1927.0, 80.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158): [1947.0, 16.0, 2047.0, 93.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159): [1959.0, 24.0, 2035.0, 85.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@Label@1160): [1959.0, 24.0, 2035.0, 50.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161): [1959.0, 50.0, 2035.0, 85.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@TextureRect@1162): [1959.0, 50.0, 1989.0, 85.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@TextureRect@1162/sargi): [1959.0, 50.0, 1989.0, 85.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@Label@1163): [1997.0, 50.0, 2010.0, 85.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@Label@1164): [2018.0, 54.0, 2035.0, 80.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165): [2055.0, 16.0, 2155.0, 93.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166): [2067.0, 24.0, 2143.0, 85.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@Label@1167): [2067.0, 24.0, 2143.0, 50.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@HBoxContainer@1168): [2067.0, 50.0, 2143.0, 85.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@HBoxContainer@1168/@TextureRect@1169): [2067.0, 50.0, 2097.0, 85.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@HBoxContainer@1168/@TextureRect@1169/kece): [2067.0, 50.0, 2097.0, 85.0]
+
+=== KARE: kapi_heybe_arama (04b_kapi_heybe_arama.png) ===
+Simülasyon nüfusu: 5 | Görünen köylü/karakter sayısı: 2
+  - [gelen] Saruca Hatun (saruca_hatun) | klip='bekle' band='dur' surekli='kapi_bekle' | yaw=0.0° ileri=(0.00, -1.00) bakis_fark=179.2° | konum=[0.0, 0.0, -2.5] | ayak_y=-0.049 | gor=1.00
+  - [kuyruk_0] Kuyruk 0 (thessra) | klip='bekle' band='dur' surekli='kapi_bekle' | yaw=11.4° ileri=(-0.20, -0.98) bakis_fark=171.4° | konum=[-0.3, 0.0, -7.96] | ayak_y=0.023 | gor=1.00
+  TRİPO EŞYALAR (5): akce:yedek_kutu, ekmek:glb, bakir:glb, hancer:glb, yuzuk:glb
+  ARAYÜZ TAŞMALARI (20):
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038): [30.0, 16.0, 2803.0, 93.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151): [1839.0, 16.0, 1939.0, 93.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152): [1851.0, 24.0, 1927.0, 85.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152/@Label@1153): [1851.0, 24.0, 1927.0, 50.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152/@HBoxContainer@1154): [1851.0, 50.0, 1927.0, 85.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1151/@VBoxContainer@1152/@HBoxContainer@1154/@Label@1157): [1910.0, 54.0, 1927.0, 80.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158): [1947.0, 16.0, 2047.0, 93.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159): [1959.0, 24.0, 2035.0, 85.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@Label@1160): [1959.0, 24.0, 2035.0, 50.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161): [1959.0, 50.0, 2035.0, 85.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@TextureRect@1162): [1959.0, 50.0, 1989.0, 85.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@TextureRect@1162/sargi): [1959.0, 50.0, 1989.0, 85.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@Label@1163): [1997.0, 50.0, 2010.0, 85.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1158/@VBoxContainer@1159/@HBoxContainer@1161/@Label@1164): [2018.0, 54.0, 2035.0, 80.0]
+    * PanelContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165): [2055.0, 16.0, 2155.0, 93.0]
+    * VBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166): [2067.0, 24.0, 2143.0, 85.0]
+    * Label (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@Label@1167): [2067.0, 24.0, 2143.0, 50.0]
+    * HBoxContainer (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@HBoxContainer@1168): [2067.0, 50.0, 2143.0, 85.0]
+    * TextureRect (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@HBoxContainer@1168/@TextureRect@1169): [2067.0, 50.0, 2097.0, 85.0]
+    * ColorRect (/root/GorselTurKontrol/Ana/@Control@771/@PanelContainer@1033/@HBoxContainer@1229/@ScrollContainer@1036/@HBoxContainer@1038/@PanelContainer@1165/@VBoxContainer@1166/@HBoxContainer@1168/@TextureRect@1169/kece): [2067.0, 50.0, 2097.0, 85.0]
+

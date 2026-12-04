@@ -1,7 +1,7 @@
 ## 4 Aralık 2026 — Tripo 3B eşya ve animasyon hattı (Alpha)
 
-- **Eşya GLB hattı (`assets/model/esya/<kimlik>.glb`):** `src/dunya/tripo_esya_adaptoru.gd` + `data/tripo_esya_ayarlari.json` üzerinden yüklenir; tezgâh, kervan ve kapı arama masasına (`src/dunya/tripo_tezgah_yerlesimi.gd`) yerleştirilir. GLB dosyası henüz yokken hata vermeden ölçülü renkli kutu (`BoxMesh`) + isteğe bağlı etiket yedeği kullanılır. Hiçbir 2B/3B/ses asset üretilmedi.
-- **Tripo hareket hattı (`assets/model/hareket_tripo/<karakter>_<klip>.glb`):** `src/dunya/tripo_animasyon_dogrulayici.gd` ve `tools/tripo_dogrula.py`, yüklenen her animasyon GLB'sinin Tripo çiftçi referans modeliyle (`assets/model/karakter/ciftci_yuru.glb`) aynı iskelet kemik kümesine sahip olduğunu denetler.
+- **Eşya GLB hattı (`assets/model/esya/<kimlik>.glb`):** 27 Tripo GLB modeli (`afyon`, `alet`, `arpa`, `bakir`, `balta`, `civi`, `cuha_topu`, `demir`, `ekmek`, `gida`, `hancer`, `ilac`, `kalkan`, `kece`, `kereste`, `kumas`, `kurk`, `odun`, `ok`, `sargi`, `tas`, `tirpan`, `tohum`, `tuz`, `yay`, `yuzuk`, `zirh`) oyun kimlikleriyle eşleştirilip `.glb.import` ile bağlandı. GLB'si olmayan `akce`, `saman`, `deri`, `baharat` ve diğer ham ambar kalemleri hata vermeden kutu (`yedek_kutu`) yedeğinde kalır.
+- **Tripo hareket hattı (`assets/model/hareket_tripo/<karakter>_<klip>.glb`):** `ciftci_iskelet.glb` (`78` kemik) referansıyla `12` çiftçi hareket klibi (`ciftci_bekle`, `capa`, `ek`, `hasat`, `tasi`, `otur`, `kapi_bekle`, `heybe_uzat`, `aranma`, `rusvet_uzat`, `bas_onde_don`, `ofkeli_don`) `.glb.import` ile bağlanıp doğrulandı (`tools/tripo_dogrula.py` `hata=0`). **`ciftci_yuru.glb` henüz yoktur.**
 
 ## 23 Kasım 2026 — Gemini EK listesi parti 15 (Muharrir / Grok Bot)
 

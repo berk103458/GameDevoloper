@@ -54,5 +54,10 @@ assets/ph/model/island_tree_02/
 # Godot AI MCP eklentisi (commit edilmiyor)
 addons/godot_ai/
 
-# Görsel tur ve animasyon önizleme çıktıları (commit edilmez)
-/tests/oto/ekran/
+# Görsel tur ve animasyon önizleme çıktıları (2026-12-04 onaylı tur görüntüleri hariç commit edilmez)
+/tests/oto/ekran/*
+!/tests/oto/ekran/2026-12-04/
+/tests/oto/ekran/2026-12-04/*
+!/tests/oto/ekran/2026-12-04/*.png
+!/tests/oto/ekran/2026-12-04/koylu_durumu.txt
+!/tests/oto/ekran/2026-12-04/koylu_durumu.json
