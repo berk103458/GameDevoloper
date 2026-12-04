@@ -9,6 +9,8 @@ extends Node3D
 
 const YURUME_HIZI := 1.9  # m/s (oyun temposu için gerçekten biraz hızlı)
 const BEKLE := "bekle"
+## Çocuk modelinin kısa adımlı yürüyüş klibinin referans hızı (m/s).
+const COCUK_YURUYUS_TABAN_HIZI := 1.04
 ## Bekleme ve diğer hareketlere geçiş süresi (s).
 const GECIS := 0.3
 const HAREKETLER := ["bekle", "konus", "sevinc", "ofke", "panik", "gergin", "kos"]
@@ -33,6 +35,7 @@ var _donus_hedefi := 0.0
 var _model_on_acisi := 0.0
 var _sahneye_giris_karesi := -1
 var _hareket_bandi := "dur"
+var _hareket_klibi := ""
 ## Köyün gezinme aralığı için görsel kök adımını süzebilir.
 var rota_adimi: Callable
 var _rota_ilerlemesi := 0.0
@@ -122,7 +125,10 @@ func _yuru(hedef: Vector3, hiz: float, durum: StringName, varista_dur: bool) -> 
 		return
 	if _yurume != null and _yurume.is_valid():
 		_yurume.kill()
+	var rotali := rota_adimi.is_valid()
+	var kok_hizi := _rotada_yatay_hiz(hedef, hiz) if rotali else hiz
 	_hareket_bandi = "kos" if band == "kos" and HareketGecisi.kosu_izni(durum) else "yuru"
+	_hareket_klibi = ""
 	if is_instance_valid(_oynatici):
 		var gercek_klip: String = _klipler.get(_hareket_bandi, HareketGecisi.tablo_klibi(_hareket_bandi))
 		var guvenli := preload("res://src/dunya/guvenli_karakter_animasyonu.gd")
@@ -133,10 +139,12 @@ func _yuru(hedef: Vector3, hiz: float, durum: StringName, varista_dur: bool) -> 
 				gercek_klip = _anim
 		if guvenli.var_mi(_oynatici, gercek_klip):
 			var taban_hiz := HareketGecisi.kosu_taban_hizi() if gercek_kosu else _yuruyus_taban_hizi()
-			# Klip temposu karışım süresini değiştirmesin.
+			if not gercek_kosu and get_meta(&"model_adi", "") == "cocuk":
+				taban_hiz = COCUK_YURUYUS_TABAN_HIZI
+			_hareket_klibi = gercek_klip
 			_oynatici.speed_scale = 1.0
 			var gecis_sn := minf(HareketGecisi.yuruyus_gecisi_suresi(), 0.04) if (_hareket_bandi == "yuru" and hiz >= 1.7) else HareketGecisi.yuruyus_gecisi_suresi()
-			_oynatici.play(gercek_klip, gecis_sn, hiz / taban_hiz)
+			_oynatici.play(gercek_klip, gecis_sn, kok_hizi / (taban_hiz * maxf(absf(scale.z), 0.001)))
 		else:
 			guvenli.dur(_oynatici, _anim, 0.0)
 	_bekleme_hedef = 0.0
@@ -145,9 +153,8 @@ func _yuru(hedef: Vector3, hiz: float, durum: StringName, varista_dur: bool) -> 
 	# Gövde yürüyüş yönüne yumuşakça döner (yerinde fırıldak gibi değil); yürüyüşün ilk adımlarıyla birlikte.
 	_yone_don(fark)
 	var t := create_tween()
-	if rota_adimi.is_valid():
+	if rotali:
 		_rota_ilerlemesi = 0.0
-		var kok_hizi := _rotada_yatay_hiz(hedef, hiz)
 		t.tween_method(_rota_ilerlet.bind(hedef), 0.0, fark.length(), fark.length() / kok_hizi)
 	else:
 		t.tween_property(self, "position", hedef, fark.length() / hiz)
@@ -179,8 +186,14 @@ func _rotada_yatay_hiz(hedef: Vector3, hiz: float) -> float:
 func _rota_ilerlet(ilerleme: float, hedef: Vector3) -> void:
 	var metre := ilerleme - _rota_ilerlemesi
 	_rota_ilerlemesi = ilerleme
-	if metre > 0.0:
-		position = rota_adimi.call(hedef, metre)
+	if metre <= 0.0:
+		return
+	var onceki := position
+	position = rota_adimi.call(hedef, metre)
+	if is_instance_valid(_oynatici) and _oynatici.current_animation == _hareket_klibi:
+		# Tween'in istediği adımla yolun gerçekten izin verdiği yatay adımı karşılaştır.
+		var fark := position - onceki
+		_oynatici.speed_scale = clampf(Vector2(fark.x, fark.z).length() / metre, 0.0, 1.0)
 
 
 func _yuruyus_taban_hizi() -> float:
