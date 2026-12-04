@@ -50,6 +50,13 @@ static func ac(e: KoyEkrani, onceki_not: String = "") -> void:
 	giris_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	giris_l.add_theme_color_override("font_color", Kabuk.yazi())
 
+	var yerlesim = preload("res://src/dunya/tripo_tezgah_yerlesimi.gd")
+	var kervan_kalemleri: Array = yerlesim.KERVAN_MALLARI.duplicate()
+	for u_tur in GezginTuccarStogu.urunler(y).keys():
+		if not String(u_tur) in kervan_kalemleri:
+			kervan_kalemleri.append(String(u_tur))
+	yerlesim.panel_rafi_ekle(v, kervan_kalemleri, "Kervan Tezgâhı Malları")
+
 	var yanit_l := e._etiket(v, onceki_not if not onceki_not.is_empty() else "Tüccar: 'Hoş geldin muhafız bey! Sürüye koyun, keçi, eşek ya da köye mal gerekirse pazarlık edelim.'", Tema.KUCUK_PX)
 	yanit_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	yanit_l.add_theme_color_override("font_color", Kabuk.BAR_DOLU)

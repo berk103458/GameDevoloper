@@ -15,9 +15,12 @@ static func ac(ekran: Control, panel: Control) -> void:
 	var odak := KapiKameraVurgu.kadraj_hesapla(sahne._gelen.global_position)
 	var kayma := KapiKameraVurgu.kaydirma_bul(kamera, odak, hedef_x)
 	sahne._kamera_gecisi.kaydir(kayma)
+	if panel is HeybePaneli:
+		preload("res://src/dunya/tripo_tezgah_yerlesimi.gd").kapi_masasini_bagla(ekran, panel as HeybePaneli)
 
 
 static func kapat(ekran: Control, kapi_kaymasi: float) -> void:
+	preload("res://src/dunya/tripo_tezgah_yerlesimi.gd").kapi_masasini_temizle(ekran)
 	var sahne: Node = ekran.get("sahne")
 	if sahne != null:
 		sahne._kamera_gecisi.kaydir(kapi_kaymasi)

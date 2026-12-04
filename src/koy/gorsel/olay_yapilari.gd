@@ -44,7 +44,8 @@ static func yukseklik(ad: String, varsayilan: float) -> float:
 
 static func kur(s: KoyYonetimSahnesi, ust: Node3D) -> void:
 	if not _han_var(s):
-		_yerlestir(ust, "pazar_tezgahi", "yapi", PAZAR_BOY, _pazar_yeri(s), Vector3(1.6, PAZAR_BOY, 1.2))
+		var tezgah := _yerlestir(ust, "pazar_tezgahi", "yapi", PAZAR_BOY, _pazar_yeri(s), Vector3(1.6, PAZAR_BOY, 1.2))
+		preload("res://src/dunya/tripo_tezgah_yerlesimi.gd").pazar_tezgahina_yerlestir(tezgah, s.yonetim)
 	_bent(s, ust)
 	var yanik_yer := _yanik_yeri(s)
 	if not yanik_yer.is_empty():
@@ -99,7 +100,7 @@ static func _cevre_dolu(s: KoyYonetimSahnesi, h: Vector2i) -> bool:
 	return false
 
 
-static func _yerlestir(ust: Node3D, ad: String, tur: String, boy: float, yer: Vector3, kutu_boy: Vector3) -> void:
+static func _yerlestir(ust: Node3D, ad: String, tur: String, boy: float, yer: Vector3, kutu_boy: Vector3) -> Node3D:
 	var n: Node3D
 	if Dunya3B.model_var_mi(ad, tur):
 		n = Dunya3B.nesne(ad, boy, tur)
@@ -107,6 +108,7 @@ static func _yerlestir(ust: Node3D, ad: String, tur: String, boy: float, yer: Ve
 		n = _kutu(ad, kutu_boy)
 	n.position = yer
 	ust.add_child(n)
+	return n
 
 
 static func _kutu(ad: String, boy: Vector3) -> Node3D:

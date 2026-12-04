@@ -140,6 +140,8 @@ static func bina_ekle(n: Node3D, tur: String, en: float, derin: float) -> void:
 		esya.rotation.y = deg_to_rad(float(item.get("don", 0.0)))
 		esya.set_meta(&"avlu_esya", true)
 		avlu.add_child(esya)
+		if tur == "han" and ad == "td_a073":
+			preload("res://src/dunya/tripo_tezgah_yerlesimi.gd").pazar_tezgahina_yerlestir(esya, null)
 		if bool(item.get("isik", false)):
 			_sicak_isik_ekle(avlu, esya.position + Vector3(0.0, 0.15, 0.0), tur)
 
@@ -179,6 +181,10 @@ static func cevre_kur(s: KoyYonetimSahnesi, ust: Node3D) -> void:
 		if bool(item.get("isik", false)):
 			_sicak_isik_ekle(kok, esya.position + Vector3(0.0, 0.35, 0.0), "cevre")
 	if preload("res://src/koy/ticaret/ek_hayvan_pazari.gd").tuccar_koyde_mi(s.yonetim):
+		var kervan_yer := Vector3(3.2, 0.0, 29.2)
+		if _yurume_engelli_mi(s, rota, kervan_yer):
+			kervan_yer = s.alan_merkezi(Vector2i(-2, 4 + i * 3), Vector2i.ONE)
+		preload("res://src/dunya/tripo_tezgah_yerlesimi.gd").kervan_tezgahi_kur(kok, s.yonetim, kervan_yer)
 		for t_item in [
 			{"ad": "td_k14", "boy": 1.72, "yer": Vector3(3.6, 0.0, 27.8), "don": -145.0},
 			{"ad": "td_k05", "boy": 1.55, "yer": Vector3(5.6, 0.0, 27.6), "don": -110.0},

@@ -383,3 +383,4 @@ func _on_plan() -> void:
 		sehpa.position = Vector3(2.98, 0.0, 1.05)
 		sehpa.rotation.y = 0.0
 		add_child(sehpa)
+	preload("res://src/dunya/tripo_tezgah_yerlesimi.gd").kapi_masasi_kur(self)

@@ -1,0 +1,45 @@
+{
+  "_aciklama": "Tripo GLB eşya ve animasyon içe aktarma + sahne yerleştirme ayarları",
+  "ice_aktarim": {
+    "nodes/apply_root_scale": true,
+    "nodes/root_scale": 1.0,
+    "meshes/ensure_tangents": true,
+    "meshes/generate_lods": true,
+    "meshes/create_shadow_meshes": true,
+    "meshes/light_baking": 1,
+    "gltf/embedded_image_handling": 1,
+    "gltf/texture_map_mode": 1
+  },
+  "isik_ve_malzeme": {
+    "min_roughness": 0.35,
+    "max_metallic": 0.85,
+    "golge_at": true,
+    "ekstra_cull_margin": 0.5
+  },
+  "esyalar": {
+    "odun":        {"hedef_boy_m": 0.28, "azami_ayak_m": [0.36, 0.28], "renk": "#6d4b2f"},
+    "tas":         {"hedef_boy_m": 0.24, "azami_ayak_m": [0.30, 0.30], "renk": "#7d8287"},
+    "gida":        {"hedef_boy_m": 0.28, "azami_ayak_m": [0.32, 0.32], "renk": "#a97d42"},
+    "kereste":     {"hedef_boy_m": 0.22, "azami_ayak_m": [0.42, 0.26], "renk": "#8b633c"},
+    "kurk":        {"hedef_boy_m": 0.24, "azami_ayak_m": [0.34, 0.30], "renk": "#6e4e3a"},
+    "saman":       {"hedef_boy_m": 0.26, "azami_ayak_m": [0.34, 0.34], "renk": "#b89c52"},
+    "akce":        {"hedef_boy_m": 0.12, "azami_ayak_m": [0.18, 0.18], "renk": "#c8cdd4"},
+    "arpa":        {"hedef_boy_m": 0.30, "azami_ayak_m": [0.28, 0.28], "renk": "#b39b72"},
+    "bakir":       {"hedef_boy_m": 0.20, "azami_ayak_m": [0.24, 0.24], "renk": "#b8683a"},
+    "ekmek":       {"hedef_boy_m": 0.14, "azami_ayak_m": [0.24, 0.18], "renk": "#b07a3e"},
+    "hancer":      {"hedef_boy_m": 0.10, "azami_ayak_m": [0.34, 0.14], "renk": "#9aa3ad"},
+    "ilac":        {"hedef_boy_m": 0.20, "azami_ayak_m": [0.16, 0.16], "renk": "#5a826c"},
+    "kumas":       {"hedef_boy_m": 0.18, "azami_ayak_m": [0.32, 0.20], "renk": "#7c3b3b"},
+    "ok":          {"hedef_boy_m": 0.12, "azami_ayak_m": [0.38, 0.18], "renk": "#7a5634"},
+    "tohum":       {"hedef_boy_m": 0.22, "azami_ayak_m": [0.22, 0.22], "renk": "#8b7245"},
+    "tuz":         {"hedef_boy_m": 0.22, "azami_ayak_m": [0.22, 0.22], "renk": "#deddd6"},
+    "yuzuk":       {"hedef_boy_m": 0.08, "azami_ayak_m": [0.12, 0.12], "renk": "#d4b054"},
+    "demir_parca": {"hedef_boy_m": 0.18, "azami_ayak_m": [0.26, 0.22], "renk": "#697178"},
+    "deri":        {"hedef_boy_m": 0.18, "azami_ayak_m": [0.32, 0.24], "renk": "#5a3a26"},
+    "baharat":     {"hedef_boy_m": 0.20, "azami_ayak_m": [0.22, 0.22], "renk": "#9e512d"},
+    "sargi":       {"hedef_boy_m": 0.16, "azami_ayak_m": [0.24, 0.20], "renk": "#d6d0c4"},
+    "afyon":       {"hedef_boy_m": 0.20, "azami_ayak_m": [0.18, 0.18], "renk": "#4f6f3c"},
+    "kalkan":      {"hedef_boy_m": 0.28, "azami_ayak_m": [0.34, 0.34], "renk": "#6e5438"},
+    "zirh":        {"hedef_boy_m": 0.30, "azami_ayak_m": [0.32, 0.28], "renk": "#747c85"}
+  }
+}

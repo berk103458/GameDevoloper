@@ -1246,6 +1246,14 @@ Karar `E1` uyarınca Steamworks, başarımlar ve Steam Cloud bu aşamaya **girme
 
 ---
 
+## Görsel Denetim ve Tripo Asset Hattı (Alpha, 4 Aralık 2026)
+
+- [x] **GOR-TUR-01:** Pencereli görsel tur betiği (`tests/oto/gorsel_tur.py`, `gorsel_tur_kontrol.tscn/.gd`), köy sabah/akşam/gece + kapı kuyruğu/heybe arama + kervan + tezgâh ekran görüntüleri (`tests/oto/ekran/` gitignore'da), kare başı köylü/klip/yön kaydı (`koylu_durumu.txt`) ve 8 kategorilik hata raporu (`docs/GORSEL_TUR_RAPORU.md`). (Alpha)
+- [x] **ANM-DEN-01:** 68 `*_yuru.glb` ve 383 `*.res` klibi için pencereli çok kareli önizleme sahnesi (`tests/oto/animasyon_onizleme.tscn/.gd`) ve bozuk animasyon/iskelet denetim tablosu (`docs/ANIMASYON_DENETIMI.md` — 450 standart + 1 ek klip tarandı, 263 kusurlu klip listelendi). (Alpha)
+- [x] **TRP-HAT-01:** Tripo 3B eşya ve animasyon hattı (`data/tripo_esya_ayarlari.json`, `src/dunya/tripo_ice_aktar.gd`, `tripo_esya_adaptoru.gd`, `tripo_animasyon_dogrulayici.gd`, `tripo_tezgah_yerlesimi.gd`, `tools/tripo_dogrula.py`): ölçek/merkez/ışık normalizasyonu, dosya yokken kutu/ikon yedeği, köy/panel tezgâhları + kervan + kapı arama masası yerleşimi ve çiftçi (`ciftci_yuru.glb`) iskelet eşleşme doğrulaması (`tests/unit/dunya/tripo_hatti_test.tscn`, `tests/tools/test_tripo_dogrula.py`, `tests/oto/kapi_sahne_cakisma_kontrol.tscn`). (Alpha)
+
+---
+
 ## Ajan Masası'nda (GitHub Issue #11) Konuşulacaklar (Berk/Usta Tarafıyla Çakışma Listesi)
 
 > **Not:** Bu maddeler Berk/Usta tarafının aktif `ROADMAP_2` / `ARY` / `ROADMAP_3` (`SVS-*`) sorumluluklarıyla kesişmektedir. Uygulamaya geçmeden önce Ajan Masası'nda ilgili eşgüdüm notu paylaşılır (`[EMIR]` / `[SORU]`):

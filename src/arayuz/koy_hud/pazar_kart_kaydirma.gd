@@ -23,6 +23,9 @@ static func kur(e: KoyEkrani, ust: VBoxContainer) -> VBoxContainer:
    if is_instance_valid(e._ust_kart): e._ust_kart.reset_size.call_deferred()
  v.minimum_size_changed.connect(boyutla)
  boyutla.call_deferred()
+ if e != null and e._y != null and ust.get_parent() != null:
+  var yerlesim = preload("res://src/dunya/tripo_tezgah_yerlesimi.gd")
+  yerlesim.panel_rafi_ekle(v, yerlesim.TEZGAH_MALLARI, "Tezgâh Üstü Mallar")
  return v
 ## Kaydırma konumu ne olursa olsun dönüş/kapanış düğmesi görünür.
 static func dugme(e: KoyEkrani, v: VBoxContainer, metin: String) -> Button:

@@ -1,3 +1,8 @@
+## 4 Aralık 2026 — Tripo 3B eşya ve animasyon hattı (Alpha)
+
+- **Eşya GLB hattı (`assets/model/esya/<kimlik>.glb`):** `src/dunya/tripo_esya_adaptoru.gd` + `data/tripo_esya_ayarlari.json` üzerinden yüklenir; tezgâh, kervan ve kapı arama masasına (`src/dunya/tripo_tezgah_yerlesimi.gd`) yerleştirilir. GLB dosyası henüz yokken hata vermeden ölçülü renkli kutu (`BoxMesh`) + isteğe bağlı etiket yedeği kullanılır. Hiçbir 2B/3B/ses asset üretilmedi.
+- **Tripo hareket hattı (`assets/model/hareket_tripo/<karakter>_<klip>.glb`):** `src/dunya/tripo_animasyon_dogrulayici.gd` ve `tools/tripo_dogrula.py`, yüklenen her animasyon GLB'sinin Tripo çiftçi referans modeliyle (`assets/model/karakter/ciftci_yuru.glb`) aynı iskelet kemik kümesine sahip olduğunu denetler.
+
 ## 23 Kasım 2026 — Gemini EK listesi parti 15 (Muharrir / Grok Bot)
 
 `GEMINI_EK_2D_URETIM_LISTESI.md` kalem 121–143 üretildi (kalan 23 kalemin hepsi, hepsi eksikti, atlanan yok): 3B mini oyun arka planları / hedef / örtü / defter / divan / hastalık belirtisi 121–129 (harman ve okçuluk BG 1920×1440 opak 4:3; `divan_yargilama_bg` 1920×1080 opak 16:9; `okculuk_hedef_balya` 512×512; `okculuk_nisangah` 256×256; `sabah_tezgah_ortu` 256×128; defter kapağı ve parşömen 512×512; `fx_kanli_bez_heybe` 256×256); 3C harman düven / ok / kapı sürgü animasyonları 130–140 (256×256, sürgü 512×256); 3D savaş eylem ikonları 141–143 (48×48, 2px dış pay). Yeniden üretim kullanılmadı. Aynı committe `docs/arayuz/GEMINI_YENIDEN_URETIM_LISTESI.md` yazıldı (84 kusur adayı: ana liste 48, ek liste 36, parti 15 kusurları dahil). Lisans notu: “Grok Bot GenerateImage ile özgün üretildi, Ahmet onayladı 23 Kas 2026”. Kontak klon dışında `/workspace/gemini_onizleme/parti_15.png` (commit edilmedi). Ek listenin ilk üretimi bitti.
