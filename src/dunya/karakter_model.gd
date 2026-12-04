@@ -40,6 +40,7 @@ var _rota_ilerlemesi := 0.0
 var _parcalar: Array[GeometryInstance3D] = []
 var _gorunurluk := 1.0
 var _gorunurluk_tween: Tween
+var _gorunurluk_hedefi := 1.0
 var _taban_yuru_hizi := 1.35
 
 ## Klip dosyalarından çıkarılan animasyonlar (yol → Animation); aynı karakterin kopyaları paylaşır.
@@ -523,17 +524,31 @@ func mevcut_gorunurluk() -> float:
 	return _gorunurluk
 
 
+## Önceki solma sürüyorsa güncel görünürlükten başlar.
 func gorunurluk_gecis(hedef: float, sure: float = 1.6) -> void:
 	hedef = clampf(hedef, 0.0, 1.0)
-	if _gorunurluk_tween != null and _gorunurluk_tween.is_valid():
-		_gorunurluk_tween.kill()
 	if not is_inside_tree() or sure <= 0.01:
+		if _gorunurluk_tween != null and _gorunurluk_tween.is_valid():
+			_gorunurluk_tween.kill()
 		gorunurluk(hedef)
 		return
-	var baslangic := _gorunurluk
+	if _gorunurluk_tween != null and _gorunurluk_tween.is_running():
+		if is_equal_approx(hedef, _gorunurluk_hedefi):
+			await _gorunurluk_tween.finished
+			return
+		_gorunurluk_tween.kill()
+	if is_equal_approx(hedef, _gorunurluk):
+		return
+	_gorunurluk_hedefi = hedef
+	_parcalar.clear()
 	_gorunurluk_tween = create_tween()
-	_gorunurluk_tween.tween_method(gorunurluk, baslangic, hedef, sure)
+	_gorunurluk_tween.tween_method(gorunurluk, _gorunurluk, hedef, sure)
 	await _gorunurluk_tween.finished
+
+
+func solarak_sil(sure: float) -> void:
+	await gorunurluk_gecis(0.0, sure)
+	queue_free()
 
 
 ## Görünürlük 0..1: uzakta sise karışan ya da sisten çıkan kişi ani belirmez, yavaşça görünür olur.
@@ -546,13 +561,14 @@ func gorunurluk(deger: float) -> void:
 		for n in find_children("*", "GeometryInstance3D", true, false):
 			_parcalar.append(n as GeometryInstance3D)
 		for n in find_children("*", "OmniLight3D", true, false):
-			n.set_meta("taban", (n as OmniLight3D).light_energy)
+			if not n.has_meta(&"solma_taban_enerjisi"):
+				n.set_meta(&"solma_taban_enerjisi", (n as OmniLight3D).light_energy)
 	for p in _parcalar:
 		if is_instance_valid(p):
 			p.transparency = 1.0 - deger
 			p.visible = deger > 0.01
 	for n in find_children("*", "OmniLight3D", true, false):
-		(n as OmniLight3D).light_energy = float(n.get_meta("taban", 1.0)) * deger
+		(n as OmniLight3D).light_energy = float(n.get_meta(&"solma_taban_enerjisi", 1.0)) * deger
 
 
 ## Yürüme animasyonunun izlerini kullanarak dinlenme pozunda duran döngülü "bekle" animasyonu kurar.

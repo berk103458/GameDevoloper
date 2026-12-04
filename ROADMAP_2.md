@@ -7,6 +7,7 @@ Bu dosya ROADMAP 2’nin tek ve geçerli kopyasıdır (11 Ekim 2026, Muharrir bi
 ## Köylü hareketi ve görünürlüğü (Kalfa, 4 Aralık 2026)
 
 - [x] 1. **Yön dönüşünü birleştir.** Yürüyüş ve varışta modelin ayak kemiklerinden bulunan ön eksen izlenir. Köylü hedefe kısa bir dönüşle yönelir. (Kalfa)
+- [x] 2. **Köy ve kapı figürlerini solarak değiştir.** Köylüler ve kapı kuyruğu kademeli görünür. Ayrılan ve değiştirilen modeller solma tamamlandığında silinir. (Kalfa)
 
 ## Eklenti bağları (Cursor, 20 Kasım 2026)
 

@@ -24,6 +24,7 @@ const KUYRUK_ARA := 0.016
 const KATILMA_UZAKLIGI := 6
 ## Sisten çıkma / sise karışma süresi (s).
 const BELIRME_SURESI := 1.6
+const YAKIN_SOLMA_SURESI := 0.35
 const ICERI := Vector3(1.9, 0.0, 2.5)
 ## Reddedilen kuyruğun solundan yürür (kuyruğun içinden geçmez); bu yol parametresinde sise karışıp gider.
 const DONUS_YANI := -1.9
@@ -111,15 +112,19 @@ func _process(delta: float) -> void:
 ## (kuyruğun başındakiyle aynı olmalı; değilse — kuyruk kurulmadıysa — sisten yeni biri gelir).
 func gelen_yaklas(model_adi: String) -> void:
 	if _gelen != null:
-		_gelen.queue_free()
+		_gelen.yurumeyi_durdur()
+		_gelen.solarak_sil(YAKIN_SOLMA_SURESI)
 		_gelen = null
 	var bastaki: KarakterModel = null
 	if not _kuyruktakiler.is_empty() and _kuyruk_adlari[0] != model_adi:
 		# Kuyruk gecenin listesiyle kayışmışsa baştaki, gelecek kişinin modeliyle yerinde değiştirilir.
 		var yeni := Dunya3B.karakter(model_adi)
 		yeni.transform = _kuyruktakiler[0].transform
+		yeni.gorunurluk(0.0)
 		add_child(yeni)
-		_kuyruktakiler[0].queue_free()
+		yeni.gorunurluk_gecis(1.0, YAKIN_SOLMA_SURESI)
+		_kuyruktakiler[0].yurumeyi_durdur()
+		_kuyruktakiler[0].solarak_sil(YAKIN_SOLMA_SURESI)
 		_kuyruktakiler[0] = yeni
 		_kuyruk_adlari[0] = model_adi
 	if not _kuyruktakiler.is_empty():
@@ -130,8 +135,8 @@ func gelen_yaklas(model_adi: String) -> void:
 		KapiFirtinaKuyrugu.uzaktakini_al(self)
 		bastaki = Dunya3B.karakter(model_adi)
 		bastaki.position = BASLANGIC + Vector3(0, KapiManzarasi.yukseklik(BASLANGIC.x, BASLANGIC.z), 0)
-		add_child(bastaki)
 		bastaki.gorunurluk(0.0)
+		add_child(bastaki)
 		_belir(bastaki, 1.0)
 	_gelen = bastaki
 	# Bastaki yerinden ayrılır ayrılmaz arkası kıpırdar; gelen yürürken kuyruk da ilerler.
@@ -145,7 +150,8 @@ func gelen_yaklas(model_adi: String) -> void:
 ## yolda sıra hâlinde durur, gerisi uzakta bekler. Önceki kuyruk varsa kaldırılır.
 func kuyruk_doldur(adlar: Array) -> void:
 	for k in _kuyruktakiler:
-		k.queue_free()
+		k.yurumeyi_durdur()
+		k.solarak_sil(YAKIN_SOLMA_SURESI)
 	_kuyruktakiler.clear()
 	_kuyruk_yerleri.clear()
 	_kuyruk_adlari.clear()
@@ -158,9 +164,11 @@ func kuyruk_doldur(adlar: Array) -> void:
 		var k := Dunya3B.karakter(ad)
 		k.position = kuyruk_yeri(i)
 		k.scale = Vector3.ONE * preload("res://src/dunya/karakter_gorunum_cesitliligi.gd").boy_carpani(i + 17)
+		k.gorunurluk(0.0)
+		k.bak(kuyruk_yeri(i - 1) + _sapma(i))
 		add_child(k)
 		KarakterBeklemeCesitliligi.uygula(k, i + 1)
-		k.bak(kuyruk_yeri(i - 1) + _sapma(i))
+		k.gorunurluk_gecis(1.0, YAKIN_SOLMA_SURESI)
 		_kuyruktakiler.append(k)
 		_kuyruk_adlari.append(ad)
 		_kuyruk_yerleri.append(k.position)
@@ -190,8 +198,8 @@ func _kuyruk_ilerle() -> void:
 		var ad: String = _bekleyenler.pop_front()
 		var k := Dunya3B.karakter(ad)
 		k.position = kuyruk_yeri(_kuyruktakiler.size() + KATILMA_UZAKLIGI)
-		add_child(k)
 		k.gorunurluk(0.0)
+		add_child(k)
 		_kuyruktakiler.append(k)
 		_kuyruk_adlari.append(ad)
 		_kuyruk_yerleri.append(k.position)
@@ -210,6 +218,8 @@ func _yerine_yuru(k: KarakterModel, gecikme: float) -> void:
 		var t := create_tween()
 		t.tween_property(k, "rotation:x", 0.0, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		await t.finished
+		if not is_instance_valid(k) or not _kuyruktakiler.has(k):
+			return
 	var hedef := kuyruk_yeri(_kuyruktakiler.find(k))
 	if k.mevcut_gorunurluk() < 0.99 or k.position.distance_to(hedef) > 2.5:
 		_belir(k, 1.0)
@@ -288,7 +298,7 @@ func _ayril(g: KarakterModel, kaldi: bool, tehlikeli: bool = true) -> void:
 				_belir(g, 0.0)
 			await g.yuru(noktalar[i])
 	if is_instance_valid(g):
-		g.queue_free()
+		await g.solarak_sil(YAKIN_SOLMA_SURESI)
 
 
 ## Kameranın bakış noktası ve görüş açısı (sıra olayında kuyruğa döner).
@@ -378,7 +388,7 @@ func sira_olayi_bitir(anahtar: String, etki: Dictionary) -> void:
 				_belir(k, 0.0)
 				await k.yuru(k.position + Vector3(0, 0, -16.0), 1.6)
 				if is_instance_valid(k):
-					k.queue_free()
+					await k.solarak_sil(YAKIN_SOLMA_SURESI)
 		"panik":
 			for k in _kuyruktakiler:
 				k.bak(Vector3(0, 0, 10))

@@ -3,6 +3,7 @@ class_name KoyHalkHareketi
 extends Node
 
 const ADIM_TEKRAR_SURESI := 0.25
+const HALK_SOLMA_SURESI := 0.35
 const SAHNE_AYARI: Dictionary = preload("res://data/ayarlar/sahne.json").data
 
 var sahne: KoyYonetimSahnesi
@@ -76,28 +77,21 @@ func yenile() -> void:
 	var kalan := {}
 	for k in sahne.yonetim.koylular.slice(0, KoyYonetimSahnesi.AZAMI_KOYLU):
 		kalan[k.id] = true
-		if not modeller.has(k.id):
+		var eski: KarakterModel = modeller.get(k.id)
+		var temel_ad := Dunya3B.karakter_adi(k.adli_id, k.portre, k.sinif)
+		var ad := KarakterGorunumCesitliligi.koy_modeli(k, temel_ad)
+		if eski == null:
 			var m := sahne.yonetim.a.meydan
 			var tercih := m.position + Vector2i(k.id % m.size.x, (k.id / m.size.x) % m.size.y)
 			var h := KoyRotaAraligi.bos_hucre(self, tercih)
 			if h.x < 0:
 				continue
-			var temel_ad := Dunya3B.karakter_adi(k.adli_id, k.portre, k.sinif)
-			var cesit := preload("res://src/dunya/karakter_gorunum_cesitliligi.gd")
-			var f := Dunya3B.karakter(cesit.koy_modeli(k, temel_ad), temel_ad)
-			f.position = _konum(h)
-			f.scale = Vector3.ONE * cesit.boy_carpani(k.id)
-			sahne._halk.add_child(f)
-			f.gorunurluk(0.0)
-			f.gorunurluk_gecis(1.0, 0.35)
-			f.set_meta("koylu_id", k.id)
-			modeller[k.id] = f
-			KarakterBeklemeCesitliligi.uygula(f, k.id)
-			preload("res://src/koy/gorsel/acilis_hane_gorunumu.gd").kur(f, k)
-			preload("res://src/koy/gorsel/koylu_durum_belirteci.gd").guncelle(f, k, faz_adi == &"gece")
-			preload("res://src/koy/gorsel/koy_gunluk_canlilik.gd").uygula(f, k, sahne.yonetim, faz_adi, sahne.alan_merkezi(m.position, m.size))
+			var olcek := Vector3.ONE * KarakterGorunumCesitliligi.boy_carpani(k.id)
+			var f := _aktor_ekle(k, ad, temel_ad, Transform3D(Basis.from_scale(olcek), _konum(h)))
 			_durum[k.id] = {"yol": [], "adim": 0, "bekle": 0.0, "dinlen": false, "is": false, "bak": f.position, "devriye_i": k.id, "devriye": false}
-		HazirKarakterler.gorunumu_yenile(self, k)
+		elif String(eski.get_meta("koy_model_istegi", "")) != ad:
+			_aktor_ekle(k, ad, temel_ad, eski.transform)
+			_aktoru_ayir(eski)
 		var aktor: KarakterModel = modeller[k.id]
 		aktor.rota_adimi = KoyRotaAraligi.adim.bind(self, aktor)
 		_iste(k.id)
@@ -106,13 +100,38 @@ func yenile() -> void:
 			var silinecek: KarakterModel = modeller[id]
 			modeller.erase(id)
 			_durum.erase(id)
-			_yumusak_kaldir(silinecek)
+			_aktoru_ayir(silinecek)
 	MuhafizDonanimi.yenile(self)
 	KonuslanmaDonanimi.yenile(self)
 	CobanSurusu.yenile(self)
 	KurtSurusu.yenile(self)
 	HalkAgaci.bagla(self)
 	IhtiyacPlani.bagla(self)
+
+
+func _aktor_ekle(k: Koylu, ad: String, temel_ad: String, donusum: Transform3D) -> KarakterModel:
+	var f := Dunya3B.karakter(ad, temel_ad)
+	f.transform = donusum
+	f.set_meta("koylu_id", k.id)
+	f.set_meta("koy_model_istegi", ad)
+	sahne._halk.add_child(f)
+	modeller[k.id] = f
+	KarakterBeklemeCesitliligi.uygula(f, k.id)
+	preload("res://src/koy/gorsel/acilis_hane_gorunumu.gd").kur(f, k)
+	preload("res://src/koy/gorsel/koylu_durum_belirteci.gd").guncelle(f, k, faz_adi == &"gece")
+	var m := sahne.yonetim.a.meydan
+	preload("res://src/koy/gorsel/koy_gunluk_canlilik.gd").uygula(f, k, sahne.yonetim, faz_adi, sahne.alan_merkezi(m.position, m.size))
+	f.gorunurluk(0.0)
+	f.gorunurluk_gecis(1.0, HALK_SOLMA_SURESI)
+	return f
+
+
+func _aktoru_ayir(f: KarakterModel) -> void:
+	f.remove_meta("koylu_id")
+	f.yurumeyi_durdur()
+	f.rota_adimi = Callable()
+	f.solarak_sil(HALK_SOLMA_SURESI)
+
 
 ## Gece eve; akşam meydana; gündüz iş ve kısa dinlenme döngüsüne geçer.
 func faz(ad: StringName) -> void:
@@ -424,15 +443,3 @@ func _adim(id: int) -> void:
 
 func _konum(h: Vector2i) -> Vector3:
 	return sahne.alan_merkezi(h, Vector2i.ONE)
-
-
-func _yumusak_kaldir(f: KarakterModel) -> void:
-	if not is_instance_valid(f):
-		return
-	f.yurumeyi_durdur()
-	if not f.is_inside_tree():
-		f.queue_free()
-		return
-	await f.gorunurluk_gecis(0.0, 0.35)
-	if is_instance_valid(f):
-		f.queue_free()
