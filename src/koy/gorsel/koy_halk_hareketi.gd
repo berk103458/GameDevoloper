@@ -199,7 +199,14 @@ func _process(delta: float) -> void:
 					OduncuRutini.varis(f, d.get("oduncu", false) and int(d.get("oduncu_i", 0)) == 0)
 					SulamaRutini.varis(f, d.get("sulama", false) and int(d.get("sulama_i", 0)) == 1)
 					f.bak(d.bak)
-					f.calis(&"isin" if d.get("ates_basi", false) else (StringName(d.get("zanaat_hareket", "calis")) if d.is else &""))
+					var hareket := &""
+					if d.get("ates_basi", false):
+						hareket = &"isin"
+					elif d.get("devriye", false):
+						hareket = &"nobet"
+					elif d.is:
+						hareket = StringName(d.get("zanaat_hareket", "calis"))
+					f.calis(hareket)
 					d.bekle = 0.0
 			elif _sikisti(f, d, delta):
 				f.yurumeyi_durdur()

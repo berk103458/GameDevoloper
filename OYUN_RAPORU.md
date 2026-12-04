@@ -5,6 +5,9 @@
 3. **Koşu kliplerini ve yürüyüş yedeğini bağla.** Usta, nalbur, silah tüccarı ve Sorhan’ın karısı koşu klibini kullanır. Koşu klibi bulunmadığında yürüyüş klibi hızlanır. Hareket birim testi ve sinsi gece sahnesi geçti. Dört gerçek koşu klibi ile eksik klipte hızlanan yürüyüş ayrıca ölçüldü.
 4. **Köylü rotası parçalarını kesintisiz ilerlet.** Ara duraklar bekleme pozuna geçmeden aşılır. Yatay tolerans ara noktalarda 6 cm, son durakta 3 cm. Yol kesilirse rota yeniden hesaplanır. Hareket ve köy rotası birim testleri, köy hareketi, zemin navigasyonu ve muhafız devriyesi sahneleri geçti.
 5. **Klip temposunu kökün yatay hızına uyarla.** Eğim ve kalabalık adımı yavaşlattığında animasyon temposu gerçekleşen yatay harekete uyar. Çocuk modelinin kısa adımlı yürüyüş klibi ayrı kalibre edildi. Hareket birim testi ve köy hareketi sahnesi geçti. CHR_006 en çok 5,4 cm kaydı, 15 cm sınırının altında. Ayak sahnesi çiftçide taban sürümünde de görülen 9/10 temas sayısında durdu. SAH-21 testi düz ve eğimli yolda aynı klip temposunu bekliyor.
+6. **Uyumlu iskeletlerde ortak hareketleri aç.** Kişisel klip önce aranır. Uyumlu iskeletler ortak orak, oturma, nöbet ve diğer hareketlere erişir. Alpha’nın ekleyeceği dosyalar yoksa mevcut duruş sürer. Hareket birim testi, muhafız devriyesi, zanaat tezgâhı, ortak klip ve kapı geçişi ölçümü ile oyun açılışı geçti. Köy yönetimi birim testi ve GdPlanningAI editör importu taban sürümünde de hata verdi.
+
+Güncel dalda Alpha’nın Tripo klasörü ve Gemini’nin görünüm çeşitliliğiyle birleştirildi. Kapı sırasındaki hava animasyonu aktif dönüşü kesmez. Yeniden doğrulamada hareket birim testi, köy rotası, tam ayak zemini, karakter ömrü, kapı kadrajı, muhafız devriyesi, zanaat ve oyun açılışı geçti. Dalın başvurduğu yerel Godot AI eklentisi doğrulama kopyasına kuruldu.
 
 ## 2026-12-04 — Görsel Tur, Animasyon Denetimi ve Tripo Asset Hattı (Alpha)
 

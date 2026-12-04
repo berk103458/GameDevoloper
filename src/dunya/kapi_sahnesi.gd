@@ -105,7 +105,13 @@ func _process(delta: float) -> void:
 		var taban: float = l.get_meta("taban")
 		# Meşale titremesi: sert adımlar, yumuşak değil (ışık alanı canlı kalır).
 		l.light_energy = taban * (0.88 + 0.12 * sin(_zaman * 9.0 + i * 2.1) * sin(_zaman * 3.3 + i))
-	preload("res://src/dunya/kapi_kuyruk_canliligi.gd").uygula(_kuyruktakiler, _zaman, gece)
+	var duragan := _kuyruktakiler.duplicate()
+	for i in duragan.size():
+		var kisi := _kuyruktakiler[i]
+		if is_instance_valid(kisi) and (kisi.donuyor_mu() or kisi.hareket_bandi() != "dur"):
+			kisi.remove_meta(&"kuyruk_temel_rot_y")
+			duragan[i] = null
+	KapiKuyrukCanliligi.uygula(duragan, _zaman, gece > 0)
 
 
 ## Sıradaki kişi kuyruğun başından çıkıp kapıya yürür; arkadakiler birer yer ilerler. `model_adi`: gelenin modeli
@@ -169,6 +175,7 @@ func kuyruk_doldur(adlar: Array) -> void:
 		add_child(k)
 		KarakterBeklemeCesitliligi.uygula(k, i + 1)
 		k.gorunurluk_gecis(1.0, YAKIN_SOLMA_SURESI)
+		k.calis(&"kapi_bekle")
 		_kuyruktakiler.append(k)
 		_kuyruk_adlari.append(ad)
 		_kuyruk_yerleri.append(k.position)
@@ -213,7 +220,7 @@ func _yerine_yuru(k: KarakterModel, gecikme: float) -> void:
 		await get_tree().create_timer(gecikme).timeout
 	if not is_instance_valid(k) or not _kuyruktakiler.has(k):
 		return
-	if absf(k.rotation.x) > 0.01:
+	if absf(k.rotation.x) > 0.1:
 		# Bayılıp yerde kalan: önce doğrulur.
 		var t := create_tween()
 		t.tween_property(k, "rotation:x", 0.0, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -227,6 +234,7 @@ func _yerine_yuru(k: KarakterModel, gecikme: float) -> void:
 	var j := _kuyruktakiler.find(k)
 	if j >= 0 and k.position.distance_to(kuyruk_yeri(j)) < 0.05:
 		k.don(kuyruk_yeri(j - 1) + _sapma(j))
+		k.calis(&"kapi_bekle")
 
 
 ## Görünürlüğü `hedef`e `BELIRME_SURESI` içinde götürür (sisten çıkma / sise karışma).

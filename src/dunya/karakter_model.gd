@@ -1,8 +1,7 @@
 ## Yürüyebilen karakter: Meshy iskeletli modeli, yürüme animasyonu ve durma animasyonu.
 ## Durma: dinlenme pozundan kurulan "bekle" animasyonu + DurusDuzeltici (nefes, ağırlık aktarma, bakış).
 ## DurusDuzeltici her iki durumda da kolları indirir, bileği düzeltir ve avucu bacağa çevirir.
-## Meshy hareketleri: `<ad>_<hareket>.glb` varsa (bekle, konus, sevinc, ofke, panik, gergin) animasyonu kitaplığa
-## eklenir ve prosedürel hareketin yerine o oynar; bekleme dışındaki kliplerde DurusDuzeltici susar (kolları klip belirler).
+## Kişisel hareket klibi önce aranır. Ortak klipler yalnız uyumlu iskelette ve istenince yüklenir.
 ## Üretim: tools/model/meshy_uret.py (hareket adları tools/model/chr_istemleri.py).
 class_name KarakterModel
 extends Node3D
@@ -14,7 +13,21 @@ const COCUK_YURUYUS_TABAN_HIZI := 1.04
 ## Bekleme ve diğer hareketlere geçiş süresi (s).
 const GECIS := 0.3
 const HAREKETLER := ["bekle", "konus", "sevinc", "ofke", "panik", "gergin", "kos"]
-const DONGULU := ["bekle", "konus", "gergin", "kos"]
+const ORTAK_ISKELET_ACISI := deg_to_rad(45.0)
+const ORTAK_KLIPLER := {
+	"orak": "orak", "otur": "otur", "nobet": "nobet",
+	"capa": "capa", "ek": "ek", "hasat": "orak", "tasi": "tasi", "kapi_bekle": "kapi_bekle",
+	"cekic_vurma": "cekic_vurma", "firin_kuregi": "firin_kuregi", "kar_kureme": "kar_kureme",
+	"isinma": "isinma", "buzulme": "buzulme", "dus": "dus", "kavga": "kavga", "saldir": "saldir",
+	"idle_agirlik": "idle_agirlik", "idle_bakis": "idle_bakis", "idle_nefes": "idle_nefes",
+	"sinsi_yuru": "sinsi_yuru", "temkinli_bekle": "temkinli_bekle", "yagmur_yuru": "yagmur_yuru",
+}
+const IS_KLIPLERI := {"dov": "cekic_vurma", "pisir": "firin_kuregi", "isin": "isinma"}
+const DONGULU := [
+	"bekle", "konus", "gergin", "kos", "orak", "otur", "nobet", "capa", "ek", "hasat", "tasi",
+	"kapi_bekle", "cekic_vurma", "firin_kuregi", "kar_kureme", "isinma", "buzulme", "idle_agirlik",
+	"idle_bakis", "idle_nefes", "sinsi_yuru", "temkinli_bekle", "yagmur_yuru",
+]
 ## Bir klip dosyasının izlerinin en az bu payı bu iskelette çözülmeli; yoksa klip alınmaz.
 const IZ_ESIGI := 0.8
 ## Dönüş süresi (s): yürümeye başlarken ve bir şeye bakarken gövde bu sürede döner.
@@ -26,6 +39,10 @@ var _duzeltici: DurusDuzeltici
 var _bekleme_hedef := 1.0
 ## Yüklenen Meshy hareketleri: hareket adı → kitaplıktaki animasyon adı (`m_<hareket>`).
 var _klipler: Dictionary = {}
+var _klip_aramalari: Dictionary = {}
+var _klip_modeli := ""
+var _iskelet: Skeleton3D
+var _is_klibi := ""
 var _duzeltici_hedef := 1.0
 var _klip_sirasi := 0
 ## Süren yürüyüş: yeni bir yürüyüş eskisini keser (iki hareket aynı anda konumu çekiştirmez).
@@ -72,6 +89,8 @@ func kur(model: Node3D, ad: String = "") -> void:
 		return
 	var sk := model.find_children("*", "Skeleton3D", true, false)
 	var iskelet: Skeleton3D = sk[0] as Skeleton3D if not sk.is_empty() else null
+	_iskelet = iskelet
+	_klip_modeli = ad
 	if iskelet != null:
 		_model_on_acisi = _model_onunu_bul(iskelet)
 	var yuru_anim := _oynatici.get_animation(_anim)
@@ -263,12 +282,21 @@ func dur() -> void:
 		preload("res://src/dunya/guvenli_karakter_animasyonu.gd").dur(_oynatici, _anim, GECIS)
 
 
-## Sürekli iş hareketini açar/kapatır (&"calis" ya da &"").
+## Sürekli hareket isteği. Uygun klip yoksa mevcut prosedürel hareketi korur.
 func calis(ad: StringName) -> void:
 	if _duzeltici != null:
-		_duzeltici.surekli = ad
+		_duzeltici.surekli = &"calis" if ad == &"hasat" else ad
 		if ad == &"":
 			_duzeltici.duygu = &""
+	var klip: String = IS_KLIPLERI.get(String(ad), String(ad))
+	if klip in DONGULU and hareket_var(klip):
+		_is_klibi = _klipler[klip]
+		_klip_oynat(klip)
+		return
+	if not _is_klibi.is_empty():
+		if is_instance_valid(_oynatici) and _oynatici.current_animation == _is_klibi:
+			dur()
+		_is_klibi = ""
 
 
 ## Anlık duygu hareketi (&"sevinc" / &"ofke" / &"panik"); süresi kadar bekler.
@@ -313,6 +341,8 @@ func gergin() -> void:
 
 ## Bu hareketin Meshy klibi yüklü mü.
 func hareket_var(ad: String) -> bool:
+	if ORTAK_KLIPLER.has(ad) and not _klip_aramalari.has(ad):
+		_hareketi_yukle(_klip_modeli, ad)
 	return is_instance_valid(_oynatici) and _klipler.has(ad) and preload("res://src/dunya/guvenli_karakter_animasyonu.gd").var_mi(_oynatici, _klipler[ad])
 
 
@@ -329,38 +359,116 @@ func _klip_oynat(ad: String) -> int:
 	return _klip_sirasi
 
 
-## `<ad>_<hareket>.glb` dosyalarındaki animasyonu bu oynatıcının kitaplığına ekler. İzleri bu iskelette
-## çözülmeyen klip alınmaz (başka bir iskeletten gelmiş olabilir).
 func _klipleri_yukle(ad: String) -> void:
-	if _oynatici == null:
+	for hareket: String in HAREKETLER:
+		_hareketi_yukle(ad, hareket)
+
+
+func _hareketi_yukle(ad: String, hareket: String) -> void:
+	_klip_aramalari[hareket] = true
+	if not is_instance_valid(_oynatici):
 		return
 	var kok := _oynatici.get_node_or_null(_oynatici.root_node)
 	if kok == null:
 		return
-	var kitap: AnimationLibrary = _oynatici.get_animation_library(&"") if _oynatici.has_animation_library(&"") else null
-	if kitap == null:
+	var anim: Animation
+	var iskelete_uyarla := false
+	if not ad.is_empty():
+		var kisisel_yol := Dunya3B.hareket_yolu(ad, hareket)
+		if not kisisel_yol.is_empty():
+			anim = _klip_al(kisisel_yol)
+			if anim != null and not _izler_cozulur(anim, kok, hareket in HAREKETLER and hareket != "kos"):
+				anim = null
+		if anim == null:
+			anim = _uyumlu_klip_al("%s%s_%s.glb" % [TripoAnimasyonDogrulayici.TRIPO_HAREKET_KOK, ad, hareket], kok)
+			iskelete_uyarla = anim != null
+	if anim == null and ORTAK_KLIPLER.has(hareket):
+		var adlar: Array[String] = [hareket]
+		var yedek: String = ORTAK_KLIPLER[hareket]
+		if yedek != hareket:
+			adlar.append(yedek)
+		for ortak_ad in adlar:
+			anim = _uyumlu_klip_al("%sciftci_%s.glb" % [TripoAnimasyonDogrulayici.TRIPO_HAREKET_KOK, ortak_ad], kok)
+			if anim == null:
+				anim = _uyumlu_klip_al("res://assets/model/karakter/muhafiz_%s.glb" % ortak_ad, kok)
+			if anim != null:
+				iskelete_uyarla = true
+				break
+	if anim == null:
+		return
+
+	# İçe aktarılan kitaplık paylaşılıyor. Oyuncuya özel, ortak ve yedek klipleri oraya yazma.
+	var kitap: AnimationLibrary
+	if _oynatici.has_animation_library(&"karakter_hareketleri"):
+		kitap = _oynatici.get_animation_library(&"karakter_hareketleri")
+	else:
 		kitap = AnimationLibrary.new()
-		_oynatici.add_animation_library(&"", kitap)
-	for h: String in HAREKETLER:
-		var yol := Dunya3B.hareket_yolu(ad, h)
-		if yol == "":
+		_oynatici.add_animation_library(&"karakter_hareketleri", kitap)
+	anim = anim.duplicate()
+	if hareket in ["kos", "sinsi_yuru", "yagmur_yuru"]:
+		_yuru_animasyonu_temizle(anim, _iskelet)
+	else:
+		_uzuv_konumlarini_temizle(anim)
+	if iskelete_uyarla:
+		_ortak_klibi_uyarla(anim)
+	if hareket == "bekle":
+		_sakin_bekle_yatistir(anim)
+	anim.loop_mode = Animation.LOOP_LINEAR if hareket in DONGULU else Animation.LOOP_NONE
+	var klip_adi := "m_" + hareket
+	kitap.add_animation(klip_adi, anim)
+	_klipler[hareket] = "karakter_hareketleri/" + klip_adi
+
+
+func _uyumlu_klip_al(yol: String, kok: Node) -> Animation:
+	if ResourceLoader.exists(yol):
+		var anim := _klip_al(yol)
+		if anim != null and _ortak_iskelet_uyumlu(anim) and _izler_cozulur(anim, kok, false):
+			return anim
+	return null
+
+
+## Aynı isimler tek başına yeterli değil: hiyerarşi ve dinlenme eksenleri de eşleşmeli.
+func _ortak_iskelet_uyumlu(anim: Animation) -> bool:
+	if _iskelet == null:
+		return false
+	var kaynak: Dictionary = anim.get_meta(&"klip_iskeleti", {})
+	if kaynak.size() != _iskelet.get_bone_count():
+		return false
+	for i in _iskelet.get_bone_count():
+		var ad := _iskelet.get_bone_name(i)
+		if not kaynak.has(ad):
+			return false
+		var ust := _iskelet.get_bone_parent(i)
+		var ust_ad: String = _iskelet.get_bone_name(ust) if ust >= 0 else ""
+		var kayit: Array = kaynak[ad]
+		var dinlenme := _iskelet.get_bone_rest(i).basis.orthonormalized().get_rotation_quaternion()
+		if kayit[0] != ust_ad or dinlenme.angle_to(kayit[1]) > ORTAK_ISKELET_ACISI:
+			return false
+	return true
+
+
+func _ortak_klibi_uyarla(anim: Animation) -> void:
+	var kaynak: Dictionary = anim.get_meta(&"klip_iskeleti", {})
+	for i in anim.get_track_count():
+		var ad := String(anim.track_get_path(i).get_concatenated_subnames())
+		var kemik := _iskelet.find_bone(ad)
+		if kemik < 0 or not kaynak.has(ad):
 			continue
-		var adi := "m_" + h
-		if not kitap.has_animation(adi):
-			var anim := _klip_al(yol)
-			if anim == null or not _izler_cozulur(anim, kok, h != "kos"):
-				continue
-			anim = anim.duplicate()
-			if h == "kos":
-				var iskeletler := kok.find_children("*", "Skeleton3D", true, false)
-				_yuru_animasyonu_temizle(anim, iskeletler[0] as Skeleton3D if not iskeletler.is_empty() else null)
-			else:
-				_uzuv_konumlarini_temizle(anim)
-			if h == "bekle":
-				_sakin_bekle_yatistir(anim)
-			anim.loop_mode = Animation.LOOP_LINEAR if h in DONGULU else Animation.LOOP_NONE
-			kitap.add_animation(adi, anim)
-		_klipler[h] = adi
+		var kayit: Array = kaynak[ad]
+		var hedef := _iskelet.get_bone_rest(kemik)
+		match anim.track_get_type(i):
+			Animation.TYPE_ROTATION_3D:
+				var kaynak_donus: Quaternion = kayit[1]
+				var fark := hedef.basis.orthonormalized().get_rotation_quaternion() * kaynak_donus.inverse()
+				for k in anim.track_get_key_count(i):
+					var donus: Quaternion = anim.track_get_key_value(i, k)
+					anim.track_set_key_value(i, k, (fark * donus).normalized())
+			Animation.TYPE_POSITION_3D:
+				var kok: Vector3 = kayit[2]
+				var oran := hedef.origin.length() / kok.length() if kok.length_squared() > 0.0001 else 1.0
+				for k in anim.track_get_key_count(i):
+					var konum: Vector3 = anim.track_get_key_value(i, k)
+					anim.track_set_key_value(i, k, hedef.origin + (konum - kok) * oran)
 
 
 static func _skelet_olcegi(sk: Skeleton3D) -> float:
@@ -448,9 +556,19 @@ static func _klip_al(yol: String) -> Animation:
 		var ap := n.find_children("*", "AnimationPlayer", true, false)
 		if not ap.is_empty():
 			var o := ap[0] as AnimationPlayer
-			var liste := o.get_animation_list()
-			if not liste.is_empty():
-				anim = o.get_animation(liste[0])
+			var ad := preload("res://src/dunya/guvenli_karakter_animasyonu.gd").ilk(o)
+			if not ad.is_empty():
+				anim = o.get_animation(ad)
+				var iskeletler := n.find_children("*", "Skeleton3D", true, false)
+				if not iskeletler.is_empty():
+					var kaynak_iskelet := iskeletler[0] as Skeleton3D
+					var imza := {}
+					for i in kaynak_iskelet.get_bone_count():
+						var ust := kaynak_iskelet.get_bone_parent(i)
+						var dinlenme := kaynak_iskelet.get_bone_rest(i)
+						imza[kaynak_iskelet.get_bone_name(i)] = [kaynak_iskelet.get_bone_name(ust) if ust >= 0 else "",
+							dinlenme.basis.orthonormalized().get_rotation_quaternion(), dinlenme.origin]
+					anim.set_meta(&"klip_iskeleti", imza)
 		n.free()
 	_klip_onbellek[yol] = anim
 	return anim
@@ -505,6 +623,10 @@ func don(nokta: Vector3) -> void:
 	var t := _yone_don(nokta - position)
 	if t != null:
 		await t.finished
+
+
+func donuyor_mu() -> bool:
+	return _donus != null and _donus.is_running()
 
 
 func _yone_don(yon: Vector3, kurulum: bool = false) -> Tween:
