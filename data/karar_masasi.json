@@ -1,0 +1,9 @@
+{
+  "sahne": "res://scenes/masa/masa_gorsel.tscn",
+  "damga_kabul": "res://assets/model/masa/damga_kabul.glb",
+  "damga_ret": "res://assets/model/masa/damga_ret.glb",
+  "damga_kisla": "res://assets/model/masa/damga_kisla.glb",
+  "kese": "res://assets/model/esya/tohum_kesesi.glb",
+  "el": "res://assets/model/masa/el.glb",
+  "ses_damga": "res://assets/ses/masa/damga.ogg"
+}

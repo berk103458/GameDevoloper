@@ -117,6 +117,10 @@ func obje_ipucu(sira: int) -> StringName:
 @export var sohbet_id: StringName
 ## Bu karaktere sunulan karar kimlikleri (Karar 7'nin tanıdıkları).
 @export var karar_secenekleri: PackedStringArray
+## Muhafızın kendi defterindeki not. Boşsa yer tutucu durur; metni Muharrir yazar.
+@export var defter_notu: String = ""
+## Eşyayla çelişebilecek beyan satırları. Metni Muharrir yazar.
+@export var celiski_satirlari: PackedStringArray = PackedStringArray()
 ## Karar başına bar etkileri; sıra `OyunAyarlari.bar_anahtarlari` ile aynı.
 @export var etki_kabul: PackedInt32Array
 @export var etki_ret: PackedInt32Array

@@ -7,6 +7,10 @@ var taban_konum: Vector3
 var _nesil := 0
 var _tween: Tween
 
+func iptal() -> void:
+	_baslat()
+
+
 func _baslat() -> int:
 	_nesil += 1
 	if _tween != null and _tween.is_valid():

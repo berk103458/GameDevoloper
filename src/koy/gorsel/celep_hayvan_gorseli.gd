@@ -12,6 +12,7 @@ static func kur(s: KoyYonetimSahnesi, n: Node3D, b: KoyBinasi) -> void:
   var m := _yer_tutucu(tur)
   m.position = Vector3((i - 0.5) * float(cfg.aralik), float(cfg.boyut[1]) / 2.0, 0)
   n.add_child(m)
+  Belirme.solarak(m)
   i += 1
 ## Gerçek model geldiğinde değiştirilecek tek merkez.
 static func _yer_tutucu(tur: String) -> Node3D:

@@ -33,6 +33,7 @@ static func yenile(s: CobanSurusu) -> void:
   while mevcut < hedef:
    var n := _koc() if satin else CobanSurusu.koyun("keci" if (mevcut % 4 == 3 and Dunya3B.model_var_mi("td_a163")) else "koyun")
    s.add_child(n)
+   Belirme.solarak(n)
    var b := y.bina(s.bina_id)
    n.global_position = s.koyunlar[0].global_position if not s.koyunlar.is_empty() else s.halk.sahne.alan_merkezi(b.hucre, b.boyut(y.katalog))
    s.adimlar.append(s.adimlar[0] if not s.adimlar.is_empty() else 0)
