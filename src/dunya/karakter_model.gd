@@ -11,8 +11,8 @@ const YURUME_HIZI := 1.9  # m/s (oyun temposu için gerçekten biraz hızlı)
 const BEKLE := "bekle"
 ## Bekleme ve diğer hareketlere geçiş süresi (s).
 const GECIS := 0.3
-const HAREKETLER := ["bekle", "konus", "sevinc", "ofke", "panik", "gergin"]
-const DONGULU := ["bekle", "konus", "gergin"]
+const HAREKETLER := ["bekle", "konus", "sevinc", "ofke", "panik", "gergin", "kos"]
+const DONGULU := ["bekle", "konus", "gergin", "kos"]
 ## Bir klip dosyasının izlerinin en az bu payı bu iskelette çözülmeli; yoksa klip alınmaz.
 const IZ_ESIGI := 0.8
 ## Dönüş süresi (s): yürümeye başlarken ve bir şeye bakarken gövde bu sürede döner.
@@ -115,12 +115,15 @@ func yuru(hedef: Vector3, hiz: float = YURUME_HIZI, durum: StringName = &"") -> 
 		_yurume.kill()
 	_hareket_bandi = "kos" if band == "kos" and HareketGecisi.kosu_izni(durum) else "yuru"
 	if is_instance_valid(_oynatici):
-		var gercek_klip := HareketGecisi.tablo_klibi(_hareket_bandi)
+		var gercek_klip: String = _klipler.get(_hareket_bandi, HareketGecisi.tablo_klibi(_hareket_bandi))
 		var guvenli := preload("res://src/dunya/guvenli_karakter_animasyonu.gd")
-		if _hareket_bandi == "yuru" and not guvenli.var_mi(_oynatici, gercek_klip):
-			gercek_klip = _anim
+		var gercek_kosu := _hareket_bandi == "kos" and guvenli.var_mi(_oynatici, gercek_klip)
+		if not guvenli.var_mi(_oynatici, gercek_klip):
+			gercek_klip = HareketGecisi.tablo_klibi("yuru")
+			if not guvenli.var_mi(_oynatici, gercek_klip):
+				gercek_klip = _anim
 		if guvenli.var_mi(_oynatici, gercek_klip):
-			var taban_hiz := HareketGecisi.kosu_taban_hizi() if _hareket_bandi == "kos" else _yuruyus_taban_hizi()
+			var taban_hiz := HareketGecisi.kosu_taban_hizi() if gercek_kosu else _yuruyus_taban_hizi()
 			# Klip temposu karışım süresini değiştirmesin.
 			_oynatici.speed_scale = 1.0
 			var gecis_sn := minf(HareketGecisi.yuruyus_gecisi_suresi(), 0.04) if (_hareket_bandi == "yuru" and hiz >= 1.7) else HareketGecisi.yuruyus_gecisi_suresi()
@@ -321,10 +324,14 @@ func _klipleri_yukle(ad: String) -> void:
 		var adi := "m_" + h
 		if not kitap.has_animation(adi):
 			var anim := _klip_al(yol)
-			if anim == null or not _izler_cozulur(anim, kok):
+			if anim == null or not _izler_cozulur(anim, kok, h != "kos"):
 				continue
 			anim = anim.duplicate()
-			_uzuv_konumlarini_temizle(anim)
+			if h == "kos":
+				var iskeletler := kok.find_children("*", "Skeleton3D", true, false)
+				_yuru_animasyonu_temizle(anim, iskeletler[0] as Skeleton3D if not iskeletler.is_empty() else null)
+			else:
+				_uzuv_konumlarini_temizle(anim)
 			if h == "bekle":
 				_sakin_bekle_yatistir(anim)
 			anim.loop_mode = Animation.LOOP_LINEAR if h in DONGULU else Animation.LOOP_NONE
@@ -425,7 +432,7 @@ static func _klip_al(yol: String) -> Animation:
 	return anim
 
 
-func _izler_cozulur(anim: Animation, kok: Node) -> bool:
+func _izler_cozulur(anim: Animation, kok: Node, ilk_pozu_denetle: bool = true) -> bool:
 	var toplam := 0
 	var cozulen := 0
 	for i in anim.get_track_count():
@@ -438,7 +445,7 @@ func _izler_cozulur(anim: Animation, kok: Node) -> bool:
 			var kemik := iskelet.find_bone(kemik_ad)
 			if kemik < 0:
 				continue
-			if anim.track_get_key_count(i) > 0:
+			if ilk_pozu_denetle and anim.track_get_key_count(i) > 0:
 				var tur := anim.track_get_type(i)
 				var dinlenme := iskelet.get_bone_rest(kemik)
 				if tur == Animation.TYPE_ROTATION_3D:
