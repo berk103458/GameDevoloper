@@ -16,7 +16,7 @@ const DONGULU := ["bekle", "konus", "gergin"]
 ## Bir klip dosyasının izlerinin en az bu payı bu iskelette çözülmeli; yoksa klip alınmaz.
 const IZ_ESIGI := 0.8
 ## Dönüş süresi (s): yürümeye başlarken ve bir şeye bakarken gövde bu sürede döner.
-const DONUS_SURESI := 0.45
+const DONUS_SURESI := 0.22
 
 var _oynatici: AnimationPlayer
 var _anim: String = ""
@@ -28,6 +28,10 @@ var _duzeltici_hedef := 1.0
 var _klip_sirasi := 0
 ## Süren yürüyüş: yeni bir yürüyüş eskisini keser (iki hareket aynı anda konumu çekiştirmez).
 var _yurume: Tween
+var _donus: Tween
+var _donus_hedefi := 0.0
+var _model_on_acisi := 0.0
+var _sahneye_giris_karesi := -1
 var _hareket_bandi := "dur"
 ## Köyün gezinme aralığı için görsel kök adımını süzebilir.
 var rota_adimi: Callable
@@ -64,6 +68,8 @@ func kur(model: Node3D, ad: String = "") -> void:
 		return
 	var sk := model.find_children("*", "Skeleton3D", true, false)
 	var iskelet: Skeleton3D = sk[0] as Skeleton3D if not sk.is_empty() else null
+	if iskelet != null:
+		_model_on_acisi = _model_onunu_bul(iskelet)
 	var yuru_anim := _oynatici.get_animation(_anim)
 	yuru_anim.loop_mode = Animation.LOOP_LINEAR
 	if not yuru_anim.has_meta(&"yuru_temiz"):
@@ -81,6 +87,10 @@ func kur(model: Node3D, ad: String = "") -> void:
 	if ad != "":
 		_klipleri_yukle(ad)
 	dur()
+
+
+func _enter_tree() -> void:
+	_sahneye_giris_karesi = Engine.get_process_frames()
 
 
 func _process(delta: float) -> void:
@@ -120,8 +130,8 @@ func yuru(hedef: Vector3, hiz: float = YURUME_HIZI, durum: StringName = &"") -> 
 	_duzeltici_hedef = 1.0
 	_klip_sirasi += 1
 	# Gövde yürüyüş yönüne yumuşakça döner (yerinde fırıldak gibi değil); yürüyüşün ilk adımlarıyla birlikte.
-	var t := create_tween().set_parallel()
-	t.tween_property(self, "rotation:y", _hedef_aci(fark), DONUS_SURESI).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_yone_don(fark)
+	var t := create_tween()
 	if rota_adimi.is_valid():
 		_rota_ilerlemesi = 0.0
 		var kok_hizi := _rotada_yatay_hiz(hedef, hiz)
@@ -453,29 +463,60 @@ func duzeltici() -> DurusDuzeltici:
 	return _duzeltici
 
 
-## Bir noktaya döner (Y ekseninde).
+## Nokta, yuru() hedefi gibi karakterin üst düğümünün koordinatlarındadır.
+## İlk yerleştirmede yön hazırdır; sahnedeki sonraki bakışlar yumuşak döner.
 func bak(nokta: Vector3) -> void:
-	var f := nokta - position
-	f.y = 0.0
-	if f.length() > 0.01:
-		look_at(position + f, Vector3.UP, true)
+	_yone_don(nokta - position, _sahneye_giris_karesi == Engine.get_process_frames())
 
 
-## Bir noktaya yumuşakça döner (Y ekseninde, `DONUS_SURESI` içinde). Sahne kurulurken `bak`, oyun sırasında bu.
 func don(nokta: Vector3) -> void:
-	var f := nokta - position
-	f.y = 0.0
-	if f.length() <= 0.01:
-		return
-	var t := create_tween()
-	t.tween_property(self, "rotation:y", _hedef_aci(f), DONUS_SURESI).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await t.finished
+	var t := _yone_don(nokta - position)
+	if t != null:
+		await t.finished
 
 
-## `yon` doğrultusuna bakan Y açısı; şimdiki açıdan kısa yoldan (en çok yarım tur).
-func _hedef_aci(yon: Vector3) -> float:
-	var aci := atan2(yon.x, yon.z)
-	return rotation.y + wrapf(aci - rotation.y, -PI, PI)
+func _yone_don(yon: Vector3, kurulum: bool = false) -> Tween:
+	if Vector2(yon.x, yon.z).length_squared() <= 0.0001:
+		return null
+	var aci := atan2(yon.x, yon.z) - _model_on_acisi
+	if _donus != null and _donus.is_running():
+		if is_zero_approx(wrapf(aci - _donus_hedefi, -PI, PI)):
+			return _donus
+		_donus.kill()
+	_donus_hedefi = aci
+	var hedef := rotation.y + wrapf(aci - rotation.y, -PI, PI)
+	if kurulum or not is_inside_tree():
+		rotation.y = hedef
+		return null
+	if is_equal_approx(rotation.y, hedef):
+		return null
+	_donus = create_tween()
+	_donus.tween_property(self, "rotation:y", hedef, DONUS_SURESI).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	return _donus
+
+
+## Ayak bileğinden parmak ucuna baktığımızda Meshy modelleri +Z'ye bakar.
+## Aynı kemikleri olan farklı yönlü içe aktarmalarda model uzayındaki önü ölç.
+func _model_onunu_bul(iskelet: Skeleton3D) -> float:
+	var yon := Vector3.ZERO
+	for taraf in ["Left", "Right"]:
+		var ayak := iskelet.find_bone(taraf + "Foot")
+		var parmak := iskelet.find_bone(taraf + "ToeBase")
+		if ayak >= 0 and parmak >= 0:
+			yon += iskelet.get_bone_global_rest(parmak).origin - iskelet.get_bone_global_rest(ayak).origin
+	var dugum: Node3D = iskelet
+	while dugum != self:
+		yon = dugum.basis * yon
+		dugum = dugum.get_parent_node_3d()
+		if dugum == null:
+			return 0.0
+	var yatay := Vector2(yon.x, yon.z)
+	if yatay.length_squared() < 0.000001:
+		return 0.0
+	# İki ayaktaki doğal dışa basış modelin gövde yönünü saptırmasın.
+	if absf(yon.z) >= absf(yon.x):
+		return PI if yon.z < 0.0 else 0.0
+	return signf(yon.x) * PI / 2.0
 
 
 func mevcut_gorunurluk() -> float:

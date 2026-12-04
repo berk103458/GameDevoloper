@@ -1,3 +1,7 @@
+## 2026-12-04 — Köylü hareketi ve görünürlüğü (Kalfa)
+
+1. **Yön dönüşünü birleştir.** Yürüyüş ve varışta modelin ayak kemiklerinden bulunan ön eksen izlenir. Köylü hedefe kısa bir dönüşle yönelir. Hareket geçişi birim testi ve köy hareketi sahnesi geçti. Kapı görüşü testi taban sürümünde de aynı eksik inceleme düğümünde durdu.
+
 ## 2026-12-04 — Görsel Tur, Animasyon Denetimi ve Tripo Asset Hattı (Alpha)
 
 - **A) Görsel ve oynanış testi:** `tests/oto/gorsel_tur.py`, `gorsel_tur_kontrol.tscn/.gd` ile pencereli Godot (`OyunKoprusu.run_command("screenshot", ...)`) üzerinden köy sabah/akşam/gece, kapı kuyruğu/heybe arama, kervan ve tezgâh ekran görüntüleri alındı (`tests/oto/ekran/2026-12-04/ilk` ve `sonra`, gitignore'da); kare başı köylü sayısı, çalan klip ve yön farkı (`koylu_durumu.txt`) kaydedildi ve 8 kategorili hata inceleme raporu `docs/GORSEL_TUR_RAPORU.md` dosyasına yazıldı.

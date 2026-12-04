@@ -4,6 +4,10 @@
 
 Bu dosya ROADMAP 2’nin tek ve geçerli kopyasıdır (11 Ekim 2026, Muharrir birleştirdi). ROADMAP 1 (`ROADMAP.md`) bitmiş oyundur ve yalnız okuma referansıdır.
 
+## Köylü hareketi ve görünürlüğü (Kalfa, 4 Aralık 2026)
+
+- [x] 1. **Yön dönüşünü birleştir.** Yürüyüş ve varışta modelin ayak kemiklerinden bulunan ön eksen izlenir. Köylü hedefe kısa bir dönüşle yönelir. (Kalfa)
+
 ## Eklenti bağları (Cursor, 20 Kasım 2026)
 
 Yedi kurulu eklenti köy sahnesine ince adaptörle bağlandı. Yeni `[ ]` madde açılmadı. Mevcut `[x]` ve `[/]` satırlarına dokunulmadı. Ayrıntı ve ölçüm: `docs/EKLENTI_BAGLANTI.md`. (Cursor)
