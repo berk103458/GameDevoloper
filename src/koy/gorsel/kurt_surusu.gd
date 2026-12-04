@@ -43,6 +43,7 @@ func _kur() -> void:
 			mat.albedo_color = Color(0, 0, 0, 0)
 			n.add_child(Dunya3B.nesne("kurt", 0.65, "hayvan"))
 		add_child(n)
+		Belirme.solarak(n)
 		kurtlar.append(n)
 func _rota(b: KoyBinasi) -> void:
 	yol.clear()

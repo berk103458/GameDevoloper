@@ -239,7 +239,11 @@ func karar_ver(gelen: Gelen, karar: StringName, _is_yeri: StringName = &"") -> D
 	var etki_grubu := "tuccar" if TuccarKapiGecisi.ilgilenir(gelen) else ""
 	if etki_grubu.is_empty() and gelen.chr_sorgusu() == null and not DiplomatikHeyet.ilgilenir(gelen):
 		etki_grubu = "genel"
-	return gelen.kapi_sozu().kapi_karar(karar, _kapi_kararini_uygula.bind(gelen, karar, _is_yeri), yonetim, etki_grubu)
+	var res := gelen.kapi_sozu().kapi_karar(karar, _kapi_kararini_uygula.bind(gelen, karar, _is_yeri), yonetim, etki_grubu)
+	if not bool(res.get("engellendi", false)):
+		var kimlik := String(gelen.id) if gelen.adli else gelen.ad_anahtari
+		DefterKaydi.ekle(self, kimlik, "Karar: %s" % String(karar))
+	return res
 
 
 func _kapi_kararini_uygula(gelen: Gelen, karar: StringName, _is_yeri: StringName) -> Dictionary:
@@ -632,6 +636,7 @@ func olay_uygula(olay: OlayVerisi, i: int, puan: int = -1) -> Dictionary:
 	if CasusDevriyesi.tanimli(olay): return CasusDevriyesi.uygula(self, olay, i)
 	if FisiltiGazetesi.tanimli(olay): return FisiltiGazetesi.uygula(self, olay, i)
 	SoylentiKapanisi.uygula(self, olay, i) # SOY-SON-01: başlatıcı söylenti açar, kapanış hükme bağlar.
+	DefterKaydi.olaydan(self, olay)
 	var e: Dictionary = olay.secenek_etkileri[i]
 	if puan >= 0 and e.has("oyun"):
 		var odul: Dictionary = e.get("oyun_odul", {})

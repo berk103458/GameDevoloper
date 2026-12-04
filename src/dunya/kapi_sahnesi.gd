@@ -267,7 +267,7 @@ func gelen_panik() -> void:
 
 
 ## Karar sonrası: kaldıysa içeri, gittiyse yola. `tehlikeli`: retde öfke, değilse yıkılma.
-func gelen_git(kaldi: bool, tehlikeli: bool = true) -> void:
+func gelen_git(kaldi: bool, tehlikeli: bool = true, karar: String = "") -> void:
 	if is_instance_valid(_heybe):
 		_heybe.queue_free()
 	_heybe = null
@@ -276,13 +276,12 @@ func gelen_git(kaldi: bool, tehlikeli: bool = true) -> void:
 	var g := _gelen
 	_gelen = null
 	# Giden kişi yürümeye devam eder; sahne onu beklemez, kısa bir süre sonra sıradaki gelir.
-	_ayril(g, kaldi, tehlikeli)
+	_ayril(g, kaldi, tehlikeli, karar)
 	await get_tree().create_timer(2.6).timeout
 
 
-func _ayril(g: KarakterModel, kaldi: bool, tehlikeli: bool = true) -> void:
-	# Önce tepki: kabulde şükran; retde kötü niyetli öfkelenir, masum diz çöker. Sonra yürür.
-	await g.duygu(&"sevinc" if kaldi else (&"ofke" if tehlikeli else &"panik"), kaldi or not tehlikeli)
+func _ayril(g: KarakterModel, kaldi: bool, tehlikeli: bool = true, karar: String = "") -> void:
+	await _ayrilis_tepkisi(g, kaldi, tehlikeli, karar)
 	if not is_instance_valid(g):
 		return
 	if kaldi:
@@ -343,8 +342,8 @@ func sira_olayi_baslat(anahtar: String) -> void:
 			a.bak(b.position)
 			b.bak(a.position)
 			for tur in 2:
-				a.duygu(&"ofke")
-				b.duygu(&"ofke")
+				a.duygu(&"kavga" if a.hareket_var("kavga") else &"ofke")
+				b.duygu(&"kavga" if b.hareket_var("kavga") else &"ofke")
 				var t := create_tween().set_parallel()
 				t.tween_property(a, "position", a.position + (b.position - a.position).normalized() * 0.35, 0.18)
 				t.tween_property(b, "position", b.position + (a.position - b.position).normalized() * 0.2, 0.18)
@@ -407,6 +406,9 @@ func sira_olayi_bitir(anahtar: String, etki: Dictionary) -> void:
 func heybe_koy() -> void:
 	if _gelen == null or is_instance_valid(_heybe):
 		return
+	if _gelen.hareket_var("heybe_uzat"):
+		_heybe_hareketi()
+		return
 	_heybe = Node3D.new()
 	# Torba: basık küre gövde, üstte devrik kapak ve askı.
 	var govde := MeshInstance3D.new()
@@ -430,6 +432,103 @@ func heybe_koy() -> void:
 	_heybe.scale = Vector3.ONE * 0.2
 	add_child(_heybe)
 	create_tween().tween_property(_heybe, "scale", Vector3.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Kışla sevinç değil isteksiz yürüyüş; masum ret eğilerek döner, tehlikeli ret ve elkoy öfkeyle.
+func _ayrilis_tepkisi(g: KarakterModel, kaldi: bool, tehlikeli: bool, karar: String) -> void:
+	if not is_instance_valid(g):
+		return
+	var klip := "sevinc"
+	if karar == "kisla":
+		klip = "bas_onde_don"
+	elif karar == "rusvet":
+		klip = "rusvet_uzat"
+	elif karar == "elkoy" or (not kaldi and tehlikeli):
+		klip = "ofkeli_don"
+	elif not kaldi:
+		klip = "bas_onde_don"
+	if g.hareket_var(klip):
+		await g.duygu(StringName(klip), true)
+		return
+	if karar == "kisla":
+		return
+	if klip == "ofkeli_don":
+		await g.duygu(&"ofke", false)
+	elif klip == "bas_onde_don":
+		await g.duygu(&"panik", true)
+	elif kaldi:
+		await g.duygu(&"sevinc", true)
+
+
+func _heybe_hareketi() -> void:
+	var g := _gelen
+	if g == null:
+		return
+	await g.duygu(&"heybe_uzat", true)
+	if is_instance_valid(g) and g.hareket_var("aranma"):
+		g.duygu(&"aranma", true)
+
+
+var _masa: KararMasasi
+var _masa_tween: Tween
+var _kapi_kamera := Vector3.ZERO
+var _kapi_bakis := Vector3.ZERO
+var _kapi_kamera_kayitli := false
+
+
+func masaya_in(gelen: Gelen, secenekler: PackedStringArray, oturum: Oturum = null) -> void:
+	if kamera == null:
+		return
+	if _masa == null:
+		_masa = KararMasasi.new()
+		_masa.name = "KararMasasi"
+		add_child(_masa)
+	if not _kapi_kamera_kayitli:
+		_kapi_kamera = kamera.position
+		_kapi_bakis = _bakis
+		_kapi_kamera_kayitli = true
+	_masa.kur(gelen, secenekler)
+	if oturum != null and gelen != null:
+		var kimlik := String(gelen.id) if gelen.adli else gelen.ad_anahtari
+		_masa.notlari_ekle(DefterKaydi.sayfa(oturum, kimlik))
+	_masa.ac()
+	if _kamera_gecisi != null:
+		_kamera_gecisi.iptal()
+	var poz: Dictionary = _masa.kamera_pozu()
+	_kamera_kaydir(poz["konum"], poz["bakis"], 0.6)
+
+
+func masadan_cik() -> void:
+	if _masa != null and _masa.kilitli_mi():
+		return
+	if _masa != null:
+		_masa.kapat()
+	if _kapi_kamera_kayitli:
+		_kamera_kaydir(_kapi_kamera, _kapi_bakis, 0.6)
+
+
+func masadan_don() -> void:
+	if _masa != null:
+		_masa.kapat()
+	if _kapi_kamera_kayitli:
+		_kamera_kaydir(_kapi_kamera, _kapi_bakis, 0.6)
+
+
+func masayi_kilitle() -> void:
+	if _masa != null:
+		_masa.kilitle()
+
+
+func masa() -> KararMasasi:
+	return _masa
+
+
+func _kamera_kaydir(konum: Vector3, bakis: Vector3, sure: float) -> void:
+	if _masa_tween != null and _masa_tween.is_valid():
+		_masa_tween.kill()
+	_masa_tween = create_tween().set_parallel(true)
+	_masa_tween.tween_property(kamera, "position", konum, sure).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_masa_tween.tween_method(_bakis_ayarla, _bakis, bakis, sure).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
 
 ## Karar panelinde kamera geri durur, sorgu/ayrılışta taban konumuna döner.

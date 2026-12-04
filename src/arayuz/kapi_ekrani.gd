@@ -631,6 +631,8 @@ func _karar_goster() -> void:
 	if not ILK_GECE.etkin(oturum, _gelen):
 		preload("res://src/kapi/hastalik_teshis_adaptoru.gd").eylem(self, _gelen, _eylemler)
 	_sirayla_goster(_karar_dugmeleri)
+	_masa_oklari()
+	_masa_bagla()
 
 
 ## Karar satırının altındaki küçük, tarafsız bilgi (sonucu söylemez).
@@ -714,6 +716,9 @@ func _karar_ver(anahtar: String, is_yeri: StringName = &"") -> void:
 	var sorgu := _gelen.chr_sorgusu()
 	if sorgu != null and not sorgu.karar_acik(StringName(anahtar)) and not (anahtar == "cocuklari_al" and preload("res://src/kapi/aile_kafilesi.gd").bolunur(_gelen)):
 		return
+	if sahne != null:
+		sahne.masayi_kilitle()
+		sahne.masadan_don()
 	evre = &"sonuc"
 	for b in _karar_dugmeleri:
 		if is_instance_valid(b):
@@ -779,7 +784,7 @@ func _karar_ver(anahtar: String, is_yeri: StringName = &"") -> void:
 	hud.guncelle()
 	_daralt(false)
 	_adim_sesi(8)
-	await sahne.gelen_git(sonuc["kaldi"], _gelen.tehlikeli or not _gelen.adli)
+	await sahne.gelen_git(sonuc["kaldi"], _gelen.tehlikeli or not _gelen.adli, anahtar)
 	if _oturum_bitir(int(sonuc.get("kirilan", -1))):
 		return
 	# İki gelen arasında sırada bir şey olabilir.
@@ -914,6 +919,81 @@ func _tumunu_goster() -> void:
 			b.visible = true
 
 
+func _masa_oklari() -> void:
+	if get_node_or_null(^"MasaAsagi") != null:
+		return
+	var asagi := Button.new()
+	asagi.name = "MasaAsagi"
+	asagi.text = "↓"
+	asagi.tooltip_text = "Masaya bak"
+	asagi.focus_mode = Control.FOCUS_NONE
+	asagi.position = Vector2(18, 620)
+	asagi.pressed.connect(func() -> void:
+		if sahne == null or _gelen == null:
+			return
+		var secenekler := _karar_anahtarlari if evre == &"karar" else _gelen.secenekler
+		sahne.masaya_in(_gelen, secenekler, oturum)
+		_masa_sinyali()
+	)
+	add_child(asagi)
+	var yukari := Button.new()
+	yukari.name = "MasaYukari"
+	yukari.text = "↑"
+	yukari.tooltip_text = "Kapıya dön"
+	yukari.focus_mode = Control.FOCUS_NONE
+	yukari.position = Vector2(18, 664)
+	yukari.pressed.connect(func() -> void:
+		if sahne != null:
+			sahne.masadan_cik()
+	)
+	add_child(yukari)
+
+
+func _masa_bagla() -> void:
+	if sahne == null or _gelen == null:
+		return
+	sahne.masaya_in(_gelen, _karar_anahtarlari, oturum)
+	_masa_sinyali()
+
+
+func _masa_sinyali() -> void:
+	if sahne == null or sahne.masa() == null:
+		return
+	var masa := sahne.masa()
+	if not masa.karar_kesinlesti.is_connected(_masa_karari):
+		masa.karar_kesinlesti.connect(_masa_karari)
+	if not masa.celiski_bulundu.is_connected(_masa_celiski):
+		masa.celiski_bulundu.connect(_masa_celiski)
+
+
+func _masa_karari(anahtar: String) -> void:
+	if evre != &"karar" or _gelen == null:
+		return
+	_karar_ver(anahtar)
+
+
+func _masa_celiski(soru: String, cevap: String) -> void:
+	if _gelen == null:
+		return
+	_gelen.sorular.append(PackedStringArray([soru, cevap]))
+	_gelen.soru_ust.append(-1)
+	_yaz(soru)
+
+
+func _masaya_ilet(olay: InputEvent) -> void:
+	if _vp == null or sahne == null or sahne.masa() == null or not sahne.masa().acik_mi():
+		return
+	if not olay is InputEventMouse:
+		return
+	var fare := olay as InputEventMouse
+	var kopya := fare.duplicate() as InputEventMouse
+	var pencere := get_global_rect().size
+	if pencere.x <= 1.0 or pencere.y <= 1.0:
+		return
+	kopya.position = fare.position * Vector2(_vp.size) / pencere
+	_vp.push_input(kopya, true)
+
+
 func _yaz(s: String) -> void:
 	s = preload("res://src/kapi/hastalik_teshis_adaptoru.gd").kayit_metni(_kayit, s)
 	_kayit.append_text(s + "\n")
@@ -952,6 +1032,17 @@ func _gorunur_dugme_tiklandi_mi(olay: InputEvent) -> bool:
 
 func _unhandled_input(olay: InputEvent) -> void:
 	if _heybe_paneli != null or has_node("ChrInceleme"):
+		return
+	_masaya_ilet(olay)
+	if _gelen != null and olay.is_action_pressed("ui_down") and sahne != null:
+		var secenekler := _karar_anahtarlari if evre == &"karar" else _gelen.secenekler
+		sahne.masaya_in(_gelen, secenekler, oturum)
+		_masa_sinyali()
+		get_viewport().set_input_as_handled()
+		return
+	if olay.is_action_pressed("ui_up") and sahne != null:
+		sahne.masadan_cik()
+		get_viewport().set_input_as_handled()
 		return
 	if evre == &"karar" and olay.is_action_pressed("kapi_kabul"):
 		_karar_bas("kabul")

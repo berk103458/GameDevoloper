@@ -153,8 +153,8 @@ func _iste(id: int, dolu_adimdan: bool = false) -> void:
 	_durum[id].erase("rota_tekrar")
 	var f: KarakterModel = modeller[id]
 	if f._yurume == null or not f._yurume.is_running():
-		f.yurumeyi_durdur()
-		f.calis(&"")
+		# Tween bitmiş ya da hiç yok: duruşa düşürme, yeni rota aynı klibi sürdürsün.
+		f.yurume_tweenini_kes()
 		_durum[id].yol = []
 		_durum[id].adim = 0
 	_durum[id].sinsi_kacis = false
@@ -264,8 +264,7 @@ func _planla(id: int) -> void:
 			break
 	if k == null:
 		return
-	f.yurumeyi_durdur()
-	f.calis(&"")
+	f.yurume_tweenini_kes()
 	d.yol = []
 	d.adim = 0
 	var ham := KoyRotaAraligi.hucre(self, f.position)
@@ -417,6 +416,7 @@ func _planla(id: int) -> void:
 	if d.yol.is_empty():
 		d.is = false
 		d.rota_tekrar = float(_ayar.rota_tekrar_suresi)
+		f.dur()
 		return
 	if not d.yol.is_empty() and not d.ates_basi:
 		# Küçük, hücre içinde kalan durak farkı: aynı durakta üst üste binmeyi azaltır.

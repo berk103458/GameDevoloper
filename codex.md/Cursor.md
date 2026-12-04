@@ -3,6 +3,10 @@
 ## Kimlik
 Cursor — Muharrir’in verdiği doğrulama ve ince adaptör işi. İmza `(Cursor)`. Günlük bu dosyadır. Repo: `C:\Users\Ahmet\Desktop\Cursor_All_DAta\Kapı_Muhafizi`. Dal: `claude/festive-volta-li1sfm`.
 
+## Karar masası ve Tripo retarget — 4 Aralık 2026
+
+Dal `cursor/karar-masasi`. Tripo `ciftci_` klipleri BoneMap ile Meshy iskelete basılır; %80 altı uyarıdır, klip düşmez. `bas_onde_don` ve `ofkeli_don` kalça XZ sıfır, Y durur. Rota parçası aynı yürüyüş klibini başa sarmaz; tween yokken duruşa düşülmez. Koç, kurt ve celep hayvanı solarak belirir. Kapıda heybe uzatma, aranma, rüşvet, eğilerek dönüş, öfkeli dönüş ve kavga klibi. Masa damga ve kese yolları `data/karar_masasi.json`. Çekmece kod kutusu, `CekmeceYeri`. Kese yolu `assets/model/esya/tohum_kesesi.glb`. Test `tests/unit/dunya/karar_masasi_test.tscn` KARAR_MASA_TAMAM. Kapı birimlerinden karar_bir_kez ve rusvet_hakki geçti. Tam sanity yok. Görüntü headless doğrulanmadı. Asset gerekmedi (eksik model kod kutusu). Kota görünmüyor. Ahmet'in yerel kopyası bu makinede yok; eşitlendi denmez.
+
 ## Instagram reel — 22 Kasım 2026
 
 Yalnız belge: `docs/arastirma/INSTAGRAM_REEL_DgDAiTHiyao.md`. Reel `@murathanaksoz`, Perchance ücretsiz metinden görsel aracı. Godot ve 3B değil; oyuna bağlanmaz. Üretim yok. Kota görünmüyor. Ahmet'in yerel kopyası bu makinede yok; eşitlendi denmez.

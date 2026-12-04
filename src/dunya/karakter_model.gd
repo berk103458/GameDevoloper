@@ -21,7 +21,11 @@ const ORTAK_KLIPLER := {
 	"isinma": "isinma", "buzulme": "buzulme", "dus": "dus", "kavga": "kavga", "saldir": "saldir",
 	"idle_agirlik": "idle_agirlik", "idle_bakis": "idle_bakis", "idle_nefes": "idle_nefes",
 	"sinsi_yuru": "sinsi_yuru", "temkinli_bekle": "temkinli_bekle", "yagmur_yuru": "yagmur_yuru",
+	"heybe_uzat": "heybe_uzat", "aranma": "aranma", "rusvet_uzat": "rusvet_uzat",
+	"bas_onde_don": "bas_onde_don", "ofkeli_don": "ofkeli_don",
 }
+## Bu iki klipte kalça yatayda yürür; Y (eğilme) kalır, dünyadaki adımı tween götürür.
+const KALCA_XZ_SIFIR := ["bas_onde_don", "ofkeli_don"]
 const IS_KLIPLERI := {"dov": "cekic_vurma", "pisir": "firin_kuregi", "isin": "isinma"}
 const DONGULU := [
 	"bekle", "konus", "gergin", "kos", "orak", "otur", "nobet", "capa", "ek", "hasat", "tasi",
@@ -161,9 +165,12 @@ func _yuru(hedef: Vector3, hiz: float, durum: StringName, varista_dur: bool) -> 
 			if not gercek_kosu and get_meta(&"model_adi", "") == "cocuk":
 				taban_hiz = COCUK_YURUYUS_TABAN_HIZI
 			_hareket_klibi = gercek_klip
-			_oynatici.speed_scale = 1.0
-			var gecis_sn := minf(HareketGecisi.yuruyus_gecisi_suresi(), 0.04) if (_hareket_bandi == "yuru" and hiz >= 1.7) else HareketGecisi.yuruyus_gecisi_suresi()
-			_oynatici.play(gercek_klip, gecis_sn, kok_hizi / (taban_hiz * maxf(absf(scale.z), 0.001)))
+			var ayni_klip := _oynatici.current_animation == gercek_klip and _oynatici.is_playing()
+			# Rota parçası aynı klibi başa sarmaz; tween durmuşken bile yürüyüş klibi sürer.
+			if not (ayni_klip and not varista_dur):
+				_oynatici.speed_scale = 1.0
+				var gecis_sn := minf(HareketGecisi.yuruyus_gecisi_suresi(), 0.04) if (_hareket_bandi == "yuru" and hiz >= 1.7) else HareketGecisi.yuruyus_gecisi_suresi()
+				_oynatici.play(gercek_klip, gecis_sn, kok_hizi / (taban_hiz * maxf(absf(scale.z), 0.001)))
 		else:
 			guvenli.dur(_oynatici, _anim, 0.0)
 	_bekleme_hedef = 0.0
@@ -230,8 +237,10 @@ func _yuruyus_hizini_kalibre_et(yuru_anim: Animation, iskelet: Skeleton3D) -> fl
 		if b_ad.ends_with("leftfoot") or b_ad.ends_with("rightfoot"):
 			ayak_idx = i
 			break
-	if ayak_idx < 0 or yuru_anim.length <= 0.1:
+	if yuru_anim.length <= 0.1:
 		return 1.35
+	if ayak_idx < 0:
+		return _yuruyus_yedek_hizi(yuru_anim, iskelet)
 	_oynatici.play(_anim, 0.0, 1.0)
 	var yerel_tr := Transform3D.IDENTITY
 	var cur: Node = iskelet
@@ -252,6 +261,41 @@ func _yuruyus_hizini_kalibre_et(yuru_anim: Animation, iskelet: Skeleton3D) -> fl
 	var hiz_sonuc := clampf((aciklik * 2.05) / yuru_anim.length, 0.85, 1.85)
 	yuru_anim.set_meta(&"taban_yuru_hizi", hiz_sonuc)
 	return hiz_sonuc
+
+
+## Ayak kemiği yoksa kalça salınımı, o da yoksa klip süresi (1.07 sn ≈ 1.45 m/s).
+func _yuruyus_yedek_hizi(yuru_anim: Animation, iskelet: Skeleton3D) -> float:
+	var kalca := -1
+	for ad in ["Hips", "Pelvis", "Hip", "Root"]:
+		kalca = iskelet.find_bone(ad)
+		if kalca >= 0:
+			break
+	if kalca >= 0 and is_instance_valid(_oynatici):
+		_oynatici.play(_anim, 0.0, 1.0)
+		var min_y := 1e9
+		var max_y := -1e9
+		var ornek := 24
+		for s in ornek:
+			_oynatici.seek(yuru_anim.length * float(s) / float(ornek), true)
+			iskelet.force_update_all_bone_transforms()
+			var y := iskelet.get_bone_global_pose(kalca).origin.y
+			min_y = minf(min_y, y)
+			max_y = maxf(max_y, y)
+		var salinim := max_y - min_y
+		if salinim > 0.015:
+			var sonuc := clampf((salinim / 0.06) * 1.35, 0.85, 1.85)
+			yuru_anim.set_meta(&"taban_yuru_hizi", sonuc)
+			return sonuc
+	var sureden := clampf(1.45 * (1.07 / yuru_anim.length), 0.85, 1.85)
+	yuru_anim.set_meta(&"taban_yuru_hizi", sureden)
+	return sureden
+
+
+## Konum tween'ini keser; yürüyüş klibini ve duruşu olduğu gibi bırakır.
+func yurume_tweenini_kes() -> void:
+	if _yurume != null and _yurume.is_valid():
+		_yurume.kill()
+	_yurume = null
 
 
 ## Yeni rota veya iptal için konum tween'ini durdurur ve bekleme pozuna geçer.
@@ -380,19 +424,21 @@ func _hareketi_yukle(ad: String, hareket: String) -> void:
 			if anim != null and not _izler_cozulur(anim, kok, hareket in HAREKETLER and hareket != "kos"):
 				anim = null
 		if anim == null:
-			anim = _uyumlu_klip_al("%s%s_%s.glb" % [TripoAnimasyonDogrulayici.TRIPO_HAREKET_KOK, ad, hareket], kok)
-			iskelete_uyarla = anim != null
+			anim = _tripo_klip_al("%s%s_%s.glb" % [TripoAnimasyonDogrulayici.TRIPO_HAREKET_KOK, ad, hareket], kok, hareket)
+			iskelete_uyarla = anim != null and not anim.has_meta(&"retarget")
 	if anim == null and ORTAK_KLIPLER.has(hareket):
 		var adlar: Array[String] = [hareket]
 		var yedek: String = ORTAK_KLIPLER[hareket]
 		if yedek != hareket:
 			adlar.append(yedek)
 		for ortak_ad in adlar:
-			anim = _uyumlu_klip_al("%sciftci_%s.glb" % [TripoAnimasyonDogrulayici.TRIPO_HAREKET_KOK, ortak_ad], kok)
+			anim = _tripo_klip_al("%sciftci_%s.glb" % [TripoAnimasyonDogrulayici.TRIPO_HAREKET_KOK, ortak_ad], kok, ortak_ad)
 			if anim == null:
 				anim = _uyumlu_klip_al("res://assets/model/karakter/muhafiz_%s.glb" % ortak_ad, kok)
+				iskelete_uyarla = anim != null
+			else:
+				iskelete_uyarla = not anim.has_meta(&"retarget")
 			if anim != null:
-				iskelete_uyarla = true
 				break
 	if anim == null:
 		return
@@ -409,7 +455,9 @@ func _hareketi_yukle(ad: String, hareket: String) -> void:
 		_yuru_animasyonu_temizle(anim, _iskelet)
 	else:
 		_uzuv_konumlarini_temizle(anim)
-	if iskelete_uyarla:
+	if hareket in KALCA_XZ_SIFIR and not anim.has_meta(&"retarget"):
+		_kalca_xz_sifirla(anim)
+	if iskelete_uyarla and not anim.has_meta(&"retarget"):
 		_ortak_klibi_uyarla(anim)
 	if hareket == "bekle":
 		_sakin_bekle_yatistir(anim)
@@ -417,6 +465,20 @@ func _hareketi_yukle(ad: String, hareket: String) -> void:
 	var klip_adi := "m_" + hareket
 	kitap.add_animation(klip_adi, anim)
 	_klipler[hareket] = "karakter_hareketleri/" + klip_adi
+
+
+## Tripo klibi kemik haritasıyla bu iskelete basılır. %80 altı uyarıdır, klip düşmez.
+func _tripo_klip_al(yol: String, kok: Node, hareket: String) -> Animation:
+	if not ResourceLoader.exists(yol) or _iskelet == null:
+		return null
+	var anim := TripoRetarget.uygula(yol, _iskelet, kok, hareket in KALCA_XZ_SIFIR)
+	if anim == null:
+		return null
+	var oran := TripoRetarget.eslesme_orani(anim)
+	var cozulen := _izler_cozulur(anim, kok, false)
+	if oran < IZ_ESIGI or not cozulen:
+		push_warning("Tripo klip eşiğin altında (eşleşme %.0f%%, iz %s): %s" % [oran * 100.0, "tamam" if cozulen else "eksik", yol])
+	return anim
 
 
 func _uyumlu_klip_al(yol: String, kok: Node) -> Animation:
@@ -489,7 +551,7 @@ static func _yuru_animasyonu_temizle(anim: Animation, sk: Skeleton3D) -> void:
 		if anim.track_get_type(i) != Animation.TYPE_POSITION_3D:
 			continue
 		var sub := String(anim.track_get_path(i).get_concatenated_subnames())
-		if not sub in ["Hips", "Pelvis", "Root"]:
+		if not sub in ["Hips", "Pelvis", "Root", "Hip"]:
 			continue
 		var k_say := anim.track_get_key_count(i)
 		if k_say <= 1:
@@ -511,11 +573,23 @@ static func _yuru_animasyonu_temizle(anim: Animation, sk: Skeleton3D) -> void:
 				anim.track_set_key_value(i, k, Vector3(p0.x, vk.y, p0.z))
 
 
+static func _kalca_xz_sifirla(anim: Animation) -> void:
+	for i in anim.get_track_count():
+		if anim.track_get_type(i) != Animation.TYPE_POSITION_3D:
+			continue
+		var sub := String(anim.track_get_path(i).get_concatenated_subnames())
+		if not sub in ["Hips", "Pelvis", "Root", "Hip"]:
+			continue
+		for k in anim.track_get_key_count(i):
+			var v: Vector3 = anim.track_get_key_value(i, k)
+			anim.track_set_key_value(i, k, Vector3(0.0, v.y, 0.0))
+
+
 static func _uzuv_konumlarini_temizle(anim: Animation) -> void:
 	for i in range(anim.get_track_count() - 1, -1, -1):
 		if anim.track_get_type(i) == Animation.TYPE_POSITION_3D:
 			var sub := String(anim.track_get_path(i).get_concatenated_subnames())
-			if not sub in ["Hips", "Pelvis", "Root"]:
+			if not sub in ["Hips", "Pelvis", "Root", "Hip"]:
 				anim.remove_track(i)
 
 
@@ -527,7 +601,7 @@ static func _sakin_bekle_yatistir(anim: Animation) -> void:
 		var k_say := anim.track_get_key_count(i)
 		if k_say <= 1:
 			continue
-		if tur == Animation.TYPE_POSITION_3D and sub in ["Hips", "Pelvis", "Root"]:
+		if tur == Animation.TYPE_POSITION_3D and sub in ["Hips", "Pelvis", "Root", "Hip"]:
 			var p0: Vector3 = anim.track_get_key_value(i, 0)
 			for k in k_say:
 				anim.track_set_key_value(i, k, p0)
