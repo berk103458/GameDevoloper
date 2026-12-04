@@ -10,7 +10,7 @@ static var _ayar_onbellek: Dictionary = {}
 func _post_import(scene: Node) -> Object:
 	if scene is Node3D:
 		var kimlik := get_source_file().get_file().get_basename()
-		normalize_et(scene as Node3D, kimlik)
+		normalize_et(scene as Node3D, kimlik, 0.0, scene)
 	return scene
 
 
@@ -29,8 +29,10 @@ static func esya_ayari(kimlik: String) -> Dictionary:
 
 
 ## Ölçek, X/Z merkezleme, taban Y=0 oturtma ve PBR ışık/gölge ayarlarını uygular.
-static func normalize_et(kok: Node3D, kimlik: String = "", hedef_boy_ust: float = 0.0) -> void:
+static func normalize_et(kok: Node3D, kimlik: String = "", hedef_boy_ust: float = 0.0, sahip: Node = null) -> void:
 	if kok == null:
+		return
+	if kok.get_node_or_null(NodePath("TripoPivot")) != null:
 		return
 	var kayit := esya_ayari(kimlik)
 	var isik_ayari: Dictionary = ayarlar().get("isik_ve_malzeme", {})
@@ -70,8 +72,14 @@ static func normalize_et(kok: Node3D, kimlik: String = "", hedef_boy_ust: float 
 	var cocuklar := kok.get_children()
 	for c in cocuklar:
 		kok.remove_child(c)
+		if sahip == null:
+			c.owner = null
 		pivot.add_child(c)
 	kok.add_child(pivot)
+	if sahip != null:
+		pivot.owner = sahip
+		for c in cocuklar:
+			c.owner = sahip
 	pivot.scale = Vector3.ONE * olcek
 	pivot.position = Vector3(
 		-(kutu.position.x + kutu.size.x * 0.5) * olcek,

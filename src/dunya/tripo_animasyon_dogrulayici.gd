@@ -114,7 +114,7 @@ static func tumunu_dogrula(klasor: String = TRIPO_HAREKET_KOK, referans_yol: Str
 	if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(klasor)):
 		for f in DirAccess.get_files_at(klasor):
 			var temiz := f.trim_suffix(".import").trim_suffix(".remap")
-			if temiz.ends_with(".glb") and not temiz in dosyalar:
+			if temiz.ends_with(".glb") and not temiz.ends_with("_iskelet.glb") and not temiz in dosyalar:
 				dosyalar.append(temiz)
 	dosyalar.sort()
 	var sonuclar: Array[Dictionary] = []

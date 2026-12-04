@@ -3,8 +3,8 @@
 class_name TripoTezgahYerlesimi
 extends RefCounted
 
-const TEZGAH_MALLARI: Array[String] = ["odun", "tas", "gida", "kereste", "kurk"]
-const KERVAN_MALLARI: Array[String] = ["gida", "odun", "tas", "saman"]
+const TEZGAH_MALLARI: Array[String] = ["odun", "tas", "gida", "kereste", "kurk", "alet"]
+const KERVAN_MALLARI: Array[String] = ["demir", "civi", "balta", "tirpan", "kece", "yay"]
 const MASA_ADI := &"kapi_arama_masasi"
 const MASA_ESYA_GRUP := &"masa_esyalar"
 const MASA_YUKSEKLIK := 0.62

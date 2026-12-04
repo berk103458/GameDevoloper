@@ -168,14 +168,17 @@ def main() -> int:
 
     ayar = json.loads(AYAR_DOSYASI.read_text(encoding="utf-8")) if AYAR_DOSYASI.exists() else {}
     ref = referans_ciftci_bul(args.referans)
-    hareketler = sorted(HAREKET_TRIPO_DIR.glob("*.glb")) if HAREKET_TRIPO_DIR.exists() else []
+    hareketler = sorted(
+        p for p in HAREKET_TRIPO_DIR.glob("*.glb") if not p.name.endswith("_iskelet.glb")
+    ) if HAREKET_TRIPO_DIR.exists() else []
+    iskeletler = sorted(HAREKET_TRIPO_DIR.glob("*_iskelet.glb")) if HAREKET_TRIPO_DIR.exists() else []
     esyalar = sorted(ESYA_DIR.glob("*.glb")) if ESYA_DIR.exists() else []
 
     if args.import_yaz:
         for glb in esyalar:
             imp = Path(str(glb) + ".import")
             imp.write_text(import_icerigi_olustur(glb, ayar, True), encoding="utf-8")
-        for glb in hareketler:
+        for glb in hareketler + iskeletler:
             imp = Path(str(glb) + ".import")
             imp.write_text(import_icerigi_olustur(glb, ayar, False), encoding="utf-8")
 

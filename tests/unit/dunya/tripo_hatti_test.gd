@@ -68,6 +68,21 @@ func _calistir() -> void:
 	_kontrol(esya_kok != null, "Kapı masası eşya grubu kurulmalı")
 	cerceve.free()
 
+	# 5. Gerçek 27 eşya GLB'si ve 12 Tripo çiftçi hareket GLB'si doğrulaması
+	for glb_ad in ["ekmek", "balta", "kece", "yay", "demir", "civi", "tirpan", "yuzuk"]:
+		var n := TripoEsyaAdaptoru.olustur(glb_ad)
+		_kontrol(n != null and String(n.get_meta(&"tripo_kaynak", "")) == "glb", "%s gerçek GLB yüklenmeli" % glb_ad)
+		if n != null:
+			n.free()
+	for kutu_ad in ["akce", "saman"]:
+		var k := TripoEsyaAdaptoru.olustur(kutu_ad)
+		_kontrol(k != null and String(k.get_meta(&"tripo_kaynak", "")) == "yedek_kutu", "%s kutu yedeğinde kalmalı" % kutu_ad)
+		if k != null:
+			k.free()
+	var har_ozet := TripoAnimasyonDogrulayici.tumunu_dogrula()
+	_kontrol(int(har_ozet.get("toplam", 0)) == 12, "12 Tripo çiftçi klibi bulunmalı (bulunan=%d)" % int(har_ozet.get("toplam", 0)))
+	_kontrol(int(har_ozet.get("hatali", 1)) == 0, "Tüm Tripo çiftçi klipleri ciftci_iskelet.glb ile uyumlu olmalı: %s" % str(har_ozet))
+
 	print("TRIPO HATTI TEST: %s" % ("GECTI" if _hata == 0 else "KALDI (%d)" % _hata))
 	get_tree().quit(1 if _hata > 0 else 0)
 
